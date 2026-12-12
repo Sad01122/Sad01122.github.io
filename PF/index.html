@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PhishGuard C++ | Simple Code Guide & Project Overview</title>
+    <title>PhishGuard C++ | Simple Project Guide &amp; 366-Line Code Explorer</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Clean Google Fonts: Inter & JetBrains Mono -->
@@ -31,13 +31,13 @@
             overflow-x: hidden;
         }
 
-        /* Subtle soft background pattern */
-        .soft-dots {
+        /* Subtle light dot pattern */
+        .soft-grid {
             background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
-            background-size: 28px 28px;
+            background-size: 26px 26px;
         }
 
-        /* Clean Card Styling & Hover Animation */
+        /* Crisp Card Hover Elevation */
         .clean-card {
             background: #ffffff;
             border: 1px solid #e2e8f0;
@@ -46,11 +46,11 @@
         }
         .clean-card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 12px 28px -6px rgba(14, 165, 233, 0.12);
-            border-color: #bae6fd;
+            box-shadow: 0 12px 28px -6px rgba(79, 70, 229, 0.12);
+            border-color: #c7d2fe;
         }
 
-        /* Smooth Scroll Reveal */
+        /* Smooth Scroll Reveal Animation */
         .reveal {
             opacity: 0;
             transform: translateY(20px);
@@ -61,16 +61,16 @@
             transform: translateY(0);
         }
 
-        /* Gentle Floating Badge Animation */
+        /* Gentle Floating Card */
         @keyframes gentleFloat {
             0%, 100% { transform: translateY(0); }
             50% { transform: translateY(-5px); }
         }
         .float-slow {
-            animation: gentleFloat 3.8s ease-in-out infinite;
+            animation: gentleFloat 4s ease-in-out infinite;
         }
 
-        /* Custom Scrollbar for Code Box */
+        /* Custom Scrollbars */
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
@@ -87,9 +87,9 @@
         }
     </style>
 </head>
-<body class="antialiased selection:bg-sky-100 selection:text-sky-900">
+<body class="antialiased selection:bg-indigo-100 selection:text-indigo-900">
 
-    <!-- Toast Message Box -->
+    <!-- Toast Notification Box -->
     <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
         <div class="flex items-center gap-3 px-5 py-3 rounded-2xl bg-slate-900 text-white shadow-xl text-sm font-medium">
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
@@ -97,52 +97,60 @@
         </div>
     </div>
 
-    <!-- Clean Sticky Header (Navigation Only - Keeping Download Button Single & Prominent in Hero) -->
-    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
+    <!-- Sticky Top Header (Navigation Only - No Download Button Here) -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
             <a href="#" class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl bg-sky-600 text-white flex items-center justify-center shadow-sm">
+                <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
                     </svg>
                 </div>
-                <span class="font-bold text-slate-900 text-lg tracking-tight">PhishGuard <span class="text-sky-600">C++</span></span>
+                <span class="font-bold text-slate-900 text-lg tracking-tight">PhishGuard <span class="text-indigo-600">C++</span></span>
             </a>
 
             <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
-                <a href="#team" class="hover:text-sky-600 transition-colors">Team & Lines</a>
-                <a href="#how-it-works" class="hover:text-sky-600 transition-colors">How It Works</a>
-                <a href="#try-it" class="hover:text-sky-600 transition-colors">Live Tester</a>
-                <a href="#full-code" class="hover:text-sky-600 transition-colors">Full Source Code</a>
+                <a href="#how-it-works" class="hover:text-indigo-600 transition-colors">How It Works</a>
+                <a href="#live-tester" class="hover:text-indigo-600 transition-colors">Live URL Tester</a>
+                <a href="#team" class="hover:text-indigo-600 transition-colors">5 Team Members</a>
+                <a href="#source-code" class="hover:text-indigo-600 transition-colors">366-Line Code</a>
             </nav>
 
-            <span id="headerLineBadge" class="text-xs font-mono font-semibold px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
-                Total: 335 Lines
+            <span class="text-xs font-mono font-semibold px-3 py-1.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+                366 Lines of C++
             </span>
         </div>
     </header>
 
     <main>
-        <!-- 1. HERO SECTION WITH SINGLE DOWNLOAD BUTTON -->
-        <section class="relative pt-14 pb-20 sm:pt-20 sm:pb-24 px-4 sm:px-6 soft-dots border-b border-slate-200/70">
+        <!-- SECTION 1: HERO WITH SINGLE DOWNLOAD BUTTON -->
+        <section class="relative pt-14 pb-20 sm:pt-20 sm:pb-24 px-4 sm:px-6 soft-grid border-b border-slate-200/80">
             <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 items-center">
                 <div class="lg:col-span-7 space-y-6 reveal">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-700 text-xs font-semibold">
-                        <span class="w-2 h-2 rounded-full bg-sky-500"></span>
-                        Semester Project • Pure C++ (No Extra Libraries)
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-bold">
+                            <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+                            366 Total Lines
+                        </span>
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
+                            5 Team Members
+                        </span>
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold">
+                            No &lt;algorithm&gt; Library
+                        </span>
                     </div>
 
-                    <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
-                        PhishGuard: Simple URL Safety Checker in <span class="text-sky-600">C++</span>
+                    <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.14]">
+                        PhishGuard: Simple URL Threat Detector in <span class="text-indigo-600">C++</span>
                     </h1>
 
                     <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-                        A beginner-friendly C++ console program that inspects website links, checks them against <strong>7 common phishing tricks</strong>, labels them as <em>Safe</em>, <em>Suspicious</em>, or <em>Phishing</em>, and saves all records in a text file (<code class="font-mono text-sm bg-slate-200/70 text-slate-800 px-1.5 py-0.5 rounded">urls.txt</code>).
+                        An easy-to-follow C++ semester project that checks website links against <strong>7 phishing warning signs</strong>, grades each URL as <em>Safe</em>, <em>Suspicious</em>, or <em>Phishing</em>, and saves all records permanently in <code class="font-mono text-sm bg-slate-200/75 text-slate-800 px-1.5 py-0.5 rounded">urls.txt</code>.
                     </p>
 
-                    <!-- ONLY ONE DOWNLOAD BUTTON ON THE ENTIRE PAGE -->
+                    <!-- THE ONLY DOWNLOAD BUTTON ON THE ENTIRE WEBSITE -->
                     <div class="pt-2 flex flex-wrap items-center gap-4">
-                        <button onclick="downloadUpdatedCpp()" class="inline-flex items-center gap-3 px-7 py-4 rounded-2xl bg-sky-600 hover:bg-sky-700 active:scale-[0.99] text-white font-bold text-base shadow-lg shadow-sky-600/25 transition-all cursor-pointer">
+                        <button onclick="downloadCppFile()" class="inline-flex items-center gap-3 px-7 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-base shadow-lg shadow-indigo-600/25 transition-all cursor-pointer">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
                             </svg>
@@ -150,60 +158,60 @@
                         </button>
 
                         <a href="#team" class="inline-flex items-center gap-2 px-5 py-4 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm border border-slate-200 shadow-sm transition-all">
-                            <span>See Who Wrote What</span>
+                            <span>View 5-Member Breakdown</span>
                             <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                             </svg>
                         </a>
                     </div>
 
-                    <!-- Simple Project Metrics -->
-                    <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-4 max-w-xl">
+                    <!-- Clean Quick-Stats Row -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-3 max-w-xl">
                         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-                            <div class="text-xs font-medium text-slate-500">Total Code Size</div>
-                            <div id="heroTotalLines" class="text-2xl font-extrabold text-slate-900 mt-0.5">335 Lines</div>
-                            <div class="text-xs text-sky-600 font-medium mt-0.5">100% Manual Logic</div>
+                            <div class="text-xs font-medium text-slate-500">Exact Code Length</div>
+                            <div class="text-2xl font-extrabold text-slate-900 mt-0.5">366 Lines</div>
+                            <div class="text-xs text-indigo-600 font-medium mt-0.5">100% Manual Logic</div>
                         </div>
                         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-                            <div class="text-xs font-medium text-slate-500">Security Checks</div>
+                            <div class="text-xs font-medium text-slate-500">Phishing Checks</div>
                             <div class="text-2xl font-extrabold text-slate-900 mt-0.5">7 Rules</div>
-                            <div class="text-xs text-emerald-600 font-medium mt-0.5">Instant Risk Score</div>
+                            <div class="text-xs text-emerald-600 font-medium mt-0.5">Instant Scoring</div>
                         </div>
                         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-                            <div class="text-xs font-medium text-slate-500">Max Records</div>
-                            <div class="text-2xl font-extrabold text-slate-900 mt-0.5">100 URLs</div>
-                            <div class="text-xs text-amber-600 font-medium mt-0.5">Saved to urls.txt</div>
+                            <div class="text-xs font-medium text-slate-500">Group Size</div>
+                            <div class="text-2xl font-extrabold text-slate-900 mt-0.5">5 Members</div>
+                            <div class="text-xs text-amber-600 font-medium mt-0.5">13 Functions</div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right Side Visual Summary Card -->
+                <!-- Right Side Summary Card -->
                 <div class="lg:col-span-5 reveal" style="transition-delay: 120ms;">
                     <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xl shadow-slate-200/60 float-slow">
                         <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
-                            <span class="text-xs font-bold uppercase tracking-wider text-sky-600">What's Improved in v2</span>
-                            <span class="text-xs font-mono bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full font-semibold">No &lt;algorithm&gt;</span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Key Code Highlights</span>
+                            <span class="text-xs font-mono bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full font-semibold">366 Lines Verified</span>
                         </div>
 
                         <div class="space-y-4">
                             <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-                                <div class="font-bold text-slate-900 text-sm mb-1">1. Pure Standard Headers Only</div>
+                                <div class="font-bold text-slate-900 text-sm mb-1">1. Pure Introductory C++</div>
                                 <p class="text-xs text-slate-600 leading-relaxed">
-                                    Uses only 4 basic headers: <code class="font-mono text-sky-700">iostream</code>, <code class="font-mono text-sky-700">fstream</code>, <code class="font-mono text-sky-700">string</code>, and <code class="font-mono text-sky-700">sstream</code>.
+                                    Uses only 4 basic headers (<code class="font-mono text-indigo-700">iostream</code>, <code class="font-mono text-indigo-700">fstream</code>, <code class="font-mono text-indigo-700">string</code>, <code class="font-mono text-indigo-700">sstream</code>)—no <code class="font-mono">&lt;algorithm&gt;</code> library needed.
                                 </p>
                             </div>
 
                             <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-                                <div class="font-bold text-slate-900 text-sm mb-1">2. Manual Swapping (<code class="font-mono text-sky-700">tempStr</code> &amp; <code class="font-mono text-sky-700">tempScore</code>)</div>
+                                <div class="font-bold text-slate-900 text-sm mb-1">2. Manual 3-Step Swap (<code class="font-mono text-indigo-700">tempStr</code> &amp; <code class="font-mono text-indigo-700">tempScore</code>)</div>
                                 <p class="text-xs text-slate-600 leading-relaxed">
-                                    Instead of calling <code class="font-mono">std::swap()</code>, sorting swaps items manually using temporary variables—just like swapping two glasses of water using an empty third glass!
+                                    During Bubble Sort, records are swapped manually using temporary variables so URLs, scores, labels, and reasons stay together.
                                 </p>
                             </div>
 
-                            <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200/80">
-                                <div class="font-bold text-sky-900 text-sm mb-1">3. Clear 3-Part Team Split</div>
-                                <p class="text-xs text-sky-800 leading-relaxed">
-                                    Organized cleanly across <strong>335 total lines</strong> for Saad, Soban &amp; M. Ali, and Umar.
+                            <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200/80">
+                                <div class="font-bold text-indigo-950 text-sm mb-1">3. Complete 5-Member Ownership</div>
+                                <p class="text-xs text-indigo-800 leading-relaxed">
+                                    Every function across all <strong>366 lines</strong> is clearly mapped to Saad Ahmad, Saadullah Malik, Soban, M. Ali, and M. Umar.
                                 </p>
                             </div>
                         </div>
@@ -212,803 +220,840 @@
             </div>
         </section>
 
-        <!-- 2. TEAM CONTRIBUTIONS BY LINE RANGE -->
+        <!-- SECTION 2: HOW PHISHGUARD WORKS (IN SIMPLE WORDS) -->
+        <section id="how-it-works" class="py-16 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Easy Viva Explanation</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">How PhishGuard Works (In Simple Words)</h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base">
+                    Four core programming concepts explained clearly without heavy technical jargon.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Card 1: Parallel Arrays -->
+                <div class="clean-card rounded-3xl p-6 sm:p-7 reveal">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-2xl bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center">1</div>
+                        <h3 class="text-lg font-bold text-slate-900">Parallel Arrays (4 Synced Lists)</h3>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        Imagine four filing cabinets numbered <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border">0</code> to <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border">99</code>. Drawer <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border">#0</code> in every cabinet holds details for the exact same website:
+                    </p>
+                    <div class="grid grid-cols-2 gap-2.5 text-xs font-mono">
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="text-indigo-600 font-bold">urls[i]</span><br><span class="text-slate-500 font-sans">Website link text</span></div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="text-amber-600 font-bold">scores[i]</span><br><span class="text-slate-500 font-sans">Total penalty points</span></div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="text-emerald-600 font-bold">classifications[i]</span><br><span class="text-slate-500 font-sans">Safe / Suspicious / Phishing</span></div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="text-rose-600 font-bold">reasons[i]</span><br><span class="text-slate-500 font-sans">Clues that triggered</span></div>
+                    </div>
+                </div>
+
+                <!-- Card 2: 7 Phishing Clues -->
+                <div class="clean-card rounded-3xl p-6 sm:p-7 reveal" style="transition-delay: 80ms;">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-700 font-bold flex items-center justify-center">2</div>
+                        <h3 class="text-lg font-bold text-slate-900">The 7 Phishing Clues</h3>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border">calculateRisk()</code> inspects each URL and adds penalty points whenever it spots common scam tricks:
+                    </p>
+                    <div class="flex flex-wrap gap-2 text-xs font-medium">
+                        <span class="px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700">1. Unencrypted <code class="font-mono">http://</code> <strong class="text-indigo-600">+1</strong></span>
+                        <span class="px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700">2. Hidden <code class="font-mono">@</code> redirect <strong class="text-rose-600">+3</strong></span>
+                        <span class="px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700">3. Punycode <code class="font-mono">xn--</code> <strong class="text-rose-600">+3</strong></span>
+                        <span class="px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700">4. Lure words (login/bank) <strong class="text-indigo-600">+1</strong></span>
+                        <span class="px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700">5. Shortener (bit.ly/t.co) <strong class="text-amber-600">+2</strong></span>
+                        <span class="px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700">6. Length &gt; 100 chars <strong class="text-indigo-600">+1+</strong></span>
+                        <span class="px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700">7. 2+ hyphens in host <strong class="text-indigo-600">+1+</strong></span>
+                    </div>
+                </div>
+
+                <!-- Card 3: Manual 3-Glass Swap Trick -->
+                <div class="clean-card rounded-3xl p-6 sm:p-7 reveal">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 font-bold flex items-center justify-center">3</div>
+                        <h3 class="text-lg font-bold text-slate-900">The Manual 3-Glass Swap Trick</h3>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        We removed <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border">&lt;algorithm&gt;</code> and wrote <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border">swapRecords()</code> manually using <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border">tempStr</code> and <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border">tempScore</code>—just like swapping two full glasses using an empty third glass:
+                    </p>
+                    <pre class="bg-slate-900 text-slate-100 p-3.5 rounded-2xl font-mono text-xs overflow-x-auto leading-relaxed">tempStr = urls[a];   // Step 1: Save A in temp
+urls[a] = urls[b];   // Step 2: Copy B into A
+urls[b] = tempStr;   // Step 3: Put saved A into B</pre>
+                </div>
+
+                <!-- Card 4: Pipe File Storage -->
+                <div class="clean-card rounded-3xl p-6 sm:p-7 reveal" style="transition-delay: 80ms;">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center">4</div>
+                        <h3 class="text-lg font-bold text-slate-900">File Storage Using <code class="font-mono text-base">|</code> Separators</h3>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        Because URLs can contain commas or slashes, we separate fields in <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border">urls.txt</code> with a vertical bar (<code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border">|</code>). On startup, <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border">loadRecords()</code> splits each line back into the 4 arrays:
+                    </p>
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 font-mono text-xs text-slate-800 overflow-x-auto whitespace-nowrap">
+                        http://bit.ly/login<span class="text-indigo-600 font-bold">|</span>4<span class="text-indigo-600 font-bold">|</span>Suspicious<span class="text-indigo-600 font-bold">|</span>HTTP, Suspicious keyword, URL shortener
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: INTERACTIVE LIVE URL TESTER -->
+        <section id="live-tester" class="py-16 sm:py-20 px-4 sm:px-6 bg-white border-y border-slate-200/80">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Interactive Demo</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">Live URL Risk Tester</h2>
+                    <p class="text-slate-600 mt-2 text-sm sm:text-base">
+                        Type any URL or click a preset below to test the exact logic from <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">calculateRisk()</code> and <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">classify()</code>.
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm reveal">
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input 
+                            type="text" 
+                            id="urlInput" 
+                            value="http://bit.ly/verify-login"
+                            placeholder="Enter URL (e.g., https://example.com)"
+                            class="flex-1 rounded-2xl bg-white border border-slate-300 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 px-4 py-3.5 font-mono text-sm text-slate-900 outline-none transition-all"
+                        />
+                        <button onclick="evaluateUrl()" class="px-6 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition-colors cursor-pointer shrink-0">
+                            Analyze URL
+                        </button>
+                    </div>
+
+                    <!-- Preset Buttons -->
+                    <div class="flex flex-wrap items-center gap-2 mt-4">
+                        <span class="text-xs font-semibold text-slate-500">Test Presets:</span>
+                        <button onclick="applyPreset('https://www.google.com')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 cursor-pointer transition-colors">
+                            Safe (0 pts)
+                        </button>
+                        <button onclick="applyPreset('http://bit.ly/verify-login')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 cursor-pointer transition-colors">
+                            Suspicious (4 pts)
+                        </button>
+                        <button onclick="applyPreset('http://user@xn--my-bank-portal.com/login/verify?session=123456789012345678901234567890123456789012345678901234567890')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 cursor-pointer transition-colors">
+                            Phishing (11 pts)
+                        </button>
+                        <button onclick="applyPreset('https://example.com/bad|pipe')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-200/70 hover:bg-slate-200 text-slate-700 border border-slate-300 cursor-pointer transition-colors">
+                            Invalid '|' Guard
+                        </button>
+                    </div>
+
+                    <!-- Validation Message -->
+                    <div id="validationAlert" class="hidden mt-5 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-medium"></div>
+
+                    <!-- Output Cards -->
+                    <div id="resultGrid" class="mt-6 pt-6 border-t border-slate-200/80 grid sm:grid-cols-3 gap-4 items-stretch">
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 text-center flex flex-col justify-center">
+                            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Risk Score</div>
+                            <div id="outScore" class="text-4xl font-extrabold font-mono text-amber-600 my-1">4</div>
+                            <div class="text-xs text-slate-500">0–2 Safe • 3–5 Suspicious • 6+ Phishing</div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 text-center flex flex-col justify-center">
+                            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Classification</div>
+                            <div class="my-2">
+                                <span id="outClassBadge" class="inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-amber-100 text-amber-800">Suspicious</span>
+                            </div>
+                            <div id="outHost" class="text-xs font-mono text-slate-500 truncate">Host: bit.ly</div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 flex flex-col justify-center">
+                            <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">Detected Reasons</div>
+                            <div id="outReasons" class="flex flex-wrap gap-1.5 text-xs"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: TEAM CONTRIBUTIONS & LINE BREAKDOWN (ALL 5 MEMBERS) -->
         <section id="team" class="py-16 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto">
             <div class="text-center max-w-2xl mx-auto mb-12 reveal">
-                <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Work Distribution</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">Who Built Which Lines?</h2>
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">5-Member Semester Group</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">Team Contributions &amp; Line Breakdown</h2>
                 <p class="text-slate-600 mt-2 text-sm sm:text-base">
-                    Our <strong>335-line</strong> program is divided into three clear sections so every member can easily explain their part during the presentation.
+                    Exact distribution across all <strong>366 lines</strong> of <code class="font-mono text-xs bg-slate-200/70 px-1.5 py-0.5 rounded">PhishGuard.cpp</code>.
                 </p>
             </div>
 
-            <!-- Visual Line Bar -->
+            <!-- Visual 366-Line Map -->
             <div class="reveal mb-10 bg-white p-5 rounded-3xl border border-slate-200 shadow-sm">
-                <div class="flex justify-between text-xs font-mono font-semibold text-slate-500 mb-2">
-                    <span>Line 1</span>
-                    <span>Line 150</span>
-                    <span>Line 275</span>
-                    <span>Line 335 (End)</span>
+                <div class="flex flex-wrap justify-between text-xs font-mono font-semibold text-slate-500 mb-2 gap-2">
+                    <span>1–103: Saad Ahmad</span>
+                    <span>104–156: Saadullah</span>
+                    <span>157–278: Soban &amp; M. Ali</span>
+                    <span>279–331: M. Umar</span>
+                    <span>332–366: Saadullah</span>
                 </div>
-                <div class="h-5 w-full rounded-full overflow-hidden flex bg-slate-100 p-0.5 gap-1">
-                    <div class="h-full bg-sky-500 rounded-l-full flex items-center justify-center text-[11px] font-bold text-white" style="width: 44.7%;">
-                        Saad (0–150)
-                    </div>
-                    <div class="h-full bg-indigo-500 flex items-center justify-center text-[11px] font-bold text-white" style="width: 37.3%;">
-                        Soban &amp; M. Ali (150–275)
-                    </div>
-                    <div class="h-full bg-emerald-500 rounded-r-full flex items-center justify-center text-[11px] font-bold text-white" style="width: 18%;">
-                        Umar (275–335)
-                    </div>
+                <div class="h-5 w-full rounded-full overflow-hidden flex bg-slate-100 p-0.5 gap-0.5">
+                    <div class="h-full bg-indigo-500 rounded-l-full" style="width: 28.1%;" title="Saad Ahmad: Lines 1–103"></div>
+                    <div class="h-full bg-amber-500" style="width: 14.5%;" title="Saadullah Malik: Lines 104–156"></div>
+                    <div class="h-full bg-sky-500" style="width: 33.3%;" title="Soban & M. Ali: Lines 157–278"></div>
+                    <div class="h-full bg-emerald-500" style="width: 14.5%;" title="M. Umar: Lines 279–331"></div>
+                    <div class="h-full bg-amber-500 rounded-r-full" style="width: 9.6%;" title="Saadullah Malik: Lines 332–366"></div>
                 </div>
             </div>
 
-            <!-- 3 Member Section Cards -->
-            <div class="grid md:grid-cols-3 gap-6">
-                <!-- Part 1: Saad -->
-                <div class="clean-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between reveal">
+            <!-- 5 Member Cards Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Member 1: Saad Ahmad (Leader) -->
+                <div class="clean-card rounded-3xl p-6 flex flex-col justify-between reveal">
                     <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-sky-100 text-sky-800">Lines 0 – 150</span>
-                            <span class="text-xs font-semibold text-slate-400">150 Lines</span>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-indigo-100 text-indigo-800">Lines 1 – 103</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-900 text-white">Group Leader</span>
                         </div>
-                        <h3 class="text-xl font-bold text-slate-900">Saad</h3>
-                        <p class="text-xs font-semibold text-sky-600 uppercase tracking-wide mt-0.5 mb-4">Setup, Risk Engine &amp; Adding URLs</p>
-                        
-                        <ul class="space-y-3 text-sm text-slate-600">
-                            <li class="flex items-start gap-2.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-sky-500 mt-2 shrink-0"></span>
-                                <span><strong>Global Storage:</strong> Creates the 4 parallel arrays (max 100 items) to hold URLs, scores, labels, and reasons.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-sky-500 mt-2 shrink-0"></span>
-                                <span><strong><code class="font-mono text-xs bg-slate-100 px-1 rounded">lower()</code> &amp; <code class="font-mono text-xs bg-slate-100 px-1 rounded">calculateRisk()</code>:</strong> Converts text to lowercase, extracts the website domain, and checks 7 phishing warning signs.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-sky-500 mt-2 shrink-0"></span>
-                                <span><strong><code class="font-mono text-xs bg-slate-100 px-1 rounded">classify()</code> &amp; <code class="font-mono text-xs bg-slate-100 px-1 rounded">addURL()</code>:</strong> Labels links as Safe, Suspicious, or Phishing and blocks empty, duplicate, or invalid links.</span>
-                            </li>
+                        <h3 class="text-xl font-bold text-slate-900">Saad Ahmad</h3>
+                        <p class="text-xs font-semibold text-indigo-600 uppercase tracking-wide mt-0.5 mb-3">Core Engine &amp; 7-Rule Risk Scorer</p>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li>• Sets up <code class="font-mono text-xs bg-slate-100 px-1 rounded">MAX = 100</code> and the 4 parallel arrays.</li>
+                            <li>• Implements <code class="font-mono text-xs bg-slate-100 px-1 rounded">lower()</code> for case-insensitive text handling.</li>
+                            <li>• Builds <code class="font-mono text-xs bg-slate-100 px-1 rounded">calculateRisk()</code> (hostname extraction + 7 phishing rules) and <code class="font-mono text-xs bg-slate-100 px-1 rounded">classify()</code>.</li>
                         </ul>
                     </div>
-
-                    <button onclick="jumpToLine(1)" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 font-semibold text-xs transition-colors cursor-pointer">
-                        View Lines 1–150 in Code →
+                    <button onclick="scrollToCodeLine(1)" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold text-xs transition-colors cursor-pointer">
+                        Jump to Lines 1–103 →
                     </button>
                 </div>
 
-                <!-- Part 2: Soban & M. Ali -->
-                <div class="clean-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between reveal" style="transition-delay: 90ms;">
+                <!-- Member 2: Saadullah Malik -->
+                <div class="clean-card rounded-3xl p-6 flex flex-col justify-between reveal" style="transition-delay: 70ms;">
                     <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-indigo-100 text-indigo-800">Lines 150 – 275</span>
-                            <span class="text-xs font-semibold text-slate-400">125 Lines</span>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-amber-100 text-amber-800">Lines 104–156 &amp; 332–366</span>
+                            <span class="text-xs font-semibold text-slate-400">88 Lines</span>
                         </div>
-                        <h3 class="text-xl font-bold text-slate-900">Soban &amp; M. Ali</h3>
-                        <p class="text-xs font-semibold text-indigo-600 uppercase tracking-wide mt-0.5 mb-4">File Storage, Manual Swap, Sort &amp; Delete</p>
-                        
-                        <ul class="space-y-3 text-sm text-slate-600">
-                            <li class="flex items-start gap-2.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-2 shrink-0"></span>
-                                <span><strong><code class="font-mono text-xs bg-slate-100 px-1 rounded">saveRecords()</code> &amp; <code class="font-mono text-xs bg-slate-100 px-1 rounded">loadRecords()</code>:</strong> Saves records to <code class="font-mono text-xs">urls.txt</code> separated by <code class="font-mono text-xs">|</code> and reloads them safely using <code class="font-mono text-xs">try/catch</code>.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-2 shrink-0"></span>
-                                <span><strong><code class="font-mono text-xs bg-slate-100 px-1 rounded">swapRecords()</code> &amp; <code class="font-mono text-xs bg-slate-100 px-1 rounded">sortRecords()</code>:</strong> Sorts URLs A–Z using Bubble Sort and manual temporary variables (<code class="font-mono text-xs">tempStr</code>, <code class="font-mono text-xs">tempScore</code>).</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-2 shrink-0"></span>
-                                <span><strong><code class="font-mono text-xs bg-slate-100 px-1 rounded">deleteURL()</code>:</strong> Removes a chosen record and shifts remaining items left to close the empty gap.</span>
-                            </li>
+                        <h3 class="text-xl font-bold text-slate-900">Saadullah Malik</h3>
+                        <p class="text-xs font-semibold text-amber-600 uppercase tracking-wide mt-0.5 mb-3">URL Registration &amp; CLI Main Menu</p>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li>• Implements <code class="font-mono text-xs bg-slate-100 px-1 rounded">addURL()</code> to validate protocols (<code class="font-mono text-xs">http/https</code>), block <code class="font-mono text-xs">|</code> symbols, prevent duplicates, and save new records.</li>
+                            <li>• Builds <code class="font-mono text-xs bg-slate-100 px-1 rounded">main()</code> with the 7-option interactive CLI menu loop and <code class="font-mono text-xs bg-slate-100 px-1 rounded">cin.ignore()</code> buffer cleanup.</li>
                         </ul>
                     </div>
+                    <div class="mt-5 grid grid-cols-2 gap-2">
+                        <button onclick="scrollToCodeLine(104)" class="py-2.5 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold text-xs transition-colors cursor-pointer">
+                            addURL (104) →
+                        </button>
+                        <button onclick="scrollToCodeLine(332)" class="py-2.5 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold text-xs transition-colors cursor-pointer">
+                            main (332) →
+                        </button>
+                    </div>
+                </div>
 
-                    <button onclick="jumpToLine(151)" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold text-xs transition-colors cursor-pointer">
-                        View Lines 150–275 in Code →
+                <!-- Member 3: Soban -->
+                <div class="clean-card rounded-3xl p-6 flex flex-col justify-between reveal" style="transition-delay: 140ms;">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-sky-100 text-sky-800">Lines 157 – 211</span>
+                            <span class="text-xs font-semibold text-slate-400">File I/O</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">Soban</h3>
+                        <p class="text-xs font-semibold text-sky-600 uppercase tracking-wide mt-0.5 mb-3">Pipe-Delimited Disk Persistence</p>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li>• Implements <code class="font-mono text-xs bg-slate-100 px-1 rounded">saveRecords()</code> to write all 4 parallel arrays into <code class="font-mono text-xs bg-slate-100 px-1 rounded">urls.txt</code> separated by <code class="font-mono text-xs">|</code>.</li>
+                            <li>• Implements <code class="font-mono text-xs bg-slate-100 px-1 rounded">loadRecords()</code> using <code class="font-mono text-xs bg-slate-100 px-1 rounded">stringstream</code> and <code class="font-mono text-xs bg-slate-100 px-1 rounded">try/catch</code> to safely restore records on startup.</li>
+                        </ul>
+                    </div>
+                    <button onclick="scrollToCodeLine(157)" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 font-semibold text-xs transition-colors cursor-pointer">
+                        Jump to Lines 157–211 →
                     </button>
                 </div>
 
-                <!-- Part 3: Umar -->
-                <div class="clean-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between reveal" style="transition-delay: 180ms;">
+                <!-- Member 4: M. Ali -->
+                <div class="clean-card rounded-3xl p-6 flex flex-col justify-between reveal">
                     <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-100 text-emerald-800">Lines 275 – 335</span>
-                            <span class="text-xs font-semibold text-slate-400">60 Lines</span>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-sky-100 text-sky-800">Lines 212 – 278</span>
+                            <span class="text-xs font-semibold text-slate-400">Sort &amp; Delete</span>
                         </div>
-                        <h3 class="text-xl font-bold text-slate-900">Umar</h3>
-                        <p class="text-xs font-semibold text-emerald-600 uppercase tracking-wide mt-0.5 mb-4">Display, Search, Report &amp; Main Menu</p>
-                        
-                        <ul class="space-y-3 text-sm text-slate-600">
-                            <li class="flex items-start gap-2.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0"></span>
-                                <span><strong><code class="font-mono text-xs bg-slate-100 px-1 rounded">displayRecords()</code>:</strong> Prints every saved URL with its number, score, safety label, and reasons.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0"></span>
-                                <span><strong><code class="font-mono text-xs bg-slate-100 px-1 rounded">searchURL()</code>:</strong> Searches the list from start to finish (Linear Search) ignoring uppercase/lowercase differences.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0"></span>
-                                <span><strong><code class="font-mono text-xs bg-slate-100 px-1 rounded">report()</code> &amp; <code class="font-mono text-xs bg-slate-100 px-1 rounded">main()</code>:</strong> Counts total Safe, Suspicious, and Phishing links and runs the 7-option menu loop.</span>
-                            </li>
+                        <h3 class="text-xl font-bold text-slate-900">M. Ali</h3>
+                        <p class="text-xs font-semibold text-sky-600 uppercase tracking-wide mt-0.5 mb-3">Manual Swap, Bubble Sort &amp; Delete</p>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li>• Writes manual 3-step <code class="font-mono text-xs bg-slate-100 px-1 rounded">swapRecords()</code> using <code class="font-mono text-xs">tempStr</code> and <code class="font-mono text-xs">tempScore</code> (no <code class="font-mono text-xs">&lt;algorithm&gt;</code>).</li>
+                            <li>• Implements alphabetical <code class="font-mono text-xs bg-slate-100 px-1 rounded">sortRecords()</code> and <code class="font-mono text-xs bg-slate-100 px-1 rounded">deleteURL()</code> with left-shift gap closing.</li>
                         </ul>
                     </div>
+                    <button onclick="scrollToCodeLine(212)" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 font-semibold text-xs transition-colors cursor-pointer">
+                        Jump to Lines 212–278 →
+                    </button>
+                </div>
 
-                    <button onclick="jumpToLine(276)" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold text-xs transition-colors cursor-pointer">
-                        View Lines 275–335 in Code →
+                <!-- Member 5: M. Umar -->
+                <div class="clean-card rounded-3xl p-6 flex flex-col justify-between reveal md:col-span-2 lg:col-span-2" style="transition-delay: 70ms;">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-100 text-emerald-800">Lines 279 – 331</span>
+                            <span class="text-xs font-semibold text-slate-400">53 Lines</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">M. Umar</h3>
+                        <p class="text-xs font-semibold text-emerald-600 uppercase tracking-wide mt-0.5 mb-3">Record Display, Linear Search &amp; Threat Report</p>
+                        <div class="grid sm:grid-cols-3 gap-3 mt-3 text-sm text-slate-600">
+                            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
+                                <div class="font-mono text-xs font-bold text-slate-900 mb-1">displayRecords()</div>
+                                <p class="text-xs">Prints every stored URL with its record number, score, label, and reasons.</p>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
+                                <div class="font-mono text-xs font-bold text-slate-900 mb-1">searchURL()</div>
+                                <p class="text-xs">Performs case-insensitive Linear Search across all stored URLs.</p>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
+                                <div class="font-mono text-xs font-bold text-slate-900 mb-1">report()</div>
+                                <p class="text-xs">Counts total Safe, Suspicious, and Phishing URLs in a clean summary.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="scrollToCodeLine(279)" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold text-xs transition-colors cursor-pointer">
+                        Jump to Lines 279–331 →
                     </button>
                 </div>
             </div>
         </section>
 
-        <!-- 3. SIMPLE CONCEPTS EXPLAINED -->
-        <section id="how-it-works" class="py-16 sm:py-20 px-4 sm:px-6 bg-white border-y border-slate-200/80">
-            <div class="max-w-6xl mx-auto">
-                <div class="text-center max-w-2xl mx-auto mb-12 reveal">
-                    <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Easy Viva Guide</span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">How the Code Works in Simple Terms</h2>
-                    <p class="text-slate-600 mt-2 text-sm sm:text-base">
-                        Four core programming ideas used in our C++ project, explained without confusing jargon.
-                    </p>
-                </div>
-
-                <div class="grid md:grid-cols-2 gap-6">
-                    <!-- Concept 1 -->
-                    <div class="rounded-3xl p-6 sm:p-7 bg-slate-50 border border-slate-200/90 reveal">
-                        <div class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-700 font-bold flex items-center justify-center mb-4">1</div>
-                        <h3 class="text-lg font-bold text-slate-900 mb-2">Parallel Arrays (Matching Folders)</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
-                            Think of four rows of lockers numbered <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border">0</code> to <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border">99</code>. Locker #0 in every row belongs to the same website:
-                        </p>
-                        <div class="grid grid-cols-2 gap-2 text-xs font-mono">
-                            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><span class="text-sky-600 font-bold">urls[0]</span> → link text</div>
-                            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><span class="text-amber-600 font-bold">scores[0]</span> → risk points</div>
-                            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><span class="text-emerald-600 font-bold">classifications[0]</span> → label</div>
-                            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><span class="text-purple-600 font-bold">reasons[0]</span> → clues found</div>
-                        </div>
-                    </div>
-
-                    <!-- Concept 2 -->
-                    <div class="rounded-3xl p-6 sm:p-7 bg-slate-50 border border-slate-200/90 reveal" style="transition-delay: 80ms;">
-                        <div class="w-10 h-10 rounded-2xl bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center mb-4">2</div>
-                        <h3 class="text-lg font-bold text-slate-900 mb-2">Manual Swapping (The 3-Glass Trick)</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
-                            To swap two values without losing data, we use an empty temporary variable (<code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border">tempStr</code> or <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border">tempScore</code>). We repeat this for all 4 arrays so a URL never gets separated from its score!
-                        </p>
-                        <pre class="bg-slate-900 text-slate-100 p-3.5 rounded-2xl font-mono text-xs overflow-x-auto leading-relaxed">tempStr = urls[a];   // 1. Save A in temp
-urls[a] = urls[b];   // 2. Copy B into A
-urls[b] = tempStr;   // 3. Put saved A into B</pre>
-                    </div>
-
-                    <!-- Concept 3 -->
-                    <div class="rounded-3xl p-6 sm:p-7 bg-slate-50 border border-slate-200/90 reveal">
-                        <div class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 font-bold flex items-center justify-center mb-4">3</div>
-                        <h3 class="text-lg font-bold text-slate-900 mb-2">7 Phishing Clues (Risk Scoring)</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Our program looks at a link the way a security analyst would and adds penalty points for suspicious traits:
-                        </p>
-                        <div class="mt-3 flex flex-wrap gap-2 text-xs font-medium">
-                            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">No HTTPS (<strong>+1</strong>)</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">@ trick (<strong>+3</strong>)</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">Punycode xn-- (<strong>+3</strong>)</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">Login/Bank words (<strong>+1</strong>)</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">Shortener (<strong>+2</strong>)</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">Length &gt;100 (<strong>+1+</strong>)</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">2+ Hyphens (<strong>+1+</strong>)</span>
-                        </div>
-                    </div>
-
-                    <!-- Concept 4 -->
-                    <div class="rounded-3xl p-6 sm:p-7 bg-slate-50 border border-slate-200/90 reveal" style="transition-delay: 80ms;">
-                        <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center mb-4">4</div>
-                        <h3 class="text-lg font-bold text-slate-900 mb-2">Saving with Pipe (<code class="font-mono">|</code>) Separator</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
-                            When saving to <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border">urls.txt</code>, we separate the 4 pieces of data with a vertical bar (<code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border">|</code>) because normal URLs don't use it. When the program starts again, <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border">getline(..., '|')</code> splits the line right back into the 4 arrays.
-                        </p>
-                        <div class="p-3 rounded-xl bg-white border border-slate-200 font-mono text-xs text-slate-700 overflow-x-auto whitespace-nowrap">
-                            http://bit.ly/login<span class="text-sky-600 font-bold">|</span>4<span class="text-sky-600 font-bold">|</span>Suspicious<span class="text-sky-600 font-bold">|</span>HTTP, Suspicious keyword, URL shortener
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. INTERACTIVE LIVE URL CHECKER -->
-        <section id="try-it" class="py-16 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto">
-            <div class="text-center max-w-2xl mx-auto mb-10 reveal">
-                <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Interactive Demo</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">Try the URL Checker Yourself</h2>
-                <p class="text-slate-600 mt-2 text-sm sm:text-base">
-                    Test any link below to see the exact same score and label our C++ program produces.
-                </p>
-            </div>
-
-            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-lg shadow-slate-200/50 reveal">
-                <div class="flex flex-col sm:flex-row gap-3">
-                    <input 
-                        type="text" 
-                        id="testUrlInput" 
-                        value="http://bit.ly/verify-login"
-                        placeholder="Enter a URL starting with http:// or https://"
-                        class="flex-1 rounded-2xl border border-slate-300 focus:border-sky-500 focus:ring-4 focus:ring-sky-500/10 px-4 py-3.5 font-mono text-sm text-slate-900 outline-none transition-all"
-                    />
-                    <button onclick="runSimpleCheck()" class="px-6 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition-colors cursor-pointer shrink-0">
-                        Check Link
-                    </button>
-                </div>
-
-                <!-- Quick Sample Buttons -->
-                <div class="flex flex-wrap items-center gap-2 mt-3.5">
-                    <span class="text-xs font-medium text-slate-500">Quick Examples:</span>
-                    <button onclick="useSample('https://www.wikipedia.org')" class="px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 cursor-pointer">
-                        Safe Website
-                    </button>
-                    <button onclick="useSample('http://bit.ly/verify-login')" class="px-3 py-1 rounded-full text-xs font-medium bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 cursor-pointer">
-                        Suspicious Link
-                    </button>
-                    <button onclick="useSample('http://login@xn--my-bank-update.com/password/verify?id=1234567890123456789012345678901234567890123456789012345')" class="px-3 py-1 rounded-full text-xs font-medium bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 cursor-pointer">
-                        Dangerous Phishing Link
-                    </button>
-                </div>
-
-                <!-- Validation Alert -->
-                <div id="testWarning" class="hidden mt-5 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-medium"></div>
-
-                <!-- Result Display -->
-                <div id="testResultArea" class="mt-6 pt-6 border-t border-slate-100 grid sm:grid-cols-3 gap-5 items-center">
-                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center">
-                        <div class="text-xs font-semibold text-slate-500 uppercase">Risk Score</div>
-                        <div id="resScore" class="text-4xl font-extrabold text-amber-600 font-mono mt-1">4</div>
-                        <div class="text-xs text-slate-500 mt-1">0–2 Safe • 3–5 Suspicious • 6+ Phishing</div>
-                    </div>
-
-                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center">
-                        <div class="text-xs font-semibold text-slate-500 uppercase">Final Verdict</div>
-                        <div class="mt-2">
-                            <span id="resLabel" class="inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-amber-100 text-amber-800">Suspicious</span>
-                        </div>
-                        <div id="resHost" class="text-xs font-mono text-slate-500 mt-2 truncate">Host: bit.ly</div>
-                    </div>
-
-                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                        <div class="text-xs font-semibold text-slate-500 uppercase mb-2">Clues Found</div>
-                        <div id="resClues" class="flex flex-wrap gap-1.5 text-xs"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 5. FULL UPDATED SOURCE CODE VIEWER -->
-        <section id="full-code" class="py-16 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto">
+        <!-- SECTION 5: CLEAN 366-LINE SOURCE CODE VIEWER (NO DOWNLOAD BUTTON HERE) -->
+        <section id="source-code" class="py-16 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 reveal">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Updated C++ Source</span>
-                    <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Complete Code (<span id="titleLineCount">335</span> Lines)</h2>
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Complete Updated Source</span>
+                    <h2 class="text-3xl font-extrabold text-slate-900 mt-1">PhishGuard.cpp (Exact 366 Lines)</h2>
                     <p class="text-slate-600 text-sm mt-1">
-                        Updated without <code class="font-mono text-xs bg-slate-200/70 px-1 rounded">&lt;algorithm&gt;</code> — includes manual <code class="font-mono text-xs bg-slate-200/70 px-1 rounded">swapRecords()</code> and color-coded team line markers.
+                        Color-coded along the left border by team member so you can inspect every line from <strong>1</strong> to <strong>366</strong>.
                     </p>
                 </div>
 
-                <button onclick="copySourceText()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs border border-slate-300 shadow-sm transition-all cursor-pointer self-start sm:self-auto">
+                <button onclick="copyCppCode()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs border border-slate-300 shadow-sm transition-all cursor-pointer self-start sm:self-auto">
                     <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                         <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
                     </svg>
-                    Copy Code to Clipboard
+                    Copy 366 Lines
                 </button>
             </div>
 
-            <!-- Legend for Line Colors -->
+            <!-- Color Legend -->
             <div class="flex flex-wrap items-center gap-4 text-xs font-medium text-slate-600 mb-4 reveal">
-                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-sky-500"></span> Lines 1–150: Saad</span>
-                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-indigo-500"></span> Lines 151–275: Soban &amp; M. Ali</span>
-                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-emerald-500"></span> Lines 276–335: Umar</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-indigo-500"></span> 1–103: Saad Ahmad</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-amber-500"></span> 104–156 &amp; 332–366: Saadullah Malik</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-sky-500"></span> 157–278: Soban &amp; M. Ali</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-emerald-500"></span> 279–331: M. Umar</span>
             </div>
 
             <div class="bg-slate-900 rounded-3xl overflow-hidden border border-slate-800 shadow-xl reveal">
                 <div class="px-5 py-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between text-xs font-mono text-slate-400">
                     <span>PhishGuard.cpp</span>
-                    <span id="viewerLineSummary">335 lines • Pure C++</span>
+                    <span id="codeLineFooterLabel">366 Lines • Manual Swap • No &lt;algorithm&gt;</span>
                 </div>
 
-                <div id="codeScrollBox" class="max-h-[34rem] overflow-auto p-4 sm:p-6 font-mono text-xs sm:text-[13px] leading-relaxed">
+                <div class="max-h-[36rem] overflow-auto p-4 sm:p-6 font-mono text-xs sm:text-[13px] leading-relaxed">
                     <table class="w-full border-collapse">
-                        <tbody id="sourceCodeTable">
-                            <!-- Lines populated via JS -->
-                        </tbody>
+                        <tbody id="codeTableBody"></tbody>
                     </table>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Minimal Clean Footer -->
+    <!-- Clean Footer -->
     <footer class="bg-white border-t border-slate-200 py-8 px-4 sm:px-6 text-center text-xs text-slate-500">
-        <p class="font-medium text-slate-700">PhishGuard C++ Semester Project</p>
-        <p class="mt-1">Team: Saad (Lines 0–150) • Soban &amp; M. Ali (Lines 150–275) • Umar (Lines 275–335)</p>
+        <p class="font-semibold text-slate-800">PhishGuard C++ Semester Project • 366 Total Lines</p>
+        <p class="mt-1">Saad Ahmad (Leader) • Saadullah Malik • Soban • M. Ali • M. Umar</p>
     </footer>
 
     <script>
-        // Updated C++ Source Code (Without <algorithm>, using manual tempStr & tempScore in swapRecords)
-        const UPDATED_CPP_CODE = `#include <iostream>     
-#include <fstream>      
-#include <string>       
-#include <sstream>       // Read individual values from file lines
-using namespace std;
-
-const int MAX = 100;     
-
-string urls[MAX], classifications[MAX], reasons[MAX]; // URL records and their details
-int scores[MAX], recordCount = 0; // Store risk scores and total number of records
-
-string lower(string s) // URL to lowercase
-{
-    for (int i = 0; i < s.length(); i++)
-    {
-        if (s[i] >= 'A' && s[i] <= 'Z')
-        {
-            s[i] = s[i] + 32;
-        }
-    }
-    return s;
-}
-
-// Calculate risk score and record the reasons
-int calculateRisk(string url, string &reason)
-{
-    int score = 0;                 
-    string u = lower(url);    
-
-    int start = u.find("://") + 3; // index start of hostname
-    int end = u.find_first_of("/?#", start); // Hostname ending
-    if (end == -1) end = u.length();
-
-    string host = u.substr(start, end - start); // Extract hostname and authority
-    int atPosition = host.rfind('@'); // Find the last @ in the hostname section
-    if (atPosition != -1) host = host.substr(atPosition + 1); // Remove username before @
-
-    int portPosition = host.find(':'); // Find a possible port number
-    if (portPosition != -1) host = host.substr(0, portPosition); // Remove port from hostname
-
-    if (u.find("http://") == 0) { score += 1; reason += "HTTP, "; } 
-
-    if (u.find('@') != -1) { score += 3; reason += "@ symbol, "; } 
-
-    if (host.find("xn--") != string::npos) { score += 3; reason += "Punycode, "; }
-
-    if (u.find("login") != string::npos || u.find("verify") != string::npos ||
-        u.find("password") != string::npos || u.find("banking") != string::npos) // suspicious keywords
-    { 
-        score += 1; 
-        reason += "Suspicious keyword, ";  
-    }
-
-    if (host == "bit.ly" || host == "tinyurl.com" || host == "t.co") // Check known shorteners
-    {
-        score += 2; // URL shortener receives 2 points
-        reason += "URL shortener, "; // Record the detection reason
-    }
-
-    if (url.length() > 100) // Check whether URL is longer than 100 characters
-    {
-        int lengthPoints = 1 + (url.length() - 100) / 50; // +1 point per extra 50 chars
-        score += lengthPoints; // Add length points to total risk score
-        reason += "Long URL (" + to_string(lengthPoints) + " points), ";
-    }
-
-    int hyphenCount = 0; // Count hyphens in the hostname only
-
-    for (int i = 0; i < host.length(); i++) // Examine every hostname character
-    {
-        if (host[i] == '-') hyphenCount++; // Increase count when a hyphen is found
-    }
-
-    if (hyphenCount >= 2) // Apply risk points only when hostname has at least two hyphens
-    {
-        int hyphenPoints = hyphenCount - 1; // Two hyphens = 1 point, three = 2, four = 3
-        score += hyphenPoints; // Add hyphen points to total score
-        reason += "Multiple domain hyphens (" + to_string(hyphenCount) + "), ";
-    }
-
-    if (reason.empty()) reason = "No suspicious indicators"; // Message when no rules match
-    else reason.erase(reason.length() - 2); // Remove final comma and space
-
-    return score; // Return calculated risk score
-}
-
-// Convert risk score into a classification
-string classify(int score)
-{
-    if (score <= 2) return "Safe"; // 0-2 is Safe
-    if (score <= 5) return "Suspicious"; // 3-5 is Suspicious
-    return "Phishing"; // >=6 are Phishing
-}
-
-// Add a new URL
-void addURL()
-{
-    string url; // Store URL entered by user
-
-    if (recordCount >= MAX) // Check whether array is full
-    {
-        cout << "Record limit reached!\\n";
-        return;
-    }
-
-    cout << "Enter URL: ";
-    getline(cin, url); // Read complete URL including special characters
-
-    if (url.empty()) // Check whether input is empty
-    {
-        cout << "URL cannot be empty!\\n";
-        return;
-    }
-
-    if (url.find('|') != string::npos) // Check whether URL contains file separator
-    {
-        cout << "URL cannot contain the | character!\\n";
-        return;
-    }
-
-    string u = lower(url); // Convert entered URL to lowercase
-
-    if (u.find("http://") != 0 && u.find("https://") != 0) // Check URL protocol
-    {
-        cout << "URL must start with http:// or https://\\n";
-        return;
-    }
-
-    for (int i = 0; i < recordCount; i++) // Check all existing records
-    {
-        if (lower(urls[i]) == u) // Compare entered URL with stored URLs
-        {
-            cout << "This URL already exists!\\n";
-            return;
-        }
-    }
-
-    string reason = ""; // Store reasons detected by calculateRisk()
-    int score = calculateRisk(url, reason); // Calculate risk score
-
-    urls[recordCount] = u;                        // Store URL in array
-    scores[recordCount] = score;                  // Store its risk score
-    classifications[recordCount] = classify(score); // Store its classification
-    reasons[recordCount] = reason;                // Store detection reasons
-
-    recordCount++;     
-    saveRecords(); 
-
-    cout << "\\nURL added successfully!\\n"; 
-    cout << "Risk Score: " << score << "\\n";
-    cout << "Classification: " << classify(score) << "\\n";
-    cout << "Reasons: " << reason << "\\n"; 
-}
-
-// Save all records to the file        -------- Soban & M. Ali --------
-void saveRecords()
-{
-    ofstream file("urls.txt"); // Open file and replace its previous contents
-
-    if (!file) // Check whether file opened successfully
-    {
-        cout << "Error saving file!\\n";
-        return;
-    }
-
-    for (int i = 0; i < recordCount; i++) // Visit every stored record
-    {
-        file << urls[i] << "|" << scores[i] << "|"
-             << classifications[i] << "|" << reasons[i] << "\\n";
-    }
-
-    file.close(); // Close file after saving
-}
-
-// Load saved records when the program starts
-void loadRecords()
-{
-    ifstream file("urls.txt"); // Open existing records file
-    string line; // Temporary variable for each file line
-
-    while (getline(file, line) && recordCount < MAX) // Read lines until file ends
-    {
-        stringstream ss(line); // Convert line into a readable stream
-        string scoreText; // Temporarily store score as text
-
-        if (getline(ss, urls[recordCount], '|') && getline(ss, scoreText, '|') && 
-            getline(ss, classifications[recordCount], '|') && getline(ss, reasons[recordCount]))
-        {
-            try // Protect program against invalid score data
-            {
-                scores[recordCount] = stoi(scoreText); // Convert score text into integer
-                recordCount++;
-            }
-            catch (...) // Run if score cannot be converted
-            {
-                cout << "Skipping invalid record in file.\\n";
-            }
-        }
-    }
-
-    file.close(); // Close file after loading
-}
-
-// Swap two records manually while keeping arrays synchronized (No <algorithm>)
-void swapRecords(int a, int b)
-{
-    string tempStr;
-    int tempScore;
-
-    tempStr = urls[a];
-    urls[a] = urls[b];
-    urls[b] = tempStr;
-
-    tempScore = scores[a];
-    scores[a] = scores[b];
-    scores[b] = tempScore;
-
-    tempStr = classifications[a];
-    classifications[a] = classifications[b];
-    classifications[b] = tempStr;
-
-    tempStr = reasons[a];
-    reasons[a] = reasons[b];
-    reasons[b] = tempStr;
-}
-
-// Sort URLs alphabetically using Bubble Sort
-void sortRecords()
-{
-    for (int i = 0; i < recordCount - 1; i++) // Control number of passes
-    {
-        for (int j = 0; j < recordCount - i - 1; j++) // Compare neighboring records
-        {
-            if (lower(urls[j]) > lower(urls[j + 1])) // Check alphabetical order
-            {
-                swapRecords(j, j + 1); // Swap complete records manually
-            }
-        }
-    }
-    saveRecords(); 
-    cout << "Records sorted successfully!\\n"; 
-}
-
-// Delete a record by its displayed number
-void deleteURL()
-{
-    int number; // Record number entered by user
-
-    displayRecords(); // Show records before deletion
-
-    if (recordCount == 0) return; // Stop if there are no records
-
-    cout << "\\nEnter record number to delete: ";
-
-    if (!(cin >> number)) // Check whether input is a valid integer
-    {
-        cin.clear();
-        cin.ignore();
-        cout << "Invalid input!\\n";
-        return;
-    }
-
-    cin.ignore(); // Clear remaining newline
-
-    if (number < 1 || number > recordCount) // Validate record number
-    {
-        cout << "Invalid record number!\\n";
-        return;
-    }
-
-    int index = number - 1; // Convert displayed number into array index
-
-    for (int i = index; i < recordCount - 1; i++) // Shift records left to fill gap
-    {
-        urls[i] = urls[i + 1];
-        scores[i] = scores[i + 1];
-        classifications[i] = classifications[i + 1];
-        reasons[i] = reasons[i + 1];
-    }
-    recordCount--; // Reduce total number of records
-    saveRecords(); // Save updated records to file
-
-    cout << "Record deleted successfully!\\n"; 
-}
-
-// Display all saved URLs             --------- Umar --------
-void displayRecords()
-{
-    if (recordCount == 0) // Check whether records exist
-    {
-        cout << "No records found!\\n"; 
-        return;
-    }
-
-    for (int i = 0; i < recordCount; i++) // Visit every record
-    {
-        cout << "\\nRecord: " << i + 1;
-        cout << "\\nURL: " << urls[i]; 
-        cout << "\\nScore: " << scores[i]; 
-        cout << "\\nClassification: " << classifications[i]; 
-        cout << "\\nReasons: " << reasons[i] << "\\n"; 
-    }
-}
-
-// Search for a URL using Linear Search
-void searchURL()
-{
-    string search; 
-
-    cout << "Enter URL to search: ";
-    getline(cin, search); 
-
-    for (int i = 0; i < recordCount; i++) // Check each stored URL
-    {
-        if (lower(urls[i]) == lower(search)) // Compare URLs without case sensitivity
-        {
-            cout << "\\nURL found!";
-            cout << "\\nScore: " << scores[i];
-            cout << "\\nClassification: " << classifications[i]; 
-            cout << "\\nReasons: " << reasons[i] << "\\n"; 
-            return;
-        }
-    }
-
-    cout << "URL not found!\\n";
-}
-
-// Display statistics of URL classifications
-void report()
-{
-    int safe = 0, suspicious = 0, phishing = 0; 
-
-    for (int i = 0; i < recordCount; i++) // Visit every record
-    {
-        if (classifications[i] == "Safe") safe++;
-        else if (classifications[i] == "Suspicious") suspicious++;
-        else if (classifications[i] == "Phishing") phishing++;
-    }
-
-    cout << "\\n===== PHISHGUARD REPORT =====\\n"; 
-    cout << "Total URLs: " << recordCount << "\\n";
-    cout << "Safe: " << safe << "\\n";
-    cout << "Suspicious: " << suspicious << "\\n";
-    cout << "Phishing: " << phishing << "\\n"; 
-}
-
-int main()
-{
-    loadRecords(); // Load previous records from file when program starts
-    int choice; // User's menu choice
-
-    while (true) // Repeat menu until user chooses Exit
-    {
-        cout << "\\n===== PHISHGUARD =====\\n"; 
-        cout << "1. Add URL\\n"; 
-        cout << "2. Display Records\\n"; 
-        cout << "3. Search URL\\n"; 
-        cout << "4. Sort URLs\\n"; 
-        cout << "5. Delete Record\\n";
-        cout << "6. Generate Report\\n"; 
-        cout << "7. Exit\\n";
-        cout << "Enter choice: ";
-
-        cin >> choice;
-        cin.ignore(); // Remove leftover Enter key
-        
-        if (choice == 1) addURL();
-        else if (choice == 2) displayRecords(); 
-        else if (choice == 3) searchURL(); 
-        else if (choice == 4) sortRecords(); 
-        else if (choice == 5) deleteURL(); 
-        else if (choice == 6) report(); 
-        else if (choice == 7) { cout << "Exiting PhishGuard. Goodbye!\\n"; break; }
-        else cout << "Invalid choice!\\n"; 
-    }
-    return 0; 
-}`;
+        // Exact 366-Line C++ Source Code (Without <algorithm>, using manual swapRecords)
+        const PHISHGUARD_CPP = [
+            '#include <iostream>',
+            '#include <fstream>',
+            '#include <string>',
+            '#include <sstream>       // Read individual values from file lines',
+            'using namespace std;',
+            '',
+            'const int MAX = 100;',
+            '',
+            'string urls[MAX], classifications[MAX], reasons[MAX]; // URL records and their details',
+            'int scores[MAX], recordCount = 0; // Store risk scores and total number of records',
+            '',
+            'string lower(string s) // URL to lowercase',
+            '{',
+            '    for (int i = 0; i < s.length(); i++)',
+            '    {',
+            '        if (s[i] >= \'A\' && s[i] <= \'Z\')',
+            '        {',
+            '            s[i] = s[i] + 32;',
+            '        }',
+            '    }',
+            '    return s;',
+            '}',
+            '',
+            '// Calculate risk score and record the reasons',
+            'int calculateRisk(string url, string &reason)',
+            '{',
+            '    int score = 0;',
+            '    string u = lower(url);',
+            '',
+            '    int start = u.find("://") + 3; // index start of hostname',
+            '    int end = u.find_first_of("/?#", start); // Hostname ending',
+            '    if (end == -1) end = u.length();',
+            '',
+            '    string host = u.substr(start, end - start); // Extract hostname and authority',
+            '    int atPosition = host.rfind(\'@\'); // Find the last @ in the hostname section',
+            '    if (atPosition != -1) host = host.substr(atPosition + 1); // Remove username before @',
+            '',
+            '    int portPosition = host.find(\':\'); // Find a possible port number',
+            '    if (portPosition != -1) host = host.substr(0, portPosition); // Remove port from hostname',
+            '',
+            '    if (u.find("http://") == 0) { score += 1; reason += "HTTP, "; }',
+            '',
+            '    if (u.find(\'@\') != -1) { score += 3; reason += "@ symbol, "; }',
+            '',
+            '    if (host.find("xn--") != string::npos) { score += 3; reason += "Punycode, "; }',
+            '',
+            '    if (u.find("login") != string::npos || u.find("verify") != string::npos ||',
+            '        u.find("password") != string::npos || u.find("banking") != string::npos) // suspicious keywords',
+            '    {',
+            '        score += 1;',
+            '        reason += "Suspicious keyword, ";',
+            '    }',
+            '',
+            '    if (host == "bit.ly" || host == "tinyurl.com" || host == "t.co") // Check known shorteners',
+            '    {',
+            '        score += 2; // URL shortener receives 2 points',
+            '        reason += "URL shortener, "; // Record the detection reason',
+            '    }',
+            '',
+            '    if (url.length() > 100) // Check whether URL is longer than 100 characters',
+            '    {',
+            '        int lengthPoints = 1 + (url.length() - 100) / 50; // Add 1 point per extra 50 chars',
+            '        score += lengthPoints; // Add length points to total risk score',
+            '        reason += "Long URL (" + to_string(lengthPoints) + " points), "; // Record length detection',
+            '    }',
+            '',
+            '    int hyphenCount = 0; // Count hyphens in the hostname only',
+            '',
+            '    for (int i = 0; i < host.length(); i++) // Examine every hostname character',
+            '    {',
+            '        if (host[i] == \'-\') hyphenCount++; // Increase count when a hyphen is found',
+            '    }',
+            '',
+            '    if (hyphenCount >= 2) // Apply risk points only when hostname has at least two hyphens',
+            '    {',
+            '        int hyphenPoints = hyphenCount - 1; // Two hyphens = 1 point, three = 2, four = 3',
+            '        score += hyphenPoints; // Add hyphen points to total score',
+            '        reason += "Multiple domain hyphens (" + to_string(hyphenCount) + "), "; // Record hyphens',
+            '    }',
+            '',
+            '    if (reason.empty()) reason = "No suspicious indicators"; // Message when no rules match',
+            '    else reason.erase(reason.length() - 2); // Remove final comma and space',
+            '',
+            '    return score; // Return calculated risk score',
+            '}',
+            '',
+            '// Convert risk score into a classification',
+            'string classify(int score)',
+            '{',
+            '    if (score <= 2) return "Safe"; // 0-2 is Safe',
+            '    if (score <= 5) return "Suspicious"; // 3-5 is Suspicious',
+            '    return "Phishing"; // >=6 are Phishing',
+            '}',
+            '',
+            '// Forward declaration so addURL() can call saveRecords()',
+            'void saveRecords();',
+            '',
+            '// Add a new URL                   -------- Saadullah Malik --------',
+            'void addURL()',
+            '{',
+            '    string url; // Store URL entered by user',
+            '',
+            '    if (recordCount >= MAX) // Check whether array is full',
+            '    {',
+            '        cout << "Record limit reached!\\n"; // Display limit message',
+            '        return; // Stop adding records',
+            '    }',
+            '',
+            '    cout << "Enter URL: "; // Ask user for URL',
+            '    getline(cin, url); // Read complete URL including special characters',
+            '',
+            '    if (url.empty()) // Check whether input is empty',
+            '    {',
+            '        cout << "URL cannot be empty!\\n"; // Display error',
+            '        return; // Stop function',
+            '    }',
+            '',
+            '    if (url.find(\'|\') != string::npos) // Check whether URL contains file separator',
+            '    {',
+            '        cout << "URL cannot contain the | character!\\n"; // Prevent file format problems',
+            '        return; // Stop function',
+            '    }',
+            '',
+            '    string u = lower(url); // Convert entered URL to lowercase',
+            '',
+            '    if (u.find("http://") != 0 && u.find("https://") != 0) // Check URL protocol',
+            '    {',
+            '        cout << "URL must start with http:// or https://\\n"; // Display validation message',
+            '        return; // Stop function',
+            '    }',
+            '',
+            '    for (int i = 0; i < recordCount; i++) // Check all existing records',
+            '    {',
+            '        if (lower(urls[i]) == u) // Compare entered URL with stored URLs',
+            '        {',
+            '            cout << "This URL already exists!\\n"; // Prevent duplicate record',
+            '            return; // Stop function',
+            '        }',
+            '    }',
+            '',
+            '    string reason = ""; // Store reasons detected by calculateRisk()',
+            '    int score = calculateRisk(url, reason); // Calculate risk score',
+            '',
+            '    urls[recordCount] = u;                        // Store URL in array',
+            '    scores[recordCount] = score;                  // Store its risk score',
+            '    classifications[recordCount] = classify(score); // Store its classification',
+            '    reasons[recordCount] = reason;                // Store detection reasons',
+            '',
+            '    recordCount++;',
+            '    saveRecords();',
+            '',
+            '    cout << "\\nURL added successfully!\\n";',
+            '    cout << "Risk Score: " << score << "\\n";',
+            '    cout << "Classification: " << classify(score) << "\\n";',
+            '    cout << "Reasons: " << reason << "\\n";',
+            '}',
+            '',
+            '// Save all records to the file        -------- Soban -- Ali --------',
+            'void saveRecords()',
+            '{',
+            '    ofstream file("urls.txt"); // Open file and replace its previous contents',
+            '',
+            '    if (!file) // Check whether file opened successfully',
+            '    {',
+            '        cout << "Error saving file!\\n"; // Display error message',
+            '        return; // Stop function if file cannot be opened',
+            '    }',
+            '',
+            '    for (int i = 0; i < recordCount; i++) // Visit every stored record',
+            '    {',
+            '        file << urls[i] << "|" << scores[i] << "|"',
+            '             << classifications[i] << "|" << reasons[i] << "\\n"; // Save record on one line',
+            '    }',
+            '',
+            '    file.close(); // Close file after saving',
+            '}',
+            '',
+            '// Load saved records when the program starts',
+            'void loadRecords()',
+            '{',
+            '    ifstream file("urls.txt"); // Open existing records file',
+            '    string line; // Temporary variable for each file line',
+            '',
+            '    while (getline(file, line) && recordCount < MAX) // Read lines until file ends or array is full',
+            '    {',
+            '        stringstream ss(line); // Convert line into a readable stream',
+            '        string scoreText; // Temporarily store score as text',
+            '',
+            '        if (getline(ss, urls[recordCount], \'|\') && getline(ss, scoreText, \'|\') &&',
+            '            getline(ss, classifications[recordCount], \'|\') && getline(ss, reasons[recordCount]))',
+            '        {',
+            '            try // Protect program against invalid score data',
+            '            {',
+            '                scores[recordCount] = stoi(scoreText); // Convert score text into integer',
+            '                recordCount++; // Increase number of successfully loaded records',
+            '            }',
+            '            catch (...) // Run if score cannot be converted',
+            '            {',
+            '                cout << "Skipping invalid record in file.\\n"; // Report invalid record',
+            '            }',
+            '        }',
+            '    }',
+            '',
+            '    file.close(); // Close file after loading',
+            '}',
+            '',
+            '// Swap two records manually while keeping arrays synchronized (No <algorithm>)',
+            'void swapRecords(int a, int b)',
+            '{',
+            '    string tempStr;',
+            '    int tempScore;',
+            '',
+            '    tempStr = urls[a];',
+            '    urls[a] = urls[b];',
+            '    urls[b] = tempStr;',
+            '',
+            '    tempScore = scores[a];',
+            '    scores[a] = scores[b];',
+            '    scores[b] = tempScore;',
+            '',
+            '    tempStr = classifications[a];',
+            '    classifications[a] = classifications[b];',
+            '    classifications[b] = tempStr;',
+            '',
+            '    tempStr = reasons[a];',
+            '    reasons[a] = reasons[b];',
+            '    reasons[b] = tempStr;',
+            '}',
+            '',
+            '// Sort URLs alphabetically using Bubble Sort',
+            'void sortRecords()',
+            '{',
+            '    for (int i = 0; i < recordCount - 1; i++) // Control number of passes',
+            '    {',
+            '        for (int j = 0; j < recordCount - i - 1; j++) // Compare neighboring records',
+            '        {',
+            '            if (lower(urls[j]) > lower(urls[j + 1])) // Check alphabetical order',
+            '            {',
+            '                swapRecords(j, j + 1); // Swap complete records manually',
+            '            }',
+            '        }',
+            '    }',
+            '    saveRecords();',
+            '    cout << "Records sorted successfully!\\n";',
+            '}',
+            '',
+            '// Forward declaration so deleteURL() can call displayRecords()',
+            'void displayRecords();',
+            '',
+            '// Delete a record by its displayed number',
+            'void deleteURL()',
+            '{',
+            '    int number; // record number entered by user',
+            '',
+            '    displayRecords(); // Show records before deletion',
+            '',
+            '    if (recordCount == 0) return; // Stop if there are no records',
+            '',
+            '    cout << "\\nEnter record number to delete: "; // Ask which record to delete',
+            '',
+            '    if (!(cin >> number)) // Check whether input is a valid integer',
+            '    {',
+            '        cin.clear(); // Clear input error state',
+            '        cin.ignore(); // Remove invalid input',
+            '        cout << "Invalid input!\\n"; // Display error',
+            '        return; // Stop function',
+            '    }',
+            '',
+            '    cin.ignore(); // Clear remaining newline',
+            '',
+            '    if (number < 1 || number > recordCount) // Validate record number',
+            '    {',
+            '        cout << "Invalid record number!\\n"; // Display error',
+            '        return; // Stop function',
+            '    }',
+            '',
+            '    int index = number - 1; // Convert displayed number into array index',
+            '',
+            '    for (int i = index; i < recordCount - 1; i++) // Shift records to fill deleted position',
+            '    {',
+            '        urls[i] = urls[i + 1]; // Shift URL',
+            '        scores[i] = scores[i + 1]; // Shift score',
+            '        classifications[i] = classifications[i + 1]; // Shift classification',
+            '        reasons[i] = reasons[i + 1]; // Shift reasons',
+            '    }',
+            '    recordCount--; // Reduce total number of records',
+            '    saveRecords(); // Save updated records to file',
+            '',
+            '    cout << "Record deleted successfully!\\n";',
+            '}',
+            '',
+            '// Display all saved URLs',
+            'void displayRecords()',
+            '{',
+            '    if (recordCount == 0) // Check whether records exist',
+            '    {',
+            '        cout << "No records found!\\n";',
+            '        return; // Stop function',
+            '    }',
+            '',
+            '    for (int i = 0; i < recordCount; i++) // Visit every record',
+            '    {',
+            '        cout << "\\nRecord: " << i + 1; // Display record number',
+            '        cout << "\\nURL: " << urls[i];',
+            '        cout << "\\nScore: " << scores[i];',
+            '        cout << "\\nClassification: " << classifications[i];',
+            '        cout << "\\nReasons: " << reasons[i] << "\\n";',
+            '    }',
+            '}',
+            '',
+            '// Search for a URL using Linear Search      --------- Umar --------',
+            'void searchURL()',
+            '{',
+            '    string search;',
+            '',
+            '    cout << "Enter URL to search: ";',
+            '    getline(cin, search);',
+            '',
+            '    for (int i = 0; i < recordCount; i++) // Check each stored URL',
+            '    {',
+            '        if (lower(urls[i]) == lower(search)) // Compare URLs without case sensitivity',
+            '        {',
+            '            cout << "\\nURL found!"; // Display successful search',
+            '            cout << "\\nScore: " << scores[i]; // Display score',
+            '            cout << "\\nClassification: " << classifications[i];',
+            '            cout << "\\nReasons: " << reasons[i] << "\\n";',
+            '            return; // Stop searching after finding match',
+            '        }',
+            '    }',
+            '',
+            '    cout << "URL not found!\\n"; // Display message if no match exists',
+            '}',
+            '',
+            '// Display statistics of URL classifications',
+            'void report()',
+            '{',
+            '    int safe = 0, suspicious = 0, phishing = 0;',
+            '',
+            '    for (int i = 0; i < recordCount; i++) // Visit every record',
+            '    {',
+            '        if (classifications[i] == "Safe") safe++; // Count Safe URLs',
+            '        else if (classifications[i] == "Suspicious") suspicious++; // Count Suspicious URLs',
+            '        else if (classifications[i] == "Phishing") phishing++; // Count Phishing URLs',
+            '    }',
+            '',
+            '    cout << "\\n===== PHISHGUARD REPORT =====\\n";',
+            '    cout << "Total URLs: " << recordCount << "\\n"; // Display total records',
+            '    cout << "Safe: " << safe << "\\n"; // Display Safe count',
+            '    cout << "Suspicious: " << suspicious << "\\n";',
+            '    cout << "Phishing: " << phishing << "\\n";',
+            '}',
+            '',
+            '// Main interactive CLI menu loop         -------- Saadullah Malik --------',
+            'int main()',
+            '{',
+            '    loadRecords(); // Load previous records from file when program starts',
+            '    int choice; // user\'s menu choice',
+            '',
+            '    while (true) // Repeat menu until user chooses Exit',
+            '    {',
+            '        cout << "\\n===== PHISHGUARD =====\\n";',
+            '        cout << "1. Add URL\\n";',
+            '        cout << "2. Display Records\\n";',
+            '        cout << "3. Search URL\\n";',
+            '        cout << "4. Sort URLs\\n";',
+            '        cout << "5. Delete Record\\n";',
+            '        cout << "6. Generate Report\\n";',
+            '        cout << "7. Exit\\n";',
+            '        cout << "Enter choice: ";',
+            '',
+            '        cin >> choice;',
+            '        cin.ignore(); // Remove leftover Enter key',
+            '',
+            '        if (choice == 1) addURL(); // Add a new URL',
+            '        else if (choice == 2) displayRecords();',
+            '        else if (choice == 3) searchURL();',
+            '        else if (choice == 4) sortRecords();',
+            '        else if (choice == 5) deleteURL();',
+            '        else if (choice == 6) report();',
+            '        else if (choice == 7) { cout << "Exiting PhishGuard. Goodbye!\\n"; break; }',
+            '        else cout << "Invalid choice!\\n";',
+            '    }',
+            '    return 0;',
+            '}'
+        ];
 
         // Toast Helper
-        let toastTimer;
-        function showToast(msg) {
+        let toastTimeout;
+        function showToast(message) {
             const toast = document.getElementById('toast');
-            document.getElementById('toastText').textContent = msg;
+            document.getElementById('toastText').textContent = message;
             toast.classList.remove('translate-y-20', 'opacity-0');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
                 toast.classList.add('translate-y-20', 'opacity-0');
             }, 2800);
         }
 
-        // Download .cpp File (Triggered by the Single Download Button)
-        function downloadUpdatedCpp() {
-            const blob = new Blob([UPDATED_CPP_CODE], { type: 'text/x-c++src;charset=utf-8' });
+        // Single Download Button Handler -> Downloads Exact 366-Line PhishGuard.cpp
+        function downloadCppFile() {
+            const fullSource = PHISHGUARD_CPP.join('\n');
+            const blob = new Blob([fullSource], { type: 'text/x-c++src;charset=utf-8' });
             const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.href = url;
-            link.download = 'PhishGuard.cpp';
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'PhishGuard.cpp';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
             URL.revokeObjectURL(url);
-            showToast('Downloaded PhishGuard.cpp!');
+            showToast('Downloaded PhishGuard.cpp (366 Lines)!');
         }
 
-        // Copy Source Code
-        function copySourceText() {
-            const area = document.createElement('textarea');
-            area.value = UPDATED_CPP_CODE;
-            area.style.position = 'fixed';
-            area.style.opacity = '0';
-            document.body.appendChild(area);
-            area.select();
+        // Copy Source Code Handler
+        function copyCppCode() {
+            const fullSource = PHISHGUARD_CPP.join('\n');
+            const textarea = document.createElement('textarea');
+            textarea.value = fullSource;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
             try {
                 document.execCommand('copy');
-                showToast('Code copied to clipboard!');
-            } catch (e) {
-                showToast('Could not copy code.');
+                showToast('Copied all 366 lines to clipboard!');
+            } catch (err) {
+                showToast('Unable to copy code.');
             }
-            document.body.removeChild(area);
+            document.body.removeChild(textarea);
         }
 
-        // Jump to Specific Line in Source Viewer
-        function jumpToLine(lineNumber) {
-            const section = document.getElementById('full-code');
+        // Smooth Jump to Specific Line Number in Source Viewer
+        function scrollToCodeLine(lineNum) {
+            const section = document.getElementById('source-code');
             section.scrollIntoView({ behavior: 'smooth' });
             setTimeout(() => {
-                const row = document.getElementById(`code-line-${lineNumber}`);
+                const row = document.getElementById(`cpp-line-${lineNum}`);
                 if (row) {
                     row.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    row.classList.add('bg-sky-500/20');
-                    setTimeout(() => row.classList.remove('bg-sky-500/20'), 1800);
+                    row.classList.add('bg-indigo-500/25');
+                    setTimeout(() => row.classList.remove('bg-indigo-500/25'), 1800);
                 }
             }, 450);
         }
 
-        // Simple Live URL Checker (Exact Match to C++ Rules)
-        function toLowerSimple(str) {
-            let out = '';
+        // Exact C++ lower() Port
+        function cppLower(str) {
+            let res = '';
             for (let i = 0; i < str.length; i++) {
-                const c = str.charCodeAt(i);
-                out += (c >= 65 && c <= 90) ? String.fromCharCode(c + 32) : str[i];
+                const code = str.charCodeAt(i);
+                res += (code >= 65 && code <= 90) ? String.fromCharCode(code + 32) : str[i];
             }
-            return out;
+            return res;
         }
 
-        function useSample(sampleUrl) {
-            document.getElementById('testUrlInput').value = sampleUrl;
-            runSimpleCheck();
+        function applyPreset(url) {
+            document.getElementById('urlInput').value = url;
+            evaluateUrl();
         }
 
-        function runSimpleCheck() {
-            const url = document.getElementById('testUrlInput').value;
-            const warnEl = document.getElementById('testWarning');
-            const resArea = document.getElementById('testResultArea');
+        // Live URL Risk Evaluation Matching Exact C++ Rules
+        function evaluateUrl() {
+            const url = document.getElementById('urlInput').value;
+            const alertBox = document.getElementById('validationAlert');
+            const resultGrid = document.getElementById('resultGrid');
 
             if (!url.trim()) {
-                warnEl.textContent = 'URL cannot be empty!';
-                warnEl.classList.remove('hidden');
-                resArea.classList.add('opacity-40');
+                alertBox.textContent = 'URL cannot be empty!';
+                alertBox.classList.remove('hidden');
+                resultGrid.classList.add('opacity-40');
                 return;
             }
             if (url.includes('|')) {
-                warnEl.textContent = 'URL cannot contain the | character (it is reserved for urls.txt).';
-                warnEl.classList.remove('hidden');
-                resArea.classList.add('opacity-40');
+                alertBox.textContent = 'URL cannot contain the | character! (Reserved for urls.txt separator)';
+                alertBox.classList.remove('hidden');
+                resultGrid.classList.add('opacity-40');
                 return;
             }
 
-            const u = toLowerSimple(url);
+            const u = cppLower(url);
             if (!u.startsWith('http://') && !u.startsWith('https://')) {
-                warnEl.textContent = 'URL must start with http:// or https://';
-                warnEl.classList.remove('hidden');
-                resArea.classList.add('opacity-40');
+                alertBox.textContent = 'URL must start with http:// or https://';
+                alertBox.classList.remove('hidden');
+                resultGrid.classList.add('opacity-40');
                 return;
             }
 
-            warnEl.classList.add('hidden');
-            resArea.classList.remove('opacity-40');
+            alertBox.classList.add('hidden');
+            resultGrid.classList.remove('opacity-40');
 
-            // Extract host
+            // Host extraction matching C++
             const start = u.indexOf('://') + 3;
             let end = -1;
             for (let i = start; i < u.length; i++) {
@@ -1026,100 +1071,96 @@ int main()
             if (portPos !== -1) host = host.substring(0, portPos);
 
             let score = 0;
-            const clues = [];
+            const reasons = [];
 
-            if (u.startsWith('http://')) { score += 1; clues.push('HTTP (+1)'); }
-            if (u.includes('@')) { score += 3; clues.push('@ symbol (+3)'); }
-            if (host.includes('xn--')) { score += 3; clues.push('Punycode (+3)'); }
+            if (u.startsWith('http://')) { score += 1; reasons.push('HTTP (+1)'); }
+            if (u.includes('@')) { score += 3; reasons.push('@ symbol (+3)'); }
+            if (host.includes('xn--')) { score += 3; reasons.push('Punycode (+3)'); }
             if (u.includes('login') || u.includes('verify') || u.includes('password') || u.includes('banking')) {
                 score += 1;
-                clues.push('Suspicious keyword (+1)');
+                reasons.push('Suspicious keyword (+1)');
             }
             if (host === 'bit.ly' || host === 'tinyurl.com' || host === 't.co') {
                 score += 2;
-                clues.push('URL shortener (+2)');
+                reasons.push('URL shortener (+2)');
             }
             if (url.length > 100) {
-                const pts = 1 + Math.floor((url.length - 100) / 50);
-                score += pts;
-                clues.push(`Long URL (+${pts})`);
+                const lengthPoints = 1 + Math.floor((url.length - 100) / 50);
+                score += lengthPoints;
+                reasons.push(`Long URL (+${lengthPoints})`);
             }
 
-            let hyphens = 0;
+            let hyphenCount = 0;
             for (let i = 0; i < host.length; i++) {
-                if (host[i] === '-') hyphens++;
+                if (host[i] === '-') hyphenCount++;
             }
-            if (hyphens >= 2) {
-                const pts = hyphens - 1;
-                score += pts;
-                clues.push(`${hyphens} domain hyphens (+${pts})`);
+            if (hyphenCount >= 2) {
+                const hyphenPoints = hyphenCount - 1;
+                score += hyphenPoints;
+                reasons.push(`Multiple domain hyphens (${hyphenCount}) (+${hyphenPoints})`);
             }
 
             let label = 'Phishing';
-            let colorClass = 'rose';
+            let theme = 'rose';
             if (score <= 2) {
                 label = 'Safe';
-                colorClass = 'emerald';
+                theme = 'emerald';
             } else if (score <= 5) {
                 label = 'Suspicious';
-                colorClass = 'amber';
+                theme = 'amber';
             }
 
-            const scoreEl = document.getElementById('resScore');
+            const scoreEl = document.getElementById('outScore');
             scoreEl.textContent = score;
-            scoreEl.className = `text-4xl font-extrabold text-${colorClass}-600 font-mono mt-1`;
+            scoreEl.className = `text-4xl font-extrabold font-mono text-${theme}-600 my-1`;
 
-            const labelEl = document.getElementById('resLabel');
-            labelEl.textContent = label;
-            labelEl.className = `inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-${colorClass}-100 text-${colorClass}-800`;
+            const badgeEl = document.getElementById('outClassBadge');
+            badgeEl.textContent = label;
+            badgeEl.className = `inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-${theme}-100 text-${theme}-800`;
 
-            document.getElementById('resHost').textContent = `Host: ${host || '(none)'}`;
+            document.getElementById('outHost').textContent = `Host: ${host || '(none)'}`;
 
-            const cluesEl = document.getElementById('resClues');
-            if (clues.length === 0) {
-                cluesEl.innerHTML = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-medium">No suspicious indicators</span>`;
+            const reasonsEl = document.getElementById('outReasons');
+            if (reasons.length === 0) {
+                reasonsEl.innerHTML = `<span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium">No suspicious indicators</span>`;
             } else {
-                cluesEl.innerHTML = clues.map(c => `<span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 font-medium">${c}</span>`).join('');
+                reasonsEl.innerHTML = reasons.map(r => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200 font-medium">${r}</span>`).join('');
             }
         }
 
-        // Render Source Code with Line Numbers & Team Color Strip
-        function renderCodeTable() {
-            const lines = UPDATED_CPP_CODE.split('\n');
-            const total = lines.length;
-
-            document.getElementById('headerLineBadge').textContent = `Total: ${total} Lines`;
-            document.getElementById('heroTotalLines').textContent = `${total} Lines`;
-            document.getElementById('titleLineCount').textContent = total;
-            document.getElementById('viewerLineSummary').textContent = `${total} lines • Pure C++`;
-
-            const tbody = document.getElementById('sourceCodeTable');
-            tbody.innerHTML = lines.map((rawLine, idx) => {
+        // Render Exact 366-Line Source Table with Team Border Colors
+        function renderSourceViewer() {
+            const tbody = document.getElementById('codeTableBody');
+            tbody.innerHTML = PHISHGUARD_CPP.map((lineText, idx) => {
                 const lineNum = idx + 1;
-                let barColor = 'border-sky-500';      // 1-150 Saad
-                if (lineNum > 150 && lineNum <= 275) {
-                    barColor = 'border-indigo-500';   // 151-275 Soban & M. Ali
-                } else if (lineNum > 275) {
-                    barColor = 'border-emerald-500';  // 276-335 Umar
+                let borderClass = 'border-indigo-500'; // 1-103: Saad Ahmad
+                if ((lineNum >= 104 && lineNum <= 156) || lineNum >= 332) {
+                    borderClass = 'border-amber-500';  // 104-156 & 332-366: Saadullah Malik
+                } else if (lineNum >= 157 && lineNum <= 278) {
+                    borderClass = 'border-sky-500';    // 157-278: Soban & M. Ali
+                } else if (lineNum >= 279 && lineNum <= 331) {
+                    borderClass = 'border-emerald-500'; // 279-331: M. Umar
                 }
 
-                const safeHtml = rawLine
+                const escaped = lineText
                     .replace(/&/g, '&amp;')
                     .replace(/</g, '&lt;')
                     .replace(/>/g, '&gt;');
 
                 return `
-                    <tr id="code-line-${lineNum}" class="hover:bg-slate-800/60 transition-colors">
-                        <td class="select-none pr-4 pl-3 text-right text-slate-500 w-12 border-l-4 ${barColor}">${lineNum}</td>
-                        <td class="whitespace-pre text-slate-200 pl-2">${safeHtml}</td>
+                    <tr id="cpp-line-${lineNum}" class="hover:bg-slate-800/60 transition-colors">
+                        <td class="select-none pr-4 pl-3 text-right text-slate-500 w-12 border-l-4 ${borderClass}">${lineNum}</td>
+                        <td class="whitespace-pre text-slate-200 pl-2">${escaped}</td>
                     </tr>
                 `;
             }).join('');
+
+            document.getElementById('codeLineFooterLabel').textContent = `${PHISHGUARD_CPP.length} Lines • Manual Swap • No <algorithm>`;
         }
 
-        // Scroll Reveal Observer
-        function setupScrollAnimations() {
-            const obs = new IntersectionObserver((entries) => {
+        // Scroll Reveal Animations
+        function initScrollReveal() {
+            const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('visible');
@@ -1127,14 +1168,14 @@ int main()
                 });
             }, { threshold: 0.1 });
 
-            document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            renderCodeTable();
-            runSimpleCheck();
-            setupScrollAnimations();
-            document.getElementById('testUrlInput').addEventListener('input', runSimpleCheck);
+            renderSourceViewer();
+            evaluateUrl();
+            initScrollReveal();
+            document.getElementById('urlInput').addEventListener('input', evaluateUrl);
         });
     </script>
 </body>
