@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Computers Everywhere, Security Nowhere — Presentation Script</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page{size:A4;margin:0}
+  :root{
+    --ink:#10182e; --ink2:#2a3450; --mut:#697492; --line:#dfe4ee;
+    --cy:#0891b2; --cy2:#22d3ee; --vi:#7c3aed; --am:#b45309; --rd:#e11d48;
+    --paper:#fbfbf9; --panel:#f2f4f8;
+    --head:'Space Grotesk','Segoe UI',sans-serif; --body:'Inter','Segoe UI',sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#e9ecf3;color:var(--ink);font-family:var(--body);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{position:relative;width:210mm;height:297mm;overflow:hidden;background:var(--paper);page-break-after:always;margin:0 auto}
+  .page:last-child{page-break-after:auto}
+  .pad{position:absolute;left:17mm;right:17mm;top:18mm;bottom:15mm}
+  .topline{position:absolute;left:17mm;right:17mm;top:11mm;display:flex;justify-content:space-between;align-items:center;font:600 7.6pt var(--body);letter-spacing:.16em;text-transform:uppercase;color:#8a94ac}
+  .topline b{color:var(--cy);font-weight:700}
+  .rule{position:absolute;left:17mm;right:17mm;top:16mm;height:.6pt;background:linear-gradient(90deg,var(--cy),rgba(8,145,178,.06))}
+  .foot{position:absolute;left:17mm;right:17mm;bottom:9mm;display:flex;justify-content:space-between;align-items:center;font:500 7.2pt var(--body);letter-spacing:.08em;color:#929bb0}
+  .foot .pg{font:700 8pt var(--head);color:var(--ink2)}
+  .foot .dot{display:inline-block;width:3px;height:3px;border-radius:50%;background:var(--cy);margin:0 6px;vertical-align:middle}
+
+  /* cover */
+  .cover{background:#070b16;color:#fff}
+  .cover-top{position:absolute;left:0;right:0;top:0;height:158mm;overflow:hidden}
+  .cover-top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:66% center;filter:saturate(.75) brightness(.72)}
+  .cover-shade{position:absolute;inset:0;background:
+    linear-gradient(90deg,rgba(7,11,22,.97) 0%,rgba(7,11,22,.86) 42%,rgba(7,11,22,.32) 100%),
+    linear-gradient(0deg,rgba(7,11,22,.98) 0%,rgba(7,11,22,.15) 45%,rgba(7,11,22,.55) 100%)}
+  .cover-copy{position:absolute;left:17mm;right:17mm;top:32mm}
+  .kicker{display:flex;align-items:center;gap:3mm;font:600 7.8pt var(--body);letter-spacing:.24em;text-transform:uppercase;color:#5ee7f5}
+  .kicker::before{content:"";width:8mm;height:.5pt;background:#5ee7f5;opacity:.9}
+  .cover h1{font:700 31pt/1.05 var(--head);letter-spacing:-.025em;margin:7mm 0 0;max-width:150mm;text-shadow:0 2mm 10mm rgba(0,0,0,.4)}
+  .cover h1 span{color:#fb7185}
+  .cover .sub{margin:7mm 0 0;font:500 11.5pt var(--head);color:#b8c5df}
+  .cover .meta{display:flex;gap:4mm;margin-top:5mm;flex-wrap:wrap}
+  .cover .meta span{padding:2mm 4mm;border:1px solid rgba(255,255,255,.18);border-radius:99px;background:rgba(10,16,32,.55);font:500 8.2pt var(--body);color:#d5def1}
+  .cover-bottom{position:absolute;left:0;right:0;top:158mm;bottom:0;background:var(--paper);color:var(--ink);padding:11mm 17mm 10mm}
+  .cover-bottom h2{font:700 12pt var(--head);letter-spacing:-.01em;margin:0 0 3mm;color:var(--ink)}
+  .cover-bottom h2 em{font-style:normal;color:var(--cy)}
+  .glance{display:grid;grid-template-columns:1fr 1fr;gap:2mm 8mm}
+  .g-row{display:flex;align-items:baseline;gap:2.4mm;padding:1.25mm 0;border-bottom:.4pt solid #e6e9f1;font:500 8.1pt var(--body);color:var(--ink2)}
+  .g-row b{font:700 7.4pt var(--head);color:var(--cy);min-width:4.2mm}
+  .g-row i{font-style:normal;color:var(--ink);flex:1}
+  .g-row span{font:600 7.4pt var(--body);color:#7a849e;white-space:nowrap}
+  .how{margin-top:7mm;display:grid;grid-template-columns:1.1fr .9fr;gap:8mm}
+  .how p{margin:0 0 2.2mm;font:400 8.2pt/1.55 var(--body);color:#4c566f}
+  .how p b{color:var(--ink);font-weight:600}
+  .how .note{padding:3.5mm 4mm;background:linear-gradient(180deg,#f1f6f8,#f7f9fb);border-left:2.2pt solid var(--cy);border-radius:0 2mm 2mm 0}
+  .how .note p{margin:0 0 1.6mm;font-size:7.9pt}
+  .how .note p:last-child{margin-bottom:0}
+  .how .note strong{color:var(--ink)}
+  .foot.dark{color:#6d7894}
+  .foot.dark .pg{color:#aab4c9}
+
+  /* script pages */
+  .script .pad{top:22mm}
+  .script-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8mm;margin-bottom:7mm}
+  .script-head h1{font:700 19pt/1.05 var(--head);letter-spacing:-.02em;margin:0;color:var(--ink)}
+  .script-head p{margin:0;font:500 8.4pt var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+  .script-head .badge{padding:2mm 4mm;border:1px solid #d9e0ea;border-radius:99px;font:600 7.6pt var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--cy);white-space:nowrap;background:#f5fafb}
+  .block{position:relative;padding:0 0 4.2mm 5.2mm;margin-bottom:4.2mm;border-left:1.1pt solid #e1e6ef;break-inside:avoid}
+  .block::before{content:"";position:absolute;left:-2.1pt;top:1.3mm;width:3.1pt;height:3.1pt;border-radius:50%;background:var(--cy);box-shadow:0 0 0 1.2pt var(--paper)}
+  .block:last-child{margin-bottom:0}
+  .slide-head{display:flex;align-items:baseline;gap:3.5mm;margin-bottom:2mm}
+  .time{display:inline-block;padding:1.2mm 2.6mm;border-radius:99px;background:#e9f7fa;color:#06758c;font:700 7.4pt var(--body);letter-spacing:.04em;white-space:nowrap}
+  .slide-head h2{font:700 13.2pt/1.1 var(--head);letter-spacing:-.01em;margin:0;color:var(--ink)}
+  .slide-head h2 span{font:600 8pt var(--body);color:#8a94ac;letter-spacing:.04em;margin-left:2mm}
+  .direction{margin:0 0 2mm;padding:2mm 3mm;background:#fff7ed;border-left:2pt solid #f59e0b;border-radius:0 1.6mm 1.6mm 0;font:italic 8.3pt/1.5 var(--body);color:#9a4b07}
+  .direction b{font-style:normal;font-weight:600;color:#7c3a03}
+  .speech{margin:0;font:400 9.7pt/1.56 var(--body);color:#303a54}
+  .speech strong{font-weight:700;color:var(--ink)}
+  .speech em{font-style:italic;color:#1f4c63}
+  .pause{display:inline-block;margin:0 1mm;padding:.2mm 1.4mm;border-radius:2mm;background:#fef3c7;color:#92400e;font:600 7.4pt var(--body);letter-spacing:.04em;vertical-align:.2mm}
+  .voice{display:inline-block;padding:.4mm 1.7mm;border-radius:2mm;background:#eef2ff;color:#4338ca;font:600 7.4pt var(--body);letter-spacing:.05em;text-transform:uppercase;vertical-align:.3mm}
+  .page-turn{display:flex;align-items:center;gap:3mm;margin-top:5mm;font:600 7.4pt var(--body);letter-spacing:.14em;text-transform:uppercase;color:#9aa4b9}
+  .page-turn::before,.page-turn::after{content:"";flex:1;height:.5pt;background:#e3e7ef}
+
+  /* last page boxes */
+  .boxes{display:grid;grid-template-columns:1.05fr .95fr;gap:6mm;margin-top:5mm}
+  .box{padding:4.5mm 5mm;border:1px solid #e1e6ef;border-radius:2.4mm;background:#f6f8fb;break-inside:avoid}
+  .box h3{font:700 9pt var(--head);letter-spacing:.02em;margin:0 0 2.2mm;color:var(--ink)}
+  .box p,.box li{font:400 7.7pt/1.5 var(--body);color:#4b556d;margin:0 0 1.7mm}
+  .box ul{margin:0;padding-left:4mm}
+  .box li::marker{color:var(--cy)}
+  .box p:last-child,.box li:last-child{margin-bottom:0}
+  .box strong{color:var(--ink);font-weight:600}
+  .sources{grid-column:1/-1;background:#10182e;border-color:#10182e;color:#c5cee1}
+  .sources h3{color:#fff}
+  .sources p{color:#aeb9d1;font-size:7.3pt;line-height:1.55}
+  .sources b{color:#e8eefb;font-weight:600}
+  .sources .credit{margin-top:2.2mm;color:#7e8aa6;font-size:6.9pt}
+  .sign{display:flex;align-items:center;justify-content:space-between;gap:6mm;margin-top:5mm;padding-top:4mm;border-top:.5pt solid #e1e6ef;font:600 7.3pt var(--body);letter-spacing:.06em;color:#8a94ac}
+  .sign b{font:700 10pt var(--head);color:var(--ink);letter-spacing:-.01em}
+
+  /* dense page 4 */
+  .page.dense .pad{top:19mm;bottom:12mm}
+  .page.dense .script-head{margin-bottom:4.5mm}
+  .page.dense .script-head h1{font-size:17pt}
+  .page.dense .block{padding-bottom:2.8mm;margin-bottom:2.8mm}
+  .page.dense .slide-head{margin-bottom:1.4mm}
+  .page.dense .slide-head h2{font-size:12.4pt}
+  .page.dense .direction{padding:1.5mm 2.6mm;margin-bottom:1.5mm;font-size:7.9pt;line-height:1.4}
+  .page.dense .speech{font-size:9.1pt;line-height:1.46}
+  .page.dense .boxes{gap:4mm;margin-top:4mm}
+  .page.dense .box{padding:3.6mm 4.2mm}
+  .page.dense .box h3{font-size:8.4pt;margin-bottom:1.7mm}
+  .page.dense .box p,.page.dense .box li{font-size:7.3pt;line-height:1.4;margin-bottom:1.3mm}
+  .page.dense .sources p{font-size:6.8pt;line-height:1.45}
+  .page.dense .sources .credit{margin-top:1.6mm;font-size:6.5pt}
+  .page.dense .sign{margin-top:3.5mm;padding-top:3mm}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 · COVER -->
+<section class="page cover">
+  <div class="cover-top">
+    <img src="assets/title-earth.jpg" alt="">
+    <div class="cover-shade"></div>
+    <div class="cover-copy">
+      <div class="kicker">Functional English · BS Cyber Security</div>
+      <h1>Computers Everywhere,<br><span>Security Nowhere.</span></h1>
+      <div class="sub">Presentation script · 6–7 minutes · 10 slides</div>
+      <div class="meta"><span>Target pace: ~130 wpm</span><span>~760 spoken words</span><span>Hard stop: 7:00</span></div>
+    </div>
+  </div>
+  <div class="cover-bottom">
+    <h2>At a <em>glance</em></h2>
+    <div class="glance">
+      <div class="g-row"><b>01</b><i>Title</i><span>0:00–0:20</span></div>
+      <div class="g-row"><b>06</b><i>Build before protect</i><span>3:15–4:10</span></div>
+      <div class="g-row"><b>02</b><i>Then vs. Now</i><span>0:20–1:05</span></div>
+      <div class="g-row"><b>07</b><i>Three seconds</i><span>4:10–5:15</span></div>
+      <div class="g-row"><b>03</b><i>Is this chaos?</i><span>1:05–1:55</span></div>
+      <div class="g-row"><b>08</b><i>Companies too</i><span>5:15–6:00</span></div>
+      <div class="g-row"><b>04</b><i>Which demand?</i><span>1:55–2:30</span></div>
+      <div class="g-row"><b>09</b><i>The world is hiring</i><span>6:00–6:40</span></div>
+      <div class="g-row"><b>05</b><i>#2 in the world</i><span>2:30–3:15</span></div>
+      <div class="g-row"><b>10</b><i>Closing</i><span>6:40–7:00</span></div>
+    </div>
+    <div class="how">
+      <div>
+        <h2>How to <em>use</em></h2>
+        <p><b>Open the HTML slides</b> in Chrome and press <b>F</b> for fullscreen. Move with <b>→</b>, click, or space; go back with <b>←</b>.</p>
+        <p><b>Slide 4 has a reveal.</b> Wait 3–4 seconds, take one or two answers, then press <b>→</b> to show “SECURITY.”</p>
+        <p><b>Amber italic lines are stage directions.</b> Do not read them aloud. Bold words are the words to land.</p>
+      </div>
+      <div class="note">
+        <p><strong>Timing safety.</strong> Pauses are part of the 7 minutes.</p>
+        <p><strong>Running long?</strong> Cut the WEF detail on slide 5 or the last line on slide 6. Never rush slides 7 or 9.</p>
+        <p><strong>Running short?</strong> Add the “phone in your pocket” line on slide 2, or the “free voice tools” line on slide 7.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot dark"><span>Computers Everywhere, Security Nowhere</span><span class="pg">01 / 04</span></div>
+</section>
+
+<!-- PAGE 2 · SCRIPT 1-4 -->
+<section class="page script">
+  <div class="topline"><span>Presentation script <b>·</b> 6–7 minutes</span><span>Functional English · BS Cyber Security</span></div>
+  <div class="rule"></div>
+  <div class="pad">
+    <div class="script-head">
+      <div><p>Part one · The setup</p><h1>From then to now — and the question</h1></div>
+      <div class="badge">Slides 1–4</div>
+    </div>
+
+    <div class="block">
+      <div class="slide-head"><span class="time">0:00–0:20</span><h2>Slide 1 · Title <span>Computers Everywhere, Security Nowhere</span></h2></div>
+      <p class="direction"><b>[Pause.]</b> Look up at the audience. Let the title sit for a second before you begin.</p>
+      <p class="speech">Good morning, everyone. Imagine every computer on Earth went silent for one minute. No calls. No payments. No maps. No hospital records. That is the world we have built. My topic is simple: <strong>Computers Everywhere, Security Nowhere.</strong></p>
+    </div>
+
+    <div class="block">
+      <div class="slide-head"><span class="time">0:20–1:05</span><h2>Slide 2 · Then vs. Now <span>the world changed</span></h2></div>
+      <p class="direction"><b>[The envelope and chat bubbles animate on their own.]</b> Gesture left, then right. Keep the pace easy.</p>
+      <p class="speech">Not long ago, staying in touch meant paper and patience. You wrote a letter, walked to the mailbox, and waited days for a reply. Today, the same message crosses the world in less than a second. Letters became emails. Emails became chats. Chats became voice notes and video calls. And computers moved from our desks into our pockets, our cars, our banks, and our homes. The phone in your pocket has more computing power than the computers that sent humans to the moon. Then came the next jump: <strong>artificial intelligence.</strong></p>
+    </div>
+
+    <div class="block">
+      <div class="slide-head"><span class="time">1:05–1:55</span><h2>Slide 3 · Is this chaos? <span>the AI boom</span></h2></div>
+      <p class="direction"><b>[The numbers count up.]</b> Point to the green and red cards, then to the split bar. Pause after “92 million.”</p>
+      <p class="speech">AI can write code, create images, and answer questions in seconds. And it is reshaping work. The World Economic Forum expects 170 million new jobs by 2030 — but also 92 million displaced. That is 22 percent of today’s jobs disrupted, and 39 percent of our skills changing. Ten years ago, few of us could imagine a tool that writes code. Today, developers use one every day. For some people, this is opportunity. For others, it is fear. For all of us, it is change. So — <em>is this chaos?</em></p>
+    </div>
+
+    <div class="block">
+      <div class="slide-head"><span class="time">1:55–2:30</span><h2>Slide 4 · Which demand? <span>audience moment</span></h2></div>
+      <p class="direction"><b>[The question is already on screen.]</b> Wait 3–4 seconds. Take one or two answers. Then press <b>→</b> to reveal “SECURITY.”</p>
+      <p class="speech">Here is my question. In all this disruption, which demand has risen? Does anyone have a hint? <span class="pause">WAIT 3–4 SEC</span> Yes. <strong>Security. Cybersecurity.</strong> The world needs people who can protect it.</p>
+      <p class="direction"><b>[Click →.]</b> Pause on the word “Security.” Let the answer land before moving on.</p>
+    </div>
+
+    <div class="page-turn">End of part one</div>
+  </div>
+  <div class="foot"><span>Computers Everywhere, Security Nowhere<span class="dot"></span>Script</span><span class="pg">02 / 04</span></div>
+</section>
+
+<!-- PAGE 3 · SCRIPT 5-7 -->
+<section class="page script">
+  <div class="topline"><span>Presentation script <b>·</b> 6–7 minutes</span><span>Functional English · BS Cyber Security</span></div>
+  <div class="rule"></div>
+  <div class="pad">
+    <div class="script-head">
+      <div><p>Part two · The evidence</p><h1>Demand, cost — and three seconds</h1></div>
+      <div class="badge">Slides 5–7</div>
+    </div>
+
+    <div class="block">
+      <div class="slide-head"><span class="time">2:30–3:15</span><h2>Slide 5 · #2 in the world <span>the WEF ranking</span></h2></div>
+      <p class="direction"><b>[The bars grow one by one.]</b> Pause on number two. Let the audience see the gap between #1 and #2.</p>
+      <p class="speech">The World Economic Forum keeps a list of the fastest-growing skills for 2030. AI and big data is number one. Right behind it — <strong>number two, in the entire world</strong> — is networks and cybersecurity. Not because the world is getting scarier, but because it is getting more digital. Every device, every app, every AI system needs someone who understands how it can fail, and how to stop it.</p>
+    </div>
+
+    <div class="block">
+      <div class="slide-head"><span class="time">3:15–4:10</span><h2>Slide 6 · Build before protect <span>the cost</span></h2></div>
+      <p class="direction"><b>[Let the bars rise.]</b> Keep your voice calm and factual. Mention that these are estimates.</p>
+      <p class="speech">Why is security in such demand? Because we learned to build before we learned to protect. We built the internet to share information, not to keep it safe. Look at the cost. Cybercrime was estimated at 3 trillion dollars a year in 2015, 6 trillion in 2021, and 10.5 trillion in 2025. These are estimates, but the direction is clear. If cybercrime were a country, it would be the world’s <strong>third-largest economy</strong> — after the US and China. Every new app, every device, every AI tool was built to be fast first. Security came later, if it came at all. That is the price of building fast and protecting late.</p>
+    </div>
+
+    <div class="block">
+      <div class="slide-head"><span class="time">4:10–5:15</span><h2>Slide 7 · Three seconds <span>the voice clone</span></h2></div>
+      <p class="direction"><b>[Slow down. This is the strongest slide.]</b> Let the timer reach 3.0, the meter reach 85%, and the phone turn red. Do not rush the reveal.</p>
+      <p class="speech">And AI is making the attackers faster too. It now takes about <strong>three seconds of audio</strong> to clone a voice. McAfee found that three seconds was enough to create an 85 percent voice match. Where does that audio come from? A voice note. A story. A video we posted ourselves. In their survey, one in ten people had received an AI voice-clone message — and 77 percent of those victims lost money. And it is getting easier: many free voice tools do not even check whether you have the speaker’s permission. Look at this phone. The caller ID says “Brother.” The voice sounds right. He is scared, and he needs money. Would you stop to check? Most people would not. That is exactly what the attacker is counting on.</p>
+      <p class="direction"><b>[Pause after “counting on.”]</b> Let the discomfort sit. Then move to the companies.</p>
+    </div>
+
+    <div class="page-turn">End of part two</div>
+  </div>
+  <div class="foot"><span>Computers Everywhere, Security Nowhere<span class="dot"></span>Script</span><span class="pg">03 / 04</span></div>
+</section>
+
+<!-- PAGE 4 · SCRIPT 8-10 + NOTES -->
+<section class="page script dense">
+  <div class="topline"><span>Presentation script <b>·</b> 6–7 minutes</span><span>Functional English · BS Cyber Security</span></div>
+  <div class="rule"></div>
+  <div class="pad">
+    <div class="script-head">
+      <div><p>Part three · The turn</p><h1>From warning to opportunity</h1></div>
+      <div class="badge">Slides 8–10</div>
+    </div>
+
+    <div class="block">
+      <div class="slide-head"><span class="time">5:15–6:00</span><h2>Slide 8 · Companies too <span>the breach bill</span></h2></div>
+      <p class="direction"><b>[Keep this short.]</b> Point to the bars, then the ring. Let the numbers speak.</p>
+      <p class="speech">It is not only individuals. IBM’s 2025 report puts the average data breach at 4.44 million dollars globally — and 10.22 million in the United States. And 97 percent of organizations that had an AI-related incident lacked proper AI access controls. About 16 percent of breaches involved attackers using AI, mostly for phishing and deepfakes. Companies rushed to use AI to move faster, and forgot to lock the doors behind them. We are adopting AI faster than we are securing it.</p>
+    </div>
+
+    <div class="block">
+      <div class="slide-head"><span class="time">6:00–6:40</span><h2>Slide 9 · The world is hiring <span>the opportunity</span></h2></div>
+      <p class="direction"><b>[This is the turn.]</b> Slow down. Step forward. Smile: the speech stops warning and starts inviting.</p>
+      <p class="speech">Now, here is the part that matters to us. These numbers are not just warnings; they are job openings. ISC2 estimates a global gap of nearly five million cybersecurity professionals. And 41 percent say AI security is the skill they need most. The world is not short of people who can build fast. It is short of people who can build safely. Every generation gets one big problem to solve. Ours is this one. We grew up digital. Now we can make digital safe. <strong>The gap is not a warning. It is an invitation.</strong></p>
+    </div>
+
+    <div class="block">
+      <div class="slide-head"><span class="time">6:40–7:00</span><h2>Slide 10 · Closing <span>the last word</span></h2></div>
+      <p class="direction"><b>[Slow, calm ending.]</b> Smile. Pause before “Thank you.” Then hold the silence for one second.</p>
+      <p class="speech">Computers are everywhere. Security should not be nowhere. We learned to build first. Now it is our turn to protect. <strong>Thank you.</strong> I am happy to take your questions.</p>
+    </div>
+
+    <div class="boxes">
+      <div class="box">
+        <h3>Q&amp;A backup</h3>
+        <ul>
+          <li><strong>“Are these numbers exact?”</strong> They are estimates from different research firms. The direction is consistent — and that is the point.</li>
+          <li><strong>“Will AI take cybersecurity jobs?”</strong> AI changes the work. It also creates demand for people who can secure AI. ISC2 says AI security is the top skill needed.</li>
+          <li><strong>“Why should students care?”</strong> A global gap of 4.8 million roles, and cybersecurity is the #2 fastest-growing skill for 2030.</li>
+          <li><strong>“What should we learn first?”</strong> The fundamentals: networks, operating systems, cloud, and how attackers think. Then keep learning.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Delivery notes</h3>
+        <p><strong>Pace:</strong> about 130 words per minute. The pauses are built into the timing — do not fill them.</p>
+        <p><strong>Slide 4:</strong> the only audience interaction. Wait, listen, then reveal.</p>
+        <p><strong>Slide 7:</strong> your strongest moment. Slow down and let the phone turn red.</p>
+        <p><strong>Slide 9:</strong> the emotional turn. Move from fear to invitation, and smile.</p>
+        <p><strong>Eye contact:</strong> one thought, one person. Do not read the slides.</p>
+      </div>
+      <div class="box sources">
+        <h3>Sources</h3>
+        <p><b>World Economic Forum</b>, Future of Jobs Report 2025 — 170M jobs created, 92M displaced, 22% disruption, 39% skills change, cybersecurity #2 fastest-growing skill.</p>
+        <p><b>Cybersecurity Ventures</b> — cybercrime cost estimates: $3T (2015), $6T (2021), $10.5T (2025), $12.2T (2031 forecast).</p>
+        <p><b>McAfee Labs</b>, “Artificial Imposters” voice-cloning study — 3 seconds, 85% match, 1 in 10 received a clone message, 77% of those lost money.</p>
+        <p><b>IBM / Ponemon</b>, Cost of a Data Breach Report 2025 — $4.44M global, $10.22M US, 97% lacked AI access controls, 16% AI-assisted breaches.</p>
+        <p><b>ISC2</b>, Cybersecurity Workforce Study 2024 &amp; 2025 — 4.8M global workforce gap; AI security the top skill needed (41%).</p>
+        <p class="credit">Photos: Unsplash &amp; Pexels. Figures are estimates and may vary between research firms.</p>
+      </div>
+    </div>
+
+    <div class="sign"><span>Functional English · BS Cyber Security</span><b>Build it. Then protect it.</b><span>End of script</span></div>
+  </div>
+  <div class="foot"><span>Computers Everywhere, Security Nowhere<span class="dot"></span>Script</span><span class="pg">04 / 04</span></div>
+</section>
+
+</body>
+</html>
