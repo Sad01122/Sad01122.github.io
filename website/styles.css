@@ -238,7 +238,7 @@ body {
 }
 .note-card p { color: #c6d1ea; margin-bottom: 12px; font-size: 0.96rem; }
 .note-card ul, .note-card ol { margin: 8px 0 14px 22px; color: #c6d1ea; }
-.note-card li { margin-bottom: 8px; font-size: 0.95rem; }
+.note-card li { margin-bottom: 8px; font-size: 0.95rem; overflow-wrap: anywhere; }
 .note-card li::marker { color: var(--cyan); }
 .note-card strong { color: #fff; }
 
@@ -416,7 +416,7 @@ body {
 }
 .trick-list { list-style: none; margin: 10px 0 4px; display: grid; gap: 12px; }
 .trick-list li {
-  position: relative; padding: 13px 16px 13px 48px; border-radius: 12px;
+  position: relative; padding: 13px 16px 13px 48px; border-radius: 12px; min-width: 0;
   background: rgba(167, 139, 250, 0.09); border: 1px dashed rgba(167, 139, 250, 0.45);
   font-size: 0.94rem; transition: 0.3s;
 }
@@ -593,6 +593,38 @@ body {
 .diagram svg .box { transition: fill 0.3s ease, stroke 0.3s ease; }
 .diagram svg .box:hover { fill: var(--cyan); fill-opacity: 0.45; }
 
+/* ============================================================
+   CY104 — NETWORK SECURITY VISUALS
+   ============================================================ */
+.diagram .packet { fill: var(--amber); filter: drop-shadow(0 0 5px var(--amber)); }
+.diagram .packet.g { fill: var(--green); filter: drop-shadow(0 0 5px var(--green)); }
+.diagram .packet.c { fill: var(--cyan); filter: drop-shadow(0 0 5px var(--cyan)); }
+.diagram .packet.r { fill: var(--red); filter: drop-shadow(0 0 5px var(--red)); }
+.diagram .zone {
+  fill: var(--cyan); fill-opacity: 0.055; stroke: var(--cyan);
+  stroke-width: 1.4; stroke-dasharray: 6 6;
+}
+.diagram .zone.g { fill: var(--green); fill-opacity: 0.065; stroke: var(--green); }
+.diagram .zone.a { fill: var(--amber); fill-opacity: 0.065; stroke: var(--amber); }
+.diagram .zone.r { fill: var(--red); fill-opacity: 0.07; stroke: var(--red); }
+.diagram .flow.r { stroke: var(--red); }
+.diagram .head.r { fill: var(--red); }
+.diagram .line-ok { fill: none; stroke: var(--green); stroke-width: 2.6; }
+.diagram .line-bad { fill: none; stroke: var(--red); stroke-width: 2.6; }
+.diagram .cross { stroke: var(--red); stroke-width: 3.4; stroke-linecap: round; }
+.diagram .lock { fill: none; stroke: var(--green); stroke-width: 2.4; }
+.diagram .blink { animation: netBlink 1.25s steps(2, jump-none) infinite; }
+@keyframes netBlink { 50% { opacity: 0.2; } }
+.diagram text.warn { fill: var(--red); }
+.diagram text.ok { fill: var(--green); }
+.diagram text.acc { fill: var(--amber); }
+.diagram text.pur { fill: var(--purple); }
+.diagram text.cy { fill: var(--cyan); }
+.diagram .brick { stroke: var(--amber); stroke-width: 1.2; opacity: 0.55; }
+.diagram .axis { fill: none; stroke: var(--muted); stroke-width: 1.2; opacity: 0.6; }
+.diagram .threshold { fill: none; stroke: var(--red); stroke-width: 1.4; stroke-dasharray: 5 5; opacity: 0.8; }
+.diagram .ring { fill: none; stroke: var(--green); stroke-width: 1.8; stroke-dasharray: 5 6; }
+
 @media (prefers-reduced-motion: reduce) {
   .anim-float, .anim-glow, .anim-wiggle:hover, .anim-in, .anim-rainbow:hover { animation: none !important; }
 }
@@ -612,6 +644,8 @@ body {
   .brand .logo { width: 30px; height: 30px; font-size: 15px; }
   .nav-right { gap: 6px; }
   .back-btn { padding: 8px 12px; font-size: 0.82rem; }
+  .tips-grid, .flip-grid { grid-template-columns: 1fr; }
+  .flip-card { height: 250px; }
 }
 
 /* ============================================================

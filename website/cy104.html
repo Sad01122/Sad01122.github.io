@@ -44,7 +44,7 @@
 <header class="subject-hero">
   <span class="code-lg">CY104 · THEORY</span>
   <h1><span>Introduction to Cyber Security</span></h1>
-  <p>Foundations, AAA &amp; frameworks · Social engineering &amp; insider threats · Malware &amp; threat sources · Dr. Muhammad Kamran</p>
+  <p>Foundations, AAA &amp; frameworks · Social engineering &amp; insider threats · Malware &amp; threat sources · Network security: attacks, firewalls, VPN, DMZ &amp; IDS/IPS · Dr. Muhammad Kamran</p>
 </header>
 
 <div class="tabs">
@@ -52,6 +52,10 @@
   <button class="tab-btn" data-tab="lec2"><span class="dot"></span> Lecture 2 · AAA &amp; Frameworks</button>
   <button class="tab-btn" data-tab="lec3"><span class="dot"></span> Lecture 3 · Social Engineering</button>
   <button class="tab-btn" data-tab="lec4"><span class="dot"></span> Lecture 4 · Malware</button>
+  <button class="tab-btn" data-tab="lec5"><span class="dot"></span> Lecture 5 · Network Security A</button>
+  <button class="tab-btn" data-tab="lec6"><span class="dot"></span> Lecture 6 · Network Security B</button>
+  <button class="tab-btn" data-tab="lec7"><span class="dot"></span> Lecture 7 · Network Security C</button>
+  <button class="tab-btn" data-tab="lec8"><span class="dot"></span> Lecture 8 · Network Security D</button>
   <button class="tab-btn" data-tab="course"><span class="dot"></span> 📚 Course Contents</button>
 </div>
 
@@ -850,6 +854,1203 @@
 
 </section>
 
+<!-- ======================= LECTURE 5 ======================= -->
+<section class="tab-panel" id="lec5">
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Opening Problem — One Message, Many Hands</h2>
+    <p>A message leaves Ali's laptop for the LMS. It crosses campus Wi-Fi, the ISP, the public Internet, and several routers
+       that Ali does not own. At every hop, someone could <b>read</b> it, <b>change</b> it, <b>replay</b> it, or <b>block</b> it.
+       <b>Network security is the discipline of protecting data while it is in transit across that untrusted path.</b></p>
+    <div class="callout exam"><span class="c-ico">🎯</span>
+      <div><b>The big question:</b> when we say “the network is secure,” what exactly is protected —
+      the <i>data</i>, the <i>host</i>, the <i>network</i>, or the whole <i>Internet</i>?
+      This lecture separates those scopes, then connects <b>attacks → services → mechanisms</b>.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Four Scopes — Data → Host → Network → Internet</h2>
+    <p>The same word “security” is used at four different levels. Learn the boundary, because exam questions often ask
+       <i>which</i> security is being described.</p>
+    <div class="diagram scroll">
+      <div class="dg-cap">Data security is the umbrella; the other three protect where data lives and moves</div>
+      <svg viewBox="0 0 740 190">
+        <rect class="box pulse" x="40" y="16" width="660" height="56" rx="12"/>
+        <text x="370" y="38">DATA SECURITY</text>
+        <text x="370" y="56" class="sub">protect data on hosts and in transit — the umbrella term</text>
+        <path class="flow" d="M370 72 V94 M135 94 H605 M135 94 V118 M370 94 V118 M605 94 V118"/>
+        <path class="head" d="M135 118 l-5 -10 h10 z"/>
+        <path class="head" d="M370 118 l-5 -10 h10 z"/>
+        <path class="head" d="M605 118 l-5 -10 h10 z"/>
+        <rect class="box p" x="40" y="118" width="190" height="54" rx="10"/>
+        <text x="135" y="142">HOST SECURITY</text>
+        <text x="135" y="160" class="sub">systems &amp; endpoints</text>
+        <rect class="box g" x="275" y="118" width="190" height="54" rx="10"/>
+        <text x="370" y="142">NETWORK SECURITY</text>
+        <text x="370" y="160" class="sub">data in transmission</text>
+        <rect class="box a" x="510" y="118" width="190" height="54" rx="10"/>
+        <text x="605" y="142">INTERNET SECURITY</text>
+        <text x="605" y="160" class="sub">across interconnected nets</text>
+      </svg>
+    </div>
+    <ul>
+      <li><b>Data security</b> — broad collection of tools that protect data on hosts <i>and</i> data in transit.</li>
+      <li><b>Host / computer security</b> — tools that protect a computer system and prevent attacks on it.</li>
+      <li><b>Network security</b> — measures that protect data <i>during transmission</i> over a network.</li>
+      <li><b>Internet security</b> — measures that protect data while it crosses the collection of interconnected networks we call the Internet.</li>
+    </ul>
+    <div class="callout tip"><span class="c-ico">💡</span>
+      <div><b>One-line distinction:</b> host security protects the <i>machine</i>; network security protects the <i>journey</i>;
+      Internet security protects the <i>journey across the world</i>.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Attack · Service · Mechanism — the Exam Triangle</h2>
+    <p>These three terms are constantly mixed up. Keep the direction of the arrows straight:</p>
+    <div class="diagram scroll">
+      <div class="dg-cap">An attack threatens a service; a mechanism is the tool that delivers the service</div>
+      <svg viewBox="0 0 740 250">
+        <rect class="box r pulse" x="20" y="64" width="190" height="86" rx="12"/>
+        <text x="115" y="90">SECURITY ATTACK</text>
+        <text x="115" y="110" class="sub">any action that compromises</text>
+        <text x="115" y="126" class="sub">the security of information</text>
+
+        <rect class="box pulse" x="275" y="64" width="190" height="86" rx="12"/>
+        <text x="370" y="90">SECURITY SERVICE</text>
+        <text x="370" y="110" class="sub">the property we want</text>
+        <text x="370" y="130" class="cy">C · I · A · Auth · NR · AC</text>
+
+        <rect class="box p pulse" x="530" y="64" width="190" height="86" rx="12"/>
+        <text x="625" y="90">SECURITY MECHANISM</text>
+        <text x="625" y="110" class="sub">the tool that prevents,</text>
+        <text x="625" y="126" class="sub">detects or recovers</text>
+
+        <path class="flow r" d="M210 107 H275"/>
+        <path class="head r" d="M275 107 l-10 -5 v10 z"/>
+        <text x="242" y="96" class="warn">compromises</text>
+
+        <path class="flow g" d="M530 107 H465"/>
+        <path class="head g" d="M465 107 l10 -5 v10 z"/>
+        <text x="497" y="96" class="ok">provides</text>
+
+        <path class="flow g" d="M625 150 C625 218 115 218 115 150"/>
+        <path class="head g" d="M115 150 l-5 10 h10 z"/>
+        <text x="370" y="210" class="ok">prevents · detects · recovers</text>
+      </svg>
+    </div>
+    <table>
+      <tr><th>Term</th><th>Plain-language test</th><th>Example</th></tr>
+      <tr><td><b>Security attack</b></td><td>“What is the bad action doing to the data or service?”</td><td>Eavesdropping, tampering, DoS</td></tr>
+      <tr><td><b>Security service</b></td><td>“Which property are we trying to guarantee?”</td><td>Confidentiality, integrity, availability</td></tr>
+      <tr><td><b>Security mechanism</b></td><td>“Which concrete tool implements that property?”</td><td>Encryption, digital signature, ACL, backup, firewall/IDPS</td></tr>
+    </table>
+    <div class="callout exam"><span class="c-ico">❓</span>
+      <div><b>Do not answer a service with a mechanism.</b> If the question asks for a <i>security service</i>,
+      “firewall” is wrong; the service is <b>access control / availability</b>. The firewall is the mechanism.
+      One service may need several mechanisms, and <b>no single mechanism provides every service</b>.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>The Six Security Services — What We Promise</h2>
+    <table>
+      <tr><th>Service</th><th>Plain question</th><th>Campus example</th><th>Typical mechanism</th></tr>
+      <tr><td><b>Confidentiality</b></td><td>Who is allowed to read it?</td><td>Grades visible only to the owner and teacher</td><td>Encryption, access control</td></tr>
+      <tr><td><b>Integrity</b></td><td>Has it changed without permission?</td><td>Marks cannot be silently edited</td><td>Hashing, digital signature, permissions</td></tr>
+      <tr><td><b>Authentication</b></td><td>Are you who you claim to be?</td><td>Login with password + OTP</td><td>Password, certificate, MFA</td></tr>
+      <tr><td><b>Non-repudiation</b></td><td>Can you deny sending or receiving it?</td><td>A student cannot deny submitting the file</td><td>Digital signature + audit log</td></tr>
+      <tr><td><b>Access control</b></td><td>Are you staying inside your privileges?</td><td>A student cannot open the admin panel</td><td>ACL, RBAC, permissions</td></tr>
+      <tr><td><b>Availability</b></td><td>Can we reach it when we need it?</td><td>LMS stays up at the submission deadline</td><td>Redundancy, backups, DDoS protection</td></tr>
+    </table>
+    <div class="callout trick"><span class="c-ico brain">🧠</span>
+      <div><b>Service memory:</b> <b>CIA + NAA</b> = Confidentiality, Integrity, Availability +
+      <b>N</b>on-repudiation, <b>A</b>uthentication, <b>A</b>ccess control.
+      Every network control you meet later can be mapped back to one of these six.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Security Mechanisms — Small Tools, One Job at a Time</h2>
+    <p>A mechanism is a <b>measure used to implement</b> a security service. The lecture's examples:</p>
+    <div class="tips-grid">
+      <div class="tip-card"><span class="t-ico">🔐</span><h4>Encipherment</h4>
+        <p>Transforms readable data into an unreadable form for unauthorized people, using encryption/decryption algorithms with secret keys. <b>Primary service: confidentiality.</b></p></div>
+      <div class="tip-card"><span class="t-ico">✍️</span><h4>Digital signature / hashing</h4>
+        <p>The electronic equivalent of a signature. A hash is a fingerprint; signing the fingerprint proves origin and detects changes. <b>Services: authenticity, integrity, non-repudiation.</b></p></div>
+      <div class="tip-card"><span class="t-ico">🚪</span><h4>Access Control List</h4>
+        <p>Uses identification and authentication to decide and enforce what an entity may access. <b>Primary service: access control.</b></p></div>
+      <div class="tip-card"><span class="t-ico">💾</span><h4>Backups</h4>
+        <p>Restore data and service after loss or ransomware. Keep copies <b>offline or immutable</b>, access-controlled and restore-tested. <b>Primary service: availability.</b></p></div>
+      <div class="tip-card"><span class="t-ico">🧱</span><h4>Firewall / IDPS</h4>
+        <p>Filter traffic at a trust boundary and monitor for intrusions. These <b>support</b> confidentiality, integrity and availability; they are not services by themselves.</p></div>
+    </div>
+    <div class="callout warn"><span class="c-ico">⚠️</span>
+      <div><b>No silver bullet:</b> there is no single mechanism that delivers all six services.
+      A real design combines encryption, signatures, ACLs, backups and monitoring — each covering a different gap.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>🧠 Memory Tricks — Lecture 5</h2>
+    <ul class="trick-list">
+      <li><b>Scope ladder</b> → “<b>D</b>ata rides on <b>H</b>osts, hosts meet on <b>N</b>etworks, networks join the <b>I</b>nternet.”
+        <span class="mem">Data is the umbrella; host / network / Internet say where the protection happens.</span></li>
+      <li><b>Six services</b> → <b>CIA + NAA</b>: Confidentiality · Integrity · Availability + Non-repudiation · Authentication · Access control.
+        <span class="mem">Say it as “CIA, nah?” — then list the three guards.</span></li>
+      <li><b>Service vs mechanism</b> → <b>Service = destination; mechanism = vehicle.</b>
+        <span class="mem">“Firewall” is a vehicle. “Access control” is the destination.</span></li>
+      <li><b>Encrypt vs sign</b> → <b>Encrypt hides; sign proves.</b>
+        <span class="mem">Encryption → confidentiality. Signature → authenticity + integrity + non-repudiation.</span></li>
+      <li><b>Attack → Service → Mechanism</b> → <b>A-S-M</b>: “<b>A</b>ttack hurts it, <b>S</b>ervice names the goal, <b>M</b>echanism does the work.”
+        <span class="mem">Direction matters: mechanism provides the service; service is threatened by the attack.</span></li>
+    </ul>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>🎯 Flip Cards — Lecture 5</h2>
+    <div class="flip-grid">
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q1</span><p>Define network security in one sentence.</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>The technologies, policies, people and procedures that protect data <b>during transmission</b> over a network — and manage access to that network.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q2</span><p>Data vs host vs network vs Internet security?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p><b>Data</b> = protect data on hosts + in transit · <b>Host</b> = protect one computer system · <b>Network</b> = protect transmission over a network · <b>Internet</b> = protect transmission across interconnected networks.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q3</span><p>Security service vs security mechanism?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>A <b>service</b> is the security property we want (e.g. confidentiality). A <b>mechanism</b> is the tool that implements it (e.g. encryption).</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q4</span><p>Which service does encryption provide — and which does it <i>not</i> provide by itself?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>Confidentiality. Encryption alone does not prove who sent a message, stop replay, or guarantee availability — pair it with signatures, nonces and backups.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q5</span><p>Which mechanism gives non-repudiation?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>A <b>digital signature</b> (with a protected audit trail). It binds a message to a key holder so they cannot credibly deny sending it.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q6</span><p>Authentication vs access control?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p><b>Authentication</b> proves identity (“are you Ali?”). <b>Access control</b> enforces what that identity may do (“may Ali edit marks?”).</p></div>
+      </div></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ======================= LECTURE 6 ======================= -->
+<section class="tab-panel" id="lec6">
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Opening Problem — Three Things That Can Happen to a Packet</h2>
+    <p>A packet leaves Ali's laptop for the LMS. An attacker on the path can do only three broad things:</p>
+    <div class="pipeline">
+      <div class="pipe-step">👁 Read it</div><span class="pipe-arrow">→</span>
+      <div class="pipe-step">✏️ Change or reuse it</div><span class="pipe-arrow">→</span>
+      <div class="pipe-step">🚫 Block it</div>
+    </div>
+    <p>The first is a <b>passive attack</b>. The second and third are <b>active attacks</b>.
+       The classification is not about how scary the attack is — it is about <b>whether the attacker alters or blocks the data stream</b>.</p>
+    <div class="callout exam"><span class="c-ico">🎯</span>
+      <div><b>One-question test:</b> did the attacker <b>change or block</b> the traffic?
+      <b>No → passive</b> (observe only). <b>Yes → active</b> (interfere, alter, forge or deny).</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Passive vs Active — Hidden Enemy vs Open Enemy</h2>
+    <div class="diagram scroll">
+      <div class="dg-cap">The two branches of network attacks — note what happens to the data</div>
+      <svg viewBox="0 0 740 320">
+        <rect class="box pulse" x="280" y="8" width="180" height="46" rx="10"/>
+        <text x="370" y="27">NETWORK ATTACK</text>
+        <text x="370" y="43" class="sub">what happens to the data?</text>
+
+        <path class="flow" d="M320 54 V80 H175 V100"/>
+        <path class="flow r" d="M420 54 V80 H565 V100"/>
+        <path class="head" d="M175 100 l-5 -10 h10 z"/>
+        <path class="head r" d="M565 100 l-5 -10 h10 z"/>
+
+        <rect class="zone" x="18" y="100" width="330" height="196" rx="14"/>
+        <text x="183" y="124" class="cy">PASSIVE · HIDDEN ENEMY</text>
+        <text x="183" y="141" class="sub">observe only — no change to the data</text>
+        <rect class="box g" x="42" y="154" width="282" height="48" rx="9"/>
+        <text x="183" y="174">EAVESDROPPING</text>
+        <text x="183" y="192" class="sub">secretly read message contents</text>
+        <rect class="box g" x="42" y="218" width="282" height="48" rx="9"/>
+        <text x="183" y="238">TRAFFIC ANALYSIS</text>
+        <text x="183" y="256" class="sub">who talks to whom · frequency · length</text>
+        <text x="183" y="286" class="sub">breaks CONFIDENTIALITY</text>
+
+        <rect class="zone r" x="392" y="100" width="330" height="196" rx="14"/>
+        <text x="557" y="124" class="warn">ACTIVE · OPEN ENEMY</text>
+        <text x="557" y="141" class="sub">interfere with, alter, forge or block</text>
+        <rect class="box r" x="416" y="154" width="132" height="44" rx="8"/>
+        <text x="482" y="172">MASQUERADE</text>
+        <text x="482" y="188" class="sub">pretend to be you</text>
+        <rect class="box r" x="566" y="154" width="132" height="44" rx="8"/>
+        <text x="632" y="172">MiTM</text>
+        <text x="632" y="188" class="sub">change messages</text>
+        <rect class="box r" x="416" y="212" width="132" height="44" rx="8"/>
+        <text x="482" y="230">REPLAY</text>
+        <text x="482" y="246" class="sub">reuse an old message</text>
+        <rect class="box r" x="566" y="212" width="132" height="44" rx="8"/>
+        <text x="632" y="230">DoS / DDoS</text>
+        <text x="632" y="246" class="sub">flood or drop service</text>
+        <text x="557" y="286" class="sub">breaks C · I · A · AUTHENTICITY</text>
+      </svg>
+    </div>
+    <table>
+      <tr><th>Feature</th><th>Passive attack</th><th>Active attack</th></tr>
+      <tr><td><b>Action</b></td><td>Observes / monitors data without altering it</td><td>Interferes with or alters the data stream</td></tr>
+      <tr><td><b>Visibility</b></td><td>Hidden — the victim may never notice</td><td>Open — the attacker may need to send traffic or change state</td></tr>
+      <tr><td><b>Primary property hit</b></td><td>Confidentiality</td><td>Integrity, authenticity, availability (sometimes confidentiality)</td></tr>
+      <tr><td><b>Examples</b></td><td>Eavesdropping · traffic analysis</td><td>Masquerade · MiTM · replay · DoS/DDoS</td></tr>
+      <tr><td><b>Defense focus</b></td><td>Encryption · traffic padding</td><td>Authentication · certificates · nonces/timestamps · filtering · rate limiting</td></tr>
+    </table>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Passive Attacks — Reading Without Touching</h2>
+    <table>
+      <tr><th>Attack</th><th>What the attacker does</th><th>What it reveals</th></tr>
+      <tr><td><b>Eavesdropping / release of message contents</b></td><td>Secretly listens to private conversation or communication without consent</td><td>The actual contents of the message</td></tr>
+      <tr><td><b>Traffic analysis</b></td><td>Captures, monitors and analyzes packets or traffic patterns — even if the conversation is encrypted</td><td>Who communicates with whom; location/identity of hosts; frequency and length of messages; clues about the nature of the communication</td></tr>
+    </table>
+    <p><b>Why it is dangerous:</b> nothing is changed, so there may be no error, no crash and no obvious alert.
+       The attacker can collect for a long time before acting.</p>
+    <div class="callout tip"><span class="c-ico">💡</span>
+      <div><b>Defense:</b> <b>encryption</b> hides contents (TLS, VPN); <b>traffic padding</b> obscures timing and volume.
+      On an untrusted network, assume someone can see the pattern even when they cannot read the payload.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Active Attacks — Four Ways to Interfere</h2>
+    <table>
+      <tr><th>Attack</th><th>What the attacker does</th><th>Property attacked</th></tr>
+      <tr><td><b>Masquerade</b></td><td>Impersonates a legitimate user or device to gain unauthorized access</td><td>Authentication / authenticity</td></tr>
+      <tr><td><b>Man-in-the-Middle (MiTM) / modification</b></td><td>Secretly intercepts communication and may alter it, pretending to be each party to the other</td><td>Integrity + confidentiality</td></tr>
+      <tr><td><b>Replay</b></td><td>Captures a valid message and retransmits it later; modification is optional — the goal is to reuse the original message</td><td>Integrity + confidentiality (depends on the goal)</td></tr>
+      <tr><td><b>Denial of Service (DoS)</b></td><td>Overwhelms a system with excessive traffic or requests, causing outage or downtime</td><td>Availability</td></tr>
+    </table>
+    <div class="callout warn"><span class="c-ico">⚠️</span>
+      <div><b>DoS vs DDoS:</b> DoS comes from a <b>single source</b> and is easier to detect and mitigate.
+      DDoS comes from <b>many machines</b>, is harder to coordinate against, detect and mitigate, and can hit large targets with much greater impact.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>One Intercept, Three Outcomes — Replay vs MiTM vs DoS</h2>
+    <p>This is the cleanest way to separate the active attacks. The attacker intercepts the same message; what happens next decides the name.</p>
+    <div class="diagram scroll">
+      <div class="dg-cap">Intercept → resend unchanged = replay · change then forward = MiTM · do not forward = DoS</div>
+      <svg viewBox="0 0 740 310">
+        <rect class="box" x="16" y="86" width="140" height="58" rx="10"/>
+        <text x="86" y="108">SENDER A</text><text x="86" y="126" class="sub">valid message</text>
+        <rect class="box" x="584" y="86" width="140" height="58" rx="10"/>
+        <text x="654" y="108">RECEIVER B</text><text x="654" y="126" class="sub">expects A</text>
+        <circle class="box r pulse" cx="370" cy="115" r="42"/>
+        <text x="370" y="109">ATTACKER</text><text x="370" y="127" class="sub">on the path</text>
+
+        <path class="flow" d="M156 115 H328"/>
+        <path class="head" d="M328 115 l-10 -5 v10 z"/>
+        <path class="flow" d="M412 115 H584"/>
+        <path class="head" d="M584 115 l-10 -5 v10 z"/>
+        <text x="242" y="102" class="sub">copy</text>
+        <text x="498" y="102" class="sub">forward?</text>
+
+        <path class="flow a" d="M370 157 V200 H130 V228"/>
+        <path class="head a" d="M130 228 l-5 -10 h10 z"/>
+        <path class="flow r" d="M370 157 V228"/>
+        <path class="head r" d="M370 228 l-5 -10 h10 z"/>
+        <path class="flow r" d="M370 157 V200 H610 V228"/>
+        <path class="head r" d="M610 228 l-5 -10 h10 z"/>
+
+        <rect class="box a" x="20" y="228" width="220" height="62" rx="10"/>
+        <text x="130" y="250">1 · REPLAY</text>
+        <text x="130" y="268" class="sub">resend unchanged later</text>
+        <text x="130" y="283" class="sub">reuse a valid message</text>
+        <rect class="box r" x="260" y="228" width="220" height="62" rx="10"/>
+        <text x="370" y="250">2 · MiTM</text>
+        <text x="370" y="268" class="sub">change, then forward</text>
+        <text x="370" y="283" class="sub">tampered content</text>
+        <rect class="box r" x="500" y="228" width="220" height="62" rx="10"/>
+        <text x="610" y="250">3 · DoS</text>
+        <text x="610" y="268" class="sub">drop or flood the path</text>
+        <text x="610" y="283" class="sub">service unavailable</text>
+      </svg>
+    </div>
+    <div class="callout exam"><span class="c-ico">❓</span>
+      <div><b>Memory line:</b> <b>Replay = repeat · MiTM = mutate · DoS = drop.</b>
+      If the message is resent unchanged, it is replay even if the attacker gains access.
+      If it is changed before forwarding, it is MiTM. If it never arrives, availability is the target.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>The Classic Taxonomy — I · I · M · F</h2>
+    <p>Every network attack can be described by what it does to the normal flow of data. Learn the verb, then the property it breaks.</p>
+    <div class="diagram scroll">
+      <div class="dg-cap">Interruption · Interception · Modification · Fabrication → A · C · I · Auth</div>
+      <svg viewBox="0 0 740 330">
+        <rect class="box r" x="20" y="28" width="335" height="108" rx="12"/>
+        <text x="187" y="54">INTERRUPTION</text>
+        <text x="187" y="76" class="sub">blocks or destroys the flow</text>
+        <text x="187" y="101" class="warn">→ AVAILABILITY</text>
+        <text x="187" y="121" class="sub">e.g. DoS attack</text>
+
+        <rect class="box" x="385" y="28" width="335" height="108" rx="12"/>
+        <text x="552" y="54">INTERCEPTION</text>
+        <text x="552" y="76" class="sub">reads the flow without permission</text>
+        <text x="552" y="101" class="cy">→ CONFIDENTIALITY</text>
+        <text x="552" y="121" class="sub">e.g. eavesdropping · MiTM</text>
+
+        <rect class="box a" x="20" y="162" width="335" height="108" rx="12"/>
+        <text x="187" y="188">MODIFICATION</text>
+        <text x="187" y="210" class="sub">changes the data in transit</text>
+        <text x="187" y="235" class="acc">→ INTEGRITY</text>
+        <text x="187" y="255" class="sub">e.g. MiTM alteration</text>
+
+        <rect class="box p" x="385" y="162" width="335" height="108" rx="12"/>
+        <text x="552" y="188">FABRICATION</text>
+        <text x="552" y="210" class="sub">inserts a fake message or identity</text>
+        <text x="552" y="235" class="pur">→ AUTHENTICITY</text>
+        <text x="552" y="255" class="sub">e.g. spoofing</text>
+
+        <text x="370" y="306" class="sub">The attack verb names what happened to the data; the property names what broke.</text>
+      </svg>
+    </div>
+    <div class="callout trick"><span class="c-ico brain">🧠</span>
+      <div><b>Order trick:</b> <b>I-I-M-F → A-C-I-A</b> — Interruption hits Availability;
+      Interception hits Confidentiality; Modification hits Integrity; Fabrication hits Authenticity.
+      Say it as “<b>All Cyber Investigators Audit</b>”.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Countermeasures — Match the Attack</h2>
+    <table>
+      <tr><th>Attack</th><th>Countermeasure</th><th>Why it works</th></tr>
+      <tr><td><b>Eavesdropping</b></td><td>Encryption (TLS/SSL, VPN) · HTTPS · VPN for remote access</td><td>Contents become unreadable to the observer</td></tr>
+      <tr><td><b>Traffic analysis</b></td><td>Traffic padding</td><td>Obscures the timing and volume pattern</td></tr>
+      <tr><td><b>Masquerade</b></td><td>Strong authentication / MFA · IDS</td><td>Stolen credentials alone are not enough; anomalies raise an alert</td></tr>
+      <tr><td><b>Man-in-the-Middle</b></td><td>Digital certificates · end-to-end encryption (TLS/SSL)</td><td>Verifies the endpoint and protects the content from alteration</td></tr>
+      <tr><td><b>Replay</b></td><td>Encryption · timestamps · unique session IDs · nonces</td><td>Old messages are rejected as stale or already used (“data freshness”)</td></tr>
+      <tr><td><b>Denial of Service</b></td><td>Rate limiting · traffic filtering · access controls · firewall/IDS · CDN + load balancers</td><td>Limits abuse and distributes or absorbs traffic</td></tr>
+    </table>
+    <div class="callout exam"><span class="c-ico">❓</span>
+      <div><b>Exam pattern:</b> name the attack → name the property it threatens → pair a mechanism that fixes that property.
+      “Use encryption” is not a universal answer: encryption does not stop a flood or inherently stop replay without freshness.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Network Access Security Model — Gatekeeper + Watchman</h2>
+    <p>The lecture's model has two layers: a <b>gatekeeper</b> at the edge that authorizes or denies incoming users,
+       and <b>internal security controls</b> that monitor and analyze what is already inside.</p>
+    <div class="diagram scroll">
+      <div class="dg-cap">Firewall authorizes at the boundary; IDS/IPS watches the internal network</div>
+      <svg viewBox="0 0 740 292">
+        <rect class="box p" x="18" y="64" width="150" height="64" rx="10"/>
+        <text x="93" y="88">REMOTE USER</text>
+        <text x="93" y="106" class="sub">authorized request</text>
+
+        <path class="flow g" d="M168 96 H232"/>
+        <path class="head g" d="M232 96 l-10 -5 v10 z"/>
+        <path class="flow g" d="M284 96 H560"/>
+
+        <rect class="box a" x="232" y="38" width="52" height="152" rx="8"/>
+        <text x="258" y="28">GATEKEEPER</text>
+        <text x="258" y="102" class="tiny">FIRE</text>
+        <text x="258" y="116" class="tiny">WALL</text>
+        <path class="brick" d="M240 70 H276 M240 130 H276 M240 158 H276"/>
+
+        <rect class="zone g" x="330" y="34" width="392" height="212" rx="14"/>
+        <text x="526" y="58" class="ok">INTERNAL NETWORK · TRUSTED ZONE</text>
+        <rect class="box g" x="560" y="78" width="132" height="58" rx="10"/>
+        <text x="626" y="102">WEB SERVER</text>
+        <text x="626" y="120" class="sub">only allowed ports</text>
+
+        <rect class="box" x="400" y="176" width="190" height="54" rx="10"/>
+        <text x="495" y="198">IDS / IPS</text>
+        <text x="495" y="216" class="sub">monitor · alert · block</text>
+        <path class="flow g dashgo" d="M495 176 V124"/>
+        <circle class="packet c" cx="495" cy="124" r="4"/>
+
+        <rect class="box r" x="18" y="196" width="150" height="58" rx="10"/>
+        <text x="93" y="219">ATTACKER</text>
+        <text x="93" y="237" class="sub">unauthorized</text>
+        <path class="flow r" d="M168 225 H248"/>
+        <path class="cross" d="M248 214 l20 22 M268 214 l-20 22"/>
+        <text x="258" y="258" class="warn">DENY</text>
+
+        <circle class="packet g" r="5">
+          <animateMotion dur="4s" repeatCount="indefinite" path="M168 96 H560"/>
+        </circle>
+        <text x="370" y="278" class="sub">Gatekeeper = authorize/deny at the edge · internal sensor = catch what got through.</text>
+      </svg>
+    </div>
+    <ul>
+      <li><b>Gatekeeper functionality</b> — authorize incoming users and deny unauthorized access to resources; the lecture example is a <b>firewall</b>.</li>
+      <li><b>Internal monitoring</b> — security controls monitor and analyze the system to detect malicious activity; examples are <b>IDS / IPS</b>, both network-based and host-based.</li>
+      <li><b>Why both?</b> A firewall can be misconfigured, and an insider or compromised host can act inside. The internal sensor is the second chance.</li>
+    </ul>
+    <div class="callout good"><span class="c-ico">✅</span>
+      <div><b>Restaurant analogy:</b> the firewall is the <b>bouncer</b> at the door; the IDS/IPS is the <b>security camera + guard</b> inside.
+      A bouncer alone cannot see what happens in the kitchen.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>🧠 Memory Tricks — Lecture 6</h2>
+    <ul class="trick-list">
+      <li><b>Passive vs active</b> → “<b>Passive peeks, active pokes.</b>”
+        <span class="mem">No change to data = passive. Change, forge or block = active.</span></li>
+      <li><b>Four active verbs</b> → <b>M-M-R-D</b>: Masquerade · Modify (MiTM) · Replay · Drop (DoS).
+        <span class="mem">“My Mates Really Drop” — pretend, change, reuse, deny.</span></li>
+      <li><b>Taxonomy map</b> → <b>I-I-M-F → A-C-I-A</b> (Interruption→Availability · Interception→Confidentiality · Modification→Integrity · Fabrication→Authenticity).
+        <span class="mem">“All Cyber Investigators Audit.”</span></li>
+      <li><b>Replay vs MiTM vs DoS</b> → <b>Repeat · Mutate · Drop.</b>
+        <span class="mem">Same intercept; the next action names the attack.</span></li>
+      <li><b>Countermeasure chain</b> → <b>Encrypt the read · pad the pattern · MFA the pretend · cert the middle · nonce the repeat · rate-limit the flood.</b>
+        <span class="mem">Match the control to the property, not just to the attack name.</span></li>
+    </ul>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>🎯 Flip Cards — Lecture 6</h2>
+    <div class="flip-grid">
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q1</span><p>Passive vs active attack — one-line difference?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>Passive <b>observes without altering</b> (eavesdropping, traffic analysis); active <b>interferes with or alters</b> the data stream (masquerade, MiTM, replay, DoS).</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q2</span><p>What can traffic analysis reveal even if the traffic is encrypted?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>Who is communicating with whom, host identity/location, and the <b>frequency and length</b> of messages — enough to guess the nature of the communication.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q3</span><p>Replay vs MiTM — what is the deciding difference?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>Replay resends the message <b>unchanged</b> later; MiTM <b>changes</b> it before forwarding. Replay's goal is to reuse a valid message; modification is optional.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q4</span><p>Interruption · interception · modification · fabrication — which property each?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>Interruption → <b>availability</b> · interception → <b>confidentiality</b> · modification → <b>integrity</b> · fabrication → <b>authenticity</b>.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q5</span><p>How do you stop a replay attack?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>Use <b>timestamps, unique session identifiers and nonces</b> so old messages are rejected as stale or already used — plus encryption in transit.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q6</span><p>Two layers of the network access security model?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p><b>Gatekeeper</b> at the edge (firewall authorizes/denies incoming users) + <b>internal IDS/IPS</b> monitoring for malicious activity inside.</p></div>
+      </div></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ======================= LECTURE 7 ======================= -->
+<section class="tab-panel" id="lec7">
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Opening Problem — The Flat Network</h2>
+    <p>A campus runs one flat network. A compromised student laptop can reach the registrar's database directly;
+       there is no internal wall. The attacker does not need a clever exploit — <b>the design already provided a path</b>.</p>
+    <p>The fix is not one “magic box.” It is <b>security in network design</b>: divide the network into smaller zones,
+       put firewalls where trust changes, and add controlled gateways for web traffic (proxy) and remote access (VPN).</p>
+    <div class="callout exam"><span class="c-ico">🎯</span>
+      <div><b>Design question:</b> if one laptop is compromised, how far can the attacker travel?
+      Segmentation, firewalls, proxies and VPNs all answer the same question differently: <b>reduce the reachable path</b>.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Segment First — Contain the Blast Radius</h2>
+    <p><b>Network segmentation</b> divides the network into smaller networks (subnets/VLANs). Traffic between zones must pass
+       through a controlled point, such as a firewall or an ACL.</p>
+    <div class="diagram scroll">
+      <div class="dg-cap">Flat network: one breach reaches everything · Segmented network: the breach is contained</div>
+      <svg viewBox="0 0 740 300">
+        <rect class="zone r" x="16" y="28" width="340" height="240" rx="14"/>
+        <text x="186" y="52" class="warn">FLAT NETWORK</text>
+        <text x="186" y="69" class="sub">any host can reach any host</text>
+        <circle class="box r pulse" cx="186" cy="150" r="31"/>
+        <text x="186" y="147" class="tiny">SWITCH</text>
+        <text x="186" y="162" class="tiny">no internal wall</text>
+        <rect class="box" x="56" y="94" width="72" height="38" rx="7"/>
+        <text x="92" y="118" class="tiny">lab PC</text>
+        <rect class="box r" x="246" y="94" width="72" height="38" rx="7"/>
+        <text x="282" y="118" class="tiny">compromised</text>
+        <rect class="box" x="56" y="190" width="72" height="38" rx="7"/>
+        <text x="92" y="214" class="tiny">student</text>
+        <rect class="box" x="246" y="190" width="72" height="38" rx="7"/>
+        <text x="282" y="214" class="tiny">admin DB</text>
+        <path class="flow r" d="M155 150 H246"/>
+        <path class="head r" d="M246 150 l-10 -5 v10 z"/>
+        <path class="flow r" d="M282 132 V190"/>
+        <path class="head r" d="M282 190 l-5 -10 h10 z"/>
+        <path class="flow" d="M92 132 V150 H155"/>
+        <path class="flow" d="M92 150 H56 V190"/>
+        <text x="186" y="255" class="sub">one compromised host → direct path to sensitive data</text>
+
+        <rect class="zone g" x="384" y="28" width="340" height="240" rx="14"/>
+        <text x="554" y="52" class="ok">SEGMENTED NETWORK</text>
+        <text x="554" y="69" class="sub">zones + ACLs contain the blast radius</text>
+        <rect class="box" x="408" y="90" width="120" height="44" rx="7"/>
+        <text x="468" y="108" class="tiny">STUDENTS</text>
+        <text x="468" y="123" class="sub">VLAN 10</text>
+        <rect class="box a" x="408" y="148" width="120" height="44" rx="7"/>
+        <text x="468" y="166" class="tiny">LABS</text>
+        <text x="468" y="181" class="sub">VLAN 20</text>
+        <rect class="box g" x="620" y="118" width="80" height="44" rx="7"/>
+        <text x="660" y="136" class="tiny">SERVERS</text>
+        <text x="660" y="151" class="sub">VLAN 30</text>
+        <rect class="box a" x="558" y="82" width="36" height="168" rx="7"/>
+        <text x="576" y="100" class="tiny">ACL</text>
+        <path class="flow" d="M528 112 H558"/>
+        <path class="flow" d="M594 140 H620"/>
+        <path class="head g" d="M620 140 l-10 -5 v10 z"/>
+        <path class="flow r" d="M528 170 H552"/>
+        <path class="cross" d="M552 160 l18 20 M570 160 l-18 20"/>
+        <text x="554" y="230" class="warn">blocked</text>
+        <text x="554" y="252" class="sub">one breach stays inside its zone</text>
+      </svg>
+    </div>
+    <ul>
+      <li><b>Prevent unauthorized network traffic</b> — a zone only accepts traffic that policy allows.</li>
+      <li><b>Reduce impact</b> — a compromised host cannot freely reach every server.</li>
+      <li><b>Easier investigation</b> — narrow the scope: which subnet, which hosts, which flows?</li>
+      <li><b>Design, not a product</b> — segmentation is how you lay out the network, then enforce with ACLs/firewalls.</li>
+    </ul>
+    <div class="callout good"><span class="c-ico">✅</span>
+      <div><b>One-line answer:</b> segmentation turns one big trust zone into several small ones, so a single breach
+      becomes an incident <i>in a segment</i> instead of a campus-wide compromise.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Firewall — The Trust-Boundary Checkpoint</h2>
+    <p>A <b>firewall</b> is a network security system that monitors and controls incoming and outgoing traffic against a defined set of rules.
+       It is placed <b>where the trust level changes</b> — typically between the private network and the Internet.</p>
+    <div class="pipeline">
+      <div class="pipe-step">IP address</div><div class="pipe-step">Domain name</div><div class="pipe-step">Protocol</div>
+      <div class="pipe-step">Program</div><div class="pipe-step">Port</div><div class="pipe-step">Keyword</div>
+    </div>
+    <p><b>Rules can be based on any of those fields.</b> A firewall is not “one thing”: its placement and inspection depth decide what it can see.</p>
+    <table>
+      <tr><th>Parameter</th><th>Host-based / software firewall</th><th>Network-based / hardware firewall</th></tr>
+      <tr><td><b>Operates on</b></td><td>One system; protects one system at a time</td><td>Entire network; protects a whole network at a time</td></tr>
+      <tr><td><b>Configuration</b></td><td>Easy</td><td>Not easy</td></tr>
+      <tr><td><b>Cost</b></td><td>Less expensive to install</td><td>More expensive; initial investment depends on protection level</td></tr>
+      <tr><td><b>Performance</b></td><td>Can slow the computer down</td><td>Does not affect the computer's performance</td></tr>
+      <tr><td><b>Blocking</b></td><td>Content can be blocked by keyword</td><td>A domain or website can be blocked</td></tr>
+    </table>
+    <div class="callout tip"><span class="c-ico">💡</span>
+      <div><b>Placement sentence:</b> a firewall belongs at a <b>trust boundary</b>, not in the middle of a trusted zone.
+      Host-based protects the endpoint; network-based protects the perimeter and internal segments.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Three Firewall Personalities — Header · Payload · Both</h2>
+    <div class="diagram scroll">
+      <div class="dg-cap">Inspection depth increases from packet filtering to application filtering; hybrid combines both</div>
+      <svg viewBox="0 0 740 300">
+        <rect class="zone" x="16" y="20" width="220" height="250" rx="14"/>
+        <text x="126" y="46">PACKET FILTER</text>
+        <text x="126" y="64" class="sub">each packet, examined alone</text>
+        <rect class="box" x="51" y="84" width="150" height="54" rx="8"/>
+        <text x="126" y="106" class="tiny">HEADER</text>
+        <text x="126" y="124" class="tiny">IP · port · protocol</text>
+        <text x="126" y="160" class="ok">Fast · cheap</text>
+        <text x="126" y="180" class="warn">No payload context</text>
+        <text x="126" y="208" class="sub">“Envelope only”</text>
+        <text x="126" y="240" class="sub">Allow / deny by source,</text>
+        <text x="126" y="255" class="sub">destination, port, protocol</text>
+
+        <rect class="zone a" x="260" y="20" width="220" height="250" rx="14"/>
+        <text x="370" y="46">APPLICATION / PROXY</text>
+        <text x="370" y="64" class="sub">reads the content / payload</text>
+        <rect class="box p" x="295" y="84" width="150" height="54" rx="8"/>
+        <text x="370" y="106" class="tiny">PAYLOAD</text>
+        <text x="370" y="124" class="tiny">URL · keywords · data</text>
+        <text x="370" y="160" class="ok">Deep inspection</text>
+        <text x="370" y="180" class="warn">Slower · more CPU</text>
+        <text x="370" y="208" class="sub">“Reads the letter”</text>
+        <text x="370" y="240" class="sub">Filters packet messages</text>
+        <text x="370" y="255" class="sub">by content / payload</text>
+
+        <rect class="zone g" x="504" y="20" width="220" height="250" rx="14"/>
+        <text x="614" y="46">HYBRID</text>
+        <text x="614" y="64" class="sub">packet filter + app firewall</text>
+        <rect class="box" x="522" y="88" width="78" height="42" rx="7"/>
+        <text x="561" y="106" class="tiny">HEADER</text>
+        <text x="561" y="121" class="tiny">filter</text>
+        <path class="flow" d="M600 109 H620"/>
+        <path class="head" d="M620 109 l-10 -5 v10 z"/>
+        <rect class="box p" x="620" y="88" width="88" height="42" rx="7"/>
+        <text x="664" y="106" class="tiny">PAYLOAD</text>
+        <text x="664" y="121" class="tiny">filter</text>
+        <text x="614" y="160" class="ok">Both checks, in series</text>
+        <text x="614" y="180" class="warn">More cost / complexity</text>
+        <text x="614" y="208" class="sub">“Envelope + letter”</text>
+        <text x="614" y="240" class="sub">Combines application and</text>
+        <text x="614" y="255" class="sub">packet-filtering firewalls</text>
+      </svg>
+    </div>
+    <div class="callout exam"><span class="c-ico">❓</span>
+      <div><b>Compare in one line:</b> packet filter = <b>header</b>, fast but blind to content;
+      application/proxy/gateway firewall = <b>payload</b>, deeper but slower;
+      hybrid = <b>both in series</b>, stronger but more expensive.
+      A host-based firewall protects one device; a network-based firewall protects the network.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Proxy Server — The Middleman That Fetches for You</h2>
+    <p>A <b>proxy server</b> (a choke point) retrieves data on the Internet <b>on behalf of the user</b>.
+       The browser talks to the proxy; the proxy talks to the website.</p>
+    <div class="diagram scroll">
+      <div class="dg-cap">The destination sees the proxy, not your laptop — and the proxy can cache repeated content</div>
+      <svg viewBox="0 0 740 235">
+        <rect class="box p" x="18" y="76" width="132" height="64" rx="10"/>
+        <text x="84" y="100">YOU</text>
+        <text x="84" y="118" class="sub">laptop · browser</text>
+        <path class="flow g" d="M150 108 H270"/>
+        <path class="head g" d="M270 108 l-10 -5 v10 z"/>
+
+        <rect class="box a" x="270" y="50" width="170" height="116" rx="12"/>
+        <text x="355" y="74">PROXY SERVER</text>
+        <text x="355" y="92" class="sub">fetches on your behalf</text>
+        <rect class="box" x="300" y="106" width="110" height="38" rx="6"/>
+        <text x="355" y="122" class="tiny">CACHE</text>
+        <text x="355" y="137" class="tiny">repeat content</text>
+
+        <path class="flow g" d="M440 108 H560"/>
+        <path class="head g" d="M560 108 l-10 -5 v10 z"/>
+        <rect class="box" x="560" y="74" width="160" height="70" rx="35"/>
+        <text x="640" y="103">INTERNET</text>
+        <text x="640" y="121" class="sub">website sees proxy IP</text>
+
+        <text x="355" y="192" class="ok">Privacy: hides your IP from the destination</text>
+        <text x="355" y="210" class="acc">Speed + bandwidth: cached content is reused</text>
+        <text x="355" y="228" class="warn">Limitation: a proxy does not encrypt data by itself</text>
+
+        <circle class="packet g" r="5">
+          <animateMotion dur="3.6s" repeatCount="indefinite" path="M150 108 H560"/>
+        </circle>
+      </svg>
+    </div>
+    <div class="tips-grid">
+      <div class="tip-card"><span class="t-ico">🕵️</span><h4>Privacy</h4>
+        <p>You can surf more anonymously because the site sees the proxy's IP address, not yours.</p></div>
+      <div class="tip-card"><span class="t-ico">⚡</span><h4>Speed</h4>
+        <p>A local cache can serve repeated pages/content faster than fetching them from the Internet every time.</p></div>
+      <div class="tip-card"><span class="t-ico">📉</span><h4>Saves bandwidth</h4>
+        <p>One fetched copy can serve many users, reducing upstream traffic.</p></div>
+      <div class="tip-card"><span class="t-ico">🚫</span><h4>Not encryption</h4>
+        <p>A proxy is a gateway/forwarder. It does <b>not</b> provide the encrypted tunnel that a VPN does; without TLS, content can still be read.</p></div>
+    </div>
+    <div class="callout warn"><span class="c-ico">⚠️</span>
+      <div><b>Exam trap:</b> “Proxy = privacy” does not mean “proxy = secure encryption.”
+      Privacy hides <i>who you are</i> from the destination; encryption hides <i>what you send</i> from the path.
+      They are different services.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>VPN — A Private Tunnel Over a Public Road</h2>
+    <p>A <b>Virtual Private Network</b> is an encrypted connection over the Internet from a device to a network.
+       It creates a secure, reliable connection over an insecure network, hides your identity on the network,
+       and prevents unauthorized people from eavesdropping on the traffic.</p>
+    <div class="diagram scroll">
+      <div class="dg-cap">The tunnel encrypts the local path; the VPN gateway decrypts and forwards to the destination</div>
+      <svg viewBox="0 0 740 235">
+        <rect class="box p" x="18" y="78" width="124" height="60" rx="10"/>
+        <text x="80" y="102">YOUR DEVICE</text>
+        <text x="80" y="120" class="sub">public Wi-Fi</text>
+
+        <rect class="zone g" x="162" y="58" width="312" height="100" rx="46"/>
+        <text x="318" y="82" class="ok">ENCRYPTED TUNNEL</text>
+        <text x="318" y="100" class="sub">the ISP sees ciphertext, not content</text>
+        <rect class="lock" x="178" y="86" width="20" height="16" rx="3"/>
+        <path class="lock" d="M182 86 v-7 a6 6 0 0 1 12 0 v7"/>
+        <circle class="packet g" r="5">
+          <animateMotion dur="3.4s" repeatCount="indefinite" path="M190 112 H460"/>
+        </circle>
+
+        <path class="flow g" d="M142 108 H162"/>
+        <path class="head g" d="M162 108 l-10 -5 v10 z"/>
+        <path class="flow g" d="M474 108 H492"/>
+        <path class="head g" d="M492 108 l-10 -5 v10 z"/>
+
+        <rect class="box a" x="492" y="78" width="110" height="60" rx="10"/>
+        <text x="547" y="102">VPN GATEWAY</text>
+        <text x="547" y="120" class="sub">decrypts</text>
+        <path class="flow g" d="M602 108 H626"/>
+        <path class="head g" d="M626 108 l-10 -5 v10 z"/>
+        <rect class="box" x="626" y="80" width="96" height="56" rx="10"/>
+        <text x="674" y="104">SITE</text>
+        <text x="674" y="122" class="sub">sees VPN IP</text>
+
+        <text x="370" y="188" class="ok">Privacy: hides your identity on the network</text>
+        <text x="370" y="208" class="acc">Encryption: extra layer around the data</text>
+        <text x="370" y="228" class="sub">Remote access: a secure path for workers off-site</text>
+      </svg>
+    </div>
+    <ul>
+      <li><b>Privacy</b> — anonymity by hiding your IP address.</li>
+      <li><b>Encryption</b> — encapsulates and protects Internet data with an extra layer.</li>
+      <li><b>Remote access</b> — secure connection for remote workers and public Wi-Fi users.</li>
+      <li><b>Who needs it?</b> Anyone who wants to be safer on the Internet — safe, secure, anonymous.</li>
+    </ul>
+    <div class="callout warn"><span class="c-ico">⚠️</span>
+      <div><b>Free VPN caution:</b> the VPN provider becomes your trust point. A free VPN may collect information about you
+      and sell it to advertisers; a paid VPN promises no activity logging. <b>“Encrypted” does not automatically mean “trustworthy.”</b></div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Proxy vs VPN — Don't Mix Them Up</h2>
+    <table>
+      <tr><th>Feature</th><th>Proxy server</th><th>VPN</th></tr>
+      <tr><td><b>Main job</b></td><td>Fetch data on your behalf; act as a gateway/choke point</td><td>Create an encrypted tunnel from device to network</td></tr>
+      <tr><td><b>Path</b></td><td>You → proxy → destination</td><td>You → encrypted tunnel → VPN gateway → destination</td></tr>
+      <tr><td><b>Encryption</b></td><td>Not provided by the proxy itself</td><td>Core feature: data is encapsulated and encrypted</td></tr>
+      <tr><td><b>Hides your IP</b></td><td>Yes, from the destination</td><td>Yes, from the destination/network</td></tr>
+      <tr><td><b>Speed / bandwidth</b></td><td>Can improve speed and save bandwidth through caching</td><td>Encryption adds overhead; not a caching tool</td></tr>
+      <tr><td><b>Best use</b></td><td>Web filtering, caching, hiding the client from a site</td><td>Public Wi-Fi, remote work, protecting data in transit</td></tr>
+      <tr><td><b>Limitation</b></td><td>No encryption guarantee; not a tunnel</td><td>Provider is a trust point; free VPNs may log/sell data</td></tr>
+    </table>
+    <div class="callout trick"><span class="c-ico brain">🧠</span>
+      <div><b>Memory:</b> <b>Proxy = middleman · VPN = tunnel.</b>
+      The proxy says “I'll fetch it for you”; the VPN says “I'll wrap it so the path cannot read it.”</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>🧠 Memory Tricks — Lecture 7</h2>
+    <ul class="trick-list">
+      <li><b>Firewall placement</b> → “<b>Trust changes → wall appears.</b>”
+        <span class="mem">Perimeter, DMZ boundary, internal segment boundary.</span></li>
+      <li><b>Firewall types</b> → <b>Header → Payload → Both</b> = Packet filter → Application firewall → Hybrid.
+        <span class="mem">“Envelope → Letter → Envelope + letter.”</span></li>
+      <li><b>Host vs network firewall</b> → “<b>Software = one; hardware = many.</b>”
+        <span class="mem">Host-based protects a single system; network-based protects the whole network.</span></li>
+      <li><b>Proxy</b> → “<b>Fetch, hide, cache — but don't lock.</b>”
+        <span class="mem">Privacy + speed + bandwidth, but no encryption of its own.</span></li>
+      <li><b>VPN</b> → “<b>Tunnel + lock + remote.</b>”
+        <span class="mem">Encrypted path for public Wi-Fi and remote workers; the provider is a trust point.</span></li>
+      <li><b>Segmentation</b> → “<b>Break the network, break the blast radius.</b>”
+        <span class="mem">Smaller zones + ACLs = contained breach + easier investigation.</span></li>
+    </ul>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>🎯 Flip Cards — Lecture 7</h2>
+    <div class="flip-grid">
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q1</span><p>Why segment a network?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>To reduce the impact of an attack: a compromised host cannot freely reach every server; zones enforce policy and make investigation easier.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q2</span><p>Where should a firewall be placed?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>Where the <b>trust level changes</b> — between the private network and the Internet, at a DMZ boundary, or between internal segments.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q3</span><p>Packet filtering vs application firewall?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>Packet filtering examines <b>headers</b> (source/destination IP, port, protocol) — fast but no payload view. An application firewall examines <b>content/payload</b> — deeper but slower.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q4</span><p>What are the three benefits of a proxy server?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p><b>Privacy</b> (hides your IP), <b>speed</b> (caching), and <b>saved bandwidth</b> (one copy serves many). Its limitation: it does not encrypt data by itself.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q5</span><p>What does a VPN add that a proxy does not?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>An <b>encrypted tunnel</b>. A proxy forwards traffic and may cache it; a VPN encapsulates and encrypts the path, protecting contents from eavesdroppers.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q6</span><p>Host-based vs network-based firewall?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>Host/software protects <b>one system</b>: easy and cheap, but can slow it. Network/hardware protects the <b>whole network</b>: harder and costlier, but no host slowdown.</p></div>
+      </div></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ======================= LECTURE 8 ======================= -->
+<section class="tab-panel" id="lec8">
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Opening Problem — The Web Server Behind the Wall</h2>
+    <p>A company puts its public web and email servers <b>inside</b> the private LAN, behind the firewall, and opens ports so
+       Internet users can reach them. Now every visitor is technically “behind” the firewall. If the web server is compromised,
+       the attacker is already inside — and the firewall has been bypassed by design.</p>
+    <p>The fix is not a stronger firewall alone. It is <b>placement</b>: put public-facing servers in a <b>DMZ</b>,
+       keep the private LAN behind a second wall, and add detection inside.</p>
+    <div class="callout exam"><span class="c-ico">🎯</span>
+      <div><b>Design principle:</b> separate <i>public reachability</i> from <i>private trust</i>.
+      A server that the Internet must reach should not sit next to the database it protects.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>DMZ — A Buffer Zone, Not a Safe Zone</h2>
+    <p>A <b>DMZ</b> (demilitarized zone), also called a <b>perimeter network</b> or <b>screened subnet</b>, adds an extra layer
+       between an organization's internal LAN and an untrusted network such as the public Internet. It segregates devices —
+       typically public web and email servers — from the private network.</p>
+    <div class="diagram scroll">
+      <div class="dg-cap">Internet → outer firewall → DMZ (public servers) → inner firewall → private LAN</div>
+      <svg viewBox="0 0 740 310">
+        <rect class="box" x="16" y="120" width="120" height="64" rx="10"/>
+        <text x="76" y="146">INTERNET</text>
+        <text x="76" y="164" class="sub">untrusted</text>
+
+        <rect class="box a" x="176" y="80" width="44" height="168" rx="8"/>
+        <text x="198" y="68" class="tiny">OUTER</text>
+        <path class="brick" d="M184 112 H212 M184 144 H212 M184 176 H212 M184 208 H212"/>
+
+        <rect class="zone a" x="250" y="52" width="190" height="206" rx="14"/>
+        <text x="345" y="74">DMZ · SCREENED SUBNET</text>
+        <text x="345" y="90" class="sub">public servers — assume breach</text>
+        <rect class="box a" x="270" y="100" width="150" height="48" rx="9"/>
+        <text x="345" y="120">WEB SERVER</text>
+        <text x="345" y="137" class="sub">HTTPS</text>
+        <rect class="box a" x="270" y="178" width="150" height="48" rx="9"/>
+        <text x="345" y="198">MAIL SERVER</text>
+        <text x="345" y="215" class="sub">SMTP / IMAP</text>
+
+        <rect class="box a" x="470" y="80" width="44" height="168" rx="8"/>
+        <text x="492" y="68" class="tiny">INNER</text>
+        <path class="brick" d="M478 112 H506 M478 144 H506 M478 176 H506 M478 208 H506"/>
+
+        <rect class="zone g" x="544" y="60" width="180" height="190" rx="14"/>
+        <text x="634" y="82" class="ok">PRIVATE LAN</text>
+        <text x="634" y="98" class="sub">trusted zone</text>
+        <rect class="box g" x="576" y="110" width="116" height="60" rx="9"/>
+        <text x="634" y="134">DATABASE</text>
+        <text x="634" y="152" class="sub">sensitive data</text>
+        <rect class="box" x="576" y="190" width="116" height="42" rx="8"/>
+        <text x="634" y="216" class="tiny">admin host</text>
+
+        <path class="flow g" d="M136 152 H176"/>
+        <path class="head g" d="M176 152 l-10 -5 v10 z"/>
+        <path class="flow g" d="M220 152 H250"/>
+        <path class="head g" d="M250 152 l-10 -5 v10 z"/>
+        <path class="flow g" d="M440 160 H470"/>
+        <path class="head g" d="M470 160 l-10 -5 v10 z"/>
+        <path class="flow g" d="M514 160 H544"/>
+        <path class="head g" d="M544 160 l-10 -5 v10 z"/>
+        <text x="345" y="238" class="tiny">only required ports</text>
+
+        <path class="flow r" d="M136 136 H220 V124 H270"/>
+        <path class="head r" d="M270 124 l-10 -5 v10 z"/>
+        <circle class="packet r" r="5">
+          <animateMotion dur="3.8s" repeatCount="indefinite" path="M136 136 H220 V124 H270"/>
+        </circle>
+        <text x="198" y="104" class="warn">attack</text>
+
+        <path class="flow r" d="M420 124 H466"/>
+        <path class="cross" d="M462 114 l18 20 M480 114 l-18 20"/>
+        <text x="452" y="270" class="warn">DMZ breach ≠ LAN breach</text>
+      </svg>
+    </div>
+    <ul>
+      <li><b>Single firewall DMZ</b> — one firewall with a DMZ port/interface; cheaper and simpler, but one rule mistake or device compromise can expose both zones.</li>
+      <li><b>Dual-firewall DMZ</b> — an outer firewall between Internet and DMZ, and an inner firewall between DMZ and LAN; the attacker must cross two different walls.</li>
+      <li><b>Benefits:</b> restricts access to sensitive data, servers and resources; isolates external users from the private network; helps prevent reconnaissance and IP-spoofing attacks.</li>
+      <li><b>Not safe by itself:</b> the DMZ is exposed to untrusted networks by design. It protects the LAN by being the place where exposure is contained — not by being risk-free.</li>
+    </ul>
+    <div class="callout warn"><span class="c-ico">⚠️</span>
+      <div><b>Say it precisely:</b> a DMZ is a <b>buffer</b>, not a vault.
+      Public servers are <i>meant</i> to be reachable; assume they can be compromised and make sure the inner firewall
+      still protects the database and admin systems.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>IDS vs IPS — Detect vs Defend</h2>
+    <p>A <b>security intrusion</b> is an event where an intruder gains or attempts to gain unauthorized access to a system or resource.
+       <b>Intrusion detection</b> is the continuous monitoring of system activities to identify possible unauthorized access or attacks.</p>
+    <div class="diagram scroll">
+      <div class="dg-cap">IDS sees a copy and alerts · IPS sits inline and can block before the packet reaches the target</div>
+      <svg viewBox="0 0 740 300">
+        <text x="20" y="28" class="ok start">IDS · DETECT ONLY</text>
+        <rect class="box p" x="20" y="50" width="90" height="44" rx="9"/>
+        <text x="65" y="70" class="tiny">CLIENT</text>
+        <rect class="box" x="610" y="50" width="110" height="44" rx="9"/>
+        <text x="665" y="70" class="tiny">SERVER</text>
+        <path class="flow" d="M110 72 H610"/>
+        <path class="head" d="M610 72 l-10 -5 v10 z"/>
+        <rect class="box a" x="210" y="14" width="150" height="42" rx="8"/>
+        <text x="285" y="33" class="tiny">IDS SENSOR</text>
+        <text x="285" y="47" class="tiny">copy of traffic</text>
+        <path class="flow a" d="M285 56 V72"/>
+        <circle class="box r blink" cx="410" cy="35" r="16"/>
+        <text x="410" y="40" class="warn">!</text>
+        <path class="flow r" d="M360 35 H394"/>
+        <text x="455" y="39" class="warn start">alert to SOC</text>
+        <text x="370" y="112" class="sub">traffic continues to the server — the IDS does not stop it</text>
+
+        <text x="20" y="172" class="warn start">IPS · DETECT + BLOCK</text>
+        <rect class="box p" x="20" y="190" width="90" height="44" rx="9"/>
+        <text x="65" y="210" class="tiny">CLIENT</text>
+        <rect class="box" x="610" y="190" width="110" height="44" rx="9"/>
+        <text x="665" y="210" class="tiny">SERVER</text>
+        <path class="flow r" d="M110 212 H210"/>
+        <path class="head r" d="M210 212 l-10 -5 v10 z"/>
+        <rect class="box a pulse" x="210" y="178" width="150" height="52" rx="8"/>
+        <text x="285" y="199" class="tiny">IPS SENSOR</text>
+        <text x="285" y="214" class="tiny">inline · can drop</text>
+        <path class="cross" d="M208 202 l20 20 M228 202 l-20 20"/>
+        <path class="flow g" d="M360 204 H610"/>
+        <path class="head g" d="M610 204 l-10 -5 v10 z"/>
+        <circle class="box r blink" cx="410" cy="176" r="16"/>
+        <text x="410" y="181" class="warn">!</text>
+        <path class="flow r" d="M360 176 H394"/>
+        <text x="455" y="180" class="warn start">alert + block</text>
+        <text x="370" y="250" class="sub">the malicious packet is stopped before it reaches the target</text>
+        <text x="370" y="282" class="sub">IDS = smoke alarm · IPS = sprinkler + alarm</text>
+      </svg>
+    </div>
+    <table>
+      <tr><th>Feature</th><th>IDS</th><th>IPS</th></tr>
+      <tr><td><b>Placement</b></td><td>Out-of-band / copy of traffic</td><td>Inline in the traffic path</td></tr>
+      <tr><td><b>Action</b></td><td>Detects suspicious activity and generates alerts for SOC/incident responders</td><td>Detects and automatically blocks: terminates connections, removes malicious content, triggers other devices</td></tr>
+      <tr><td><b>Effect on traffic</b></td><td>Traffic continues; a human investigates</td><td>Malicious traffic can be dropped before reaching the target</td></tr>
+      <tr><td><b>Strength</b></td><td>No risk of blocking legitimate traffic; good visibility</td><td>Prevents the attack, not just reports it</td></tr>
+      <tr><td><b>Risk</b></td><td>Detection without prevention</td><td>A false positive can block legitimate traffic</td></tr>
+    </table>
+    <div class="callout good"><span class="c-ico">✅</span>
+      <div><b>Answer sentence:</b> an IDS is a <b>monitoring system</b> that detects and alerts; an IPS <b>monitors and automatically blocks</b>.
+      A SOC analyst uses IDS alerts to investigate; an IPS acts in-line to stop the threat.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Detection Methods — Signature · Anomaly · Hybrid</h2>
+    <div class="diagram scroll">
+      <div class="dg-cap">Signature matches known bad; anomaly compares behavior to a learned normal baseline</div>
+      <svg viewBox="0 0 740 310">
+        <rect class="zone r" x="16" y="18" width="340" height="270" rx="14"/>
+        <text x="186" y="44" class="warn">SIGNATURE — MATCH KNOWN BAD</text>
+        <text x="186" y="62" class="sub">fingerprints of known threats</text>
+        <rect class="box r" x="40" y="84" width="130" height="100" rx="8"/>
+        <path class="line-bad" d="M55 102 H150 M55 116 H135 M55 130 H155 M55 144 H125 M55 158 H145"/>
+        <text x="105" y="202" class="tiny">KNOWN BAD</text>
+        <rect class="box" x="212" y="104" width="118" height="54" rx="8"/>
+        <text x="271" y="126" class="tiny">PACKET</text>
+        <text x="271" y="143" class="tiny">does it match?</text>
+        <path class="flow r" d="M170 132 H212"/>
+        <path class="head r" d="M212 132 l-10 -5 v10 z"/>
+        <text x="186" y="230" class="ok">Match → alert / block</text>
+        <text x="186" y="250" class="warn">No match → may pass</text>
+        <text x="186" y="270" class="sub">high rate for known threats · misses zero-day</text>
+
+        <rect class="zone g" x="384" y="18" width="340" height="270" rx="14"/>
+        <text x="554" y="44" class="ok">ANOMALY — COMPARE TO NORMAL</text>
+        <text x="554" y="62" class="sub">learn the baseline, flag deviations</text>
+        <path class="axis" d="M420 90 V230 M420 230 H690"/>
+        <rect class="zone g" x="430" y="150" width="260" height="42" rx="8"/>
+        <text x="560" y="176" class="sub">normal baseline</text>
+        <path class="line-ok" d="M430 170 L480 165 L530 174 L580 168 L630 175 L690 170"/>
+        <path class="threshold" d="M430 110 H690"/>
+        <path class="line-bad" d="M580 168 L620 95 L650 175"/>
+        <circle class="packet r blink" cx="620" cy="95" r="5"/>
+        <text x="690" y="104" class="warn end">threshold</text>
+        <text x="640" y="84" class="warn">spike = alert</text>
+        <text x="554" y="250" class="ok">Can catch novel / zero-day behavior</text>
+        <text x="554" y="270" class="warn">Must balance false positives vs false negatives</text>
+      </svg>
+    </div>
+    <table>
+      <tr><th>Method</th><th>How it works</th><th>Strength</th><th>Weakness</th></tr>
+      <tr><td><b>Signature-based</b></td><td>Uses fingerprints of known threats; once malware is identified, a signature is added and incoming content is tested against the list</td><td>High detection rate for <b>known</b> malicious content</td><td>Cannot detect zero-day vulnerabilities or unknown threats</td></tr>
+      <tr><td><b>Anomaly / behavior-based</b></td><td>Collects data on legitimate user/system behavior over time, builds a “normal” model, compares current behavior and flags anomalies</td><td>Can detect <b>novel / zero-day</b> threats</td><td>Must balance <b>false positives</b> (wrong alerts) with <b>false negatives</b> (missed detections)</td></tr>
+      <tr><td><b>Hybrid</b></td><td>Uses both signature-based and anomaly-based detection</td><td>Detects more potential attacks with a lower error rate than either alone</td><td>More complex to tune and operate</td></tr>
+    </table>
+    <div class="callout trick"><span class="c-ico brain">🧠</span>
+      <div><b>Memory:</b> <b>Signature knows the enemy's face; anomaly knows your own routine.</b>
+      Signature is a wanted poster; anomaly is a “you're acting weird” alarm. Hybrid uses both.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>HIDS vs NIDS — Microscope vs CCTV</h2>
+    <div class="diagram scroll">
+      <div class="dg-cap">HIDS looks deeply inside one host; NIDS watches traffic across the whole network</div>
+      <svg viewBox="0 0 740 270">
+        <rect class="zone g" x="16" y="18" width="340" height="232" rx="14"/>
+        <text x="186" y="44" class="ok">HIDS — INSIDE ONE HOST</text>
+        <text x="186" y="62" class="sub">deep visibility, narrow scope</text>
+        <ellipse class="ring" cx="186" cy="138" rx="138" ry="72"/>
+        <rect class="box g" x="76" y="94" width="220" height="92" rx="10"/>
+        <text x="186" y="118">HOST</text>
+        <text x="186" y="138" class="sub">processes · logs · files</text>
+        <text x="186" y="156" class="sub">network traffic to/from the machine</text>
+        <text x="186" y="174" class="sub">HIDS agent watches locally</text>
+        <text x="186" y="232" class="sub">knows what happened inside · limited to one host</text>
+
+        <rect class="zone" x="384" y="18" width="340" height="232" rx="14"/>
+        <text x="554" y="44" class="cy">NIDS — ACROSS THE NETWORK</text>
+        <text x="554" y="62" class="sub">wide visibility, shallower depth</text>
+        <rect class="box" x="430" y="80" width="110" height="40" rx="8"/>
+        <text x="485" y="98" class="tiny">NIDS SENSOR</text>
+        <text x="485" y="112" class="tiny">sees packets</text>
+        <path class="flow" d="M485 120 V160"/>
+        <path class="axis" d="M420 160 H690"/>
+        <rect class="box" x="420" y="185" width="70" height="38" rx="6"/>
+        <text x="455" y="208" class="tiny">host</text>
+        <rect class="box" x="520" y="185" width="70" height="38" rx="6"/>
+        <text x="555" y="208" class="tiny">host</text>
+        <rect class="box" x="620" y="185" width="70" height="38" rx="6"/>
+        <text x="655" y="208" class="tiny">host</text>
+        <path class="flow" d="M455 160 V185"/>
+        <path class="flow" d="M555 160 V185"/>
+        <path class="flow" d="M655 160 V185"/>
+        <text x="554" y="240" class="sub">sees who talks to whom · lacks host internals</text>
+      </svg>
+    </div>
+    <table>
+      <tr><th>Feature</th><th>HIDS</th><th>NIDS</th></tr>
+      <tr><td><b>Scope</b></td><td>One endpoint / host</td><td>Entire protected network</td></tr>
+      <tr><td><b>Visibility</b></td><td>Processes, logs, local files, traffic to/from the machine — deep host insight</td><td>All traffic through the network; packet metadata and contents — wide context</td></tr>
+      <tr><td><b>Best at</b></td><td>Detecting changes or malicious activity on that specific machine</td><td>Detecting widespread threats and lateral movement across hosts</td></tr>
+      <tr><td><b>Blind spot</b></td><td>Cannot see the rest of the network</td><td>Cannot see inside endpoint processes/logs</td></tr>
+    </table>
+    <div class="callout good"><span class="c-ico">✅</span>
+      <div><b>They complement:</b> HIDS tells you <i>what happened inside the machine</i>; NIDS tells you
+      <i>who is talking to whom</i>. Use both when you need the full story.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Honeypots — Decoys That Teach</h2>
+    <p>A <b>honeypot</b> is an information-system resource set up to <b>attract and trap</b> people who attempt to penetrate
+       an organization's network. It has <b>no authorized activity</b>, <b>no production value</b>, and is deliberately
+       susceptible to probe, attack or compromise.</p>
+    <div class="diagram scroll">
+      <div class="dg-cap">The attacker spends time on a decoy while defenders log the attempt and learn the technique</div>
+      <svg viewBox="0 0 740 260">
+        <rect class="box r" x="600" y="40" width="110" height="56" rx="10"/>
+        <text x="655" y="63">ATTACKER</text>
+        <text x="655" y="81" class="sub">looking for a target</text>
+
+        <path class="flow r" d="M600 68 H500"/>
+        <path class="head r" d="M500 68 l-10 -5 v10 z"/>
+        <circle class="packet r" r="5">
+          <animateMotion dur="3.2s" repeatCount="indefinite" path="M600 68 H500"/>
+        </circle>
+
+        <rect class="zone a" x="300" y="28" width="230" height="152" rx="14"/>
+        <text x="415" y="50">DMZ</text>
+        <rect class="box a pulse" x="330" y="64" width="170" height="46" rx="8"/>
+        <text x="415" y="84">HONEYPOT</text>
+        <text x="415" y="100" class="sub">fake data · no production value</text>
+        <rect class="box" x="330" y="124" width="170" height="40" rx="8"/>
+        <text x="415" y="149" class="tiny">real-looking web server</text>
+
+        <rect class="box a" x="252" y="28" width="36" height="152" rx="7"/>
+        <path class="brick" d="M258 60 H282 M258 92 H282 M258 124 H282 M258 156 H282"/>
+        <rect class="zone g" x="30" y="70" width="180" height="66" rx="12"/>
+        <text x="120" y="94" class="ok">INTERNAL LAN</text>
+        <text x="120" y="113" class="sub">real systems stay isolated</text>
+
+        <path class="flow a" d="M415 110 V190"/>
+        <path class="head a" d="M415 190 l-5 -10 h10 z"/>
+        <rect class="box" x="300" y="190" width="230" height="46" rx="9"/>
+        <text x="415" y="211">MONITORING / SOC</text>
+        <text x="415" y="226" class="sub">log access attempts · early warning</text>
+        <text x="415" y="252" class="sub">“A decoy is a sensor, not a shield.”</text>
+      </svg>
+    </div>
+    <ul>
+      <li><b>What it logs:</b> access attempts to its ports — including the attacker's keystrokes — and can send <b>early warnings</b> of a more concerted attack.</li>
+      <li><b>Why it works:</b> it looks like a real target, so the attacker wastes time and reveals tools, techniques and intent while production systems remain untouched.</li>
+      <li><b>Where to place it:</b> in an isolated segment/DMZ, monitored, with no route to production data.</li>
+    </ul>
+    <div class="callout warn"><span class="c-ico">⚠️</span>
+      <div><b>Safety rule:</b> never store real data on a honeypot and never connect it directly to production.
+      If the decoy is compromised, it must not become a stepping stone into the LAN.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>🎯 Placement Cheat Sheet — Which Control Where?</h2>
+    <table>
+      <tr><th>Requirement</th><th>Best fit</th></tr>
+      <tr><td>Public web / mail server must be reachable from the Internet</td><td><b>DMZ</b> (screened subnet) between two firewalls</td></tr>
+      <tr><td>Remote worker or public Wi-Fi user needs a private path</td><td><b>VPN</b> with an encrypted tunnel</td></tr>
+      <tr><td>Hide the client IP and cache repeated web content</td><td><b>Proxy server</b></td></tr>
+      <tr><td>Allow/deny by source IP, destination IP, port and protocol</td><td><b>Packet-filtering firewall</b></td></tr>
+      <tr><td>Inspect URLs, keywords and payload content</td><td><b>Application / proxy firewall</b></td></tr>
+      <tr><td>Detect known malware fingerprints</td><td><b>Signature-based IDS/IPS</b></td></tr>
+      <tr><td>Detect novel or zero-day behavior</td><td><b>Anomaly-based IDS</b> (or hybrid)</td></tr>
+      <tr><td>Block an intrusion inline before it reaches the target</td><td><b>IPS</b></td></tr>
+      <tr><td>Monitor one endpoint's processes, logs and files deeply</td><td><b>HIDS</b></td></tr>
+      <tr><td>Watch all traffic across the network</td><td><b>NIDS</b></td></tr>
+      <tr><td>Attract attackers, log their attempts and get early warning</td><td><b>Honeypot</b> in an isolated DMZ</td></tr>
+    </table>
+    <div class="callout exam"><span class="c-ico">❓</span>
+      <div><b>Exam skeleton:</b> asset → trust boundary → control → property.
+      Example: “The public web server is an exposed asset; place it in a DMZ behind an outer firewall, allow only 443,
+      and protect the database with an inner firewall + NIDS.” That sentence earns the design marks.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>🧠 Memory Tricks — Lecture 8</h2>
+    <ul class="trick-list">
+      <li><b>DMZ</b> → “<b>Public servers go in the buffer, not the vault.</b>”
+        <span class="mem">Reachable from the Internet, isolated from the LAN; the DMZ itself is not safe.</span></li>
+      <li><b>Single vs dual firewall</b> → “<b>One wall = one mistake away; two walls = two breaches.</b>”
+        <span class="mem">Dual firewall puts an outer and an inner wall around the DMZ.</span></li>
+      <li><b>IDS vs IPS</b> → “<b>IDS = alarm; IPS = alarm + block.</b>”
+        <span class="mem">IDS is out-of-band and alerts; IPS is inline and can drop the packet.</span></li>
+      <li><b>Signature vs anomaly</b> → “<b>Signature knows bad; anomaly knows you.</b>”
+        <span class="mem">Signature misses zero-day; anomaly can false-alarm. Hybrid uses both.</span></li>
+      <li><b>HIDS vs NIDS</b> → “<b>H = Host = deep; N = Network = wide.</b>”
+        <span class="mem">HIDS sees processes/logs on one machine; NIDS sees traffic across all machines.</span></li>
+      <li><b>Honeypot</b> → “<b>A decoy, not a defense.</b>”
+        <span class="mem">It attracts, logs and warns — but must be isolated or it becomes a stepping stone.</span></li>
+    </ul>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>🎯 Flip Cards — Lecture 8</h2>
+    <div class="flip-grid">
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q1</span><p>What is a DMZ, and what does it protect?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>A perimeter network / screened subnet that sits between the untrusted Internet and the private LAN. It isolates public servers and adds a buffer so a breach there does not automatically expose the LAN.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q2</span><p>Why is “the DMZ is safe” a wrong statement?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>The DMZ is <b>exposed by design</b> to untrusted networks. It is a controlled buffer, not a trusted vault; assume the public servers can be compromised.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q3</span><p>IDS vs IPS — one sentence each?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p><b>IDS</b> monitors a copy of traffic, detects suspicious activity and sends alerts. <b>IPS</b> sits inline, detects and automatically blocks/drops malicious traffic.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q4</span><p>Signature vs anomaly detection — strength and weakness?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p><b>Signature</b> matches known bad → great for known threats, misses zero-day. <b>Anomaly</b> compares to a normal baseline → catches novel behavior, but can false-alarm.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q5</span><p>HIDS vs NIDS?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p><b>HIDS</b> runs on one endpoint and sees processes, logs and local traffic deeply. <b>NIDS</b> monitors the whole network's traffic widely, but cannot see inside endpoint processes.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q6</span><p>What is a honeypot, and what is the safety rule?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>A decoy with no production value, used to attract and log attackers. Keep it <b>isolated</b>; never store real data or connect it to production.</p></div>
+      </div></div>
+    </div>
+  </div>
+
+</section>
+
 <!-- ======================= COURSE CONTENTS ======================= -->
 <section class="tab-panel" id="course">
   <div class="note-card">
@@ -879,9 +2080,9 @@
       <div class="course-week"><span class="wk">WEEK 1</span><div><h4>Introduction to Cyber Security</h4><p>Course intro · What is cyber security? · Basic cyber security model</p><div class="acts"><span>Pfleeger Ch.1</span><span>CLO-1</span></div></div></div>
       <div class="course-week"><span class="wk">WEEK 2</span><div><h4>Principles · AAA · Threats &amp; Attack Frameworks</h4><p>Principles of cybersecurity · Authentication, Authorization &amp; Accounting · Threat actors, attack vectors &amp; frameworks</p><div class="acts"><span>Stallings Ch.1</span><span>CLO-1</span></div></div></div>
       <div class="course-week"><span class="wk">WEEK 3</span><div><h4>Social Engineering</h4><p>Methods of social engineering · fraud, scams &amp; influence campaigns · identity theft · insider threat</p><div class="acts"><span>CS Fundamentals Ch.3</span><span>CLO-2</span></div></div></div>
-      <div class="course-week"><span class="wk">WEEK 4</span><div><h4>Offensive Security</h4><p>Malware &amp; exploits · attack vectors (attachments, pop-ups, links, deception) · types of malware · malware attack lifecycle</p><div class="acts"><span>Cyber Sec for Dummies Ch.1-2</span><span>CLO-2</span><span>★ you are here</span></div></div></div>
+      <div class="course-week"><span class="wk">WEEK 4</span><div><h4>Offensive Security</h4><p>Malware &amp; exploits · attack vectors (attachments, pop-ups, links, deception) · types of malware · malware attack lifecycle</p><div class="acts"><span>Cyber Sec for Dummies Ch.1-2</span><span>CLO-2</span></div></div></div>
       <div class="course-week"><span class="wk">WEEK 5</span><div><h4>Operating System Security</h4><p>Linux security · Windows security · OS hardening</p><div class="acts"><span>Stallings Ch.12</span><span>CLO-3</span></div></div></div>
-      <div class="course-week"><span class="wk">WEEK 6</span><div><h4>Security in Networks</h4><p>Network concepts &amp; attacks · firewalls · VPNs · IDS/IPS · content filtering · threat intelligence · trusted computing</p><div class="acts"><span>Pfleeger Ch.6</span><span>CLO-2</span></div></div></div>
+      <div class="course-week"><span class="wk">WEEK 6</span><div><h4>Security in Networks</h4><p>Network concepts &amp; attacks · firewalls · proxy/VPN · DMZ · IDS/IPS · honeypots · threat intelligence</p><div class="acts"><span>Pfleeger Ch.6</span><span>CLO-2</span><span>★ you are here</span></div></div></div>
       <div class="course-week"><span class="wk">WEEK 7</span><div><h4>Cryptography I</h4><p>Basics · symmetric (block &amp; stream ciphers) · asymmetric (PKC)</p><div class="acts"><span>Pfleeger Ch.12</span><span>CLO-2</span></div></div></div>
       <div class="course-week"><span class="wk">WEEK 8</span><div><h4>Cryptography II</h4><p>Steganography · hash &amp; MAC algorithms · digital signatures · cryptanalytic &amp; brute-force attacks</p><div class="acts"><span>Pfleeger Ch.12</span><span>CLO-2</span></div></div></div>
       <div class="course-week exam"><span class="wk">WEEK 9</span><div><h4>🛑 MIDTERM EXAM</h4><p>Covers weeks 1–8: foundations → cryptography</p></div></div>
@@ -910,7 +2111,7 @@
 </section>
 
 <footer class="footer">
-  CY104 · Introduction to Cyber Security · <b>Lectures 1–3 + Course Guide</b> · BS Cyber Security · Fall 2026
+  CY104 · Introduction to Cyber Security · <b>Lectures 1–8 + Course Guide</b> · BS Cyber Security · Fall 2026
 </footer>
 
 <button id="toTop" title="Back to top">↑</button>
