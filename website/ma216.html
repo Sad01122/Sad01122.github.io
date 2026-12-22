@@ -44,7 +44,7 @@
 <header class="subject-hero">
   <span class="code-lg">MA216 · THEORY</span>
   <h1><span>Discrete Structures</span></h1>
-  <p>Lectures 1–9 · Full logic track — propositions, quantifiers, equivalences &amp; rules of inference</p>
+  <p>Lectures 1–24 · Full course track — logic, proofs, sets, functions, sequences &amp; summations, algorithms and Big-O</p>
 </header>
 
 <div class="tabs">
@@ -53,6 +53,12 @@
   <button class="tab-btn" data-tab="lec5"><span class="dot"></span> Lecture 5 · Logical Equivalences</button>
   <button class="tab-btn" data-tab="lec67"><span class="dot"></span> Lecture 6–7 · Existential &amp; Negation</button>
   <button class="tab-btn" data-tab="lec89"><span class="dot"></span> Lecture 8–9 · Inference &amp; Proofs</button>
+  <button class="tab-btn" data-tab="lec1012"><span class="dot"></span> Lecture 10–12 · Proof Writing</button>
+  <button class="tab-btn" data-tab="lec13"><span class="dot"></span> Lecture 13 · Sets</button>
+  <button class="tab-btn" data-tab="lec1415"><span class="dot"></span> Lectures 14–15 · Set Operations</button>
+  <button class="tab-btn" data-tab="lec1619"><span class="dot"></span> Lectures 16–19 · Functions</button>
+  <button class="tab-btn" data-tab="lec2021"><span class="dot"></span> Lectures 20–21 · Sequences &amp; Summations</button>
+  <button class="tab-btn" data-tab="lec2224"><span class="dot"></span> Lectures 22–24 · Algorithms &amp; Big-O</button>
 </div>
 
 <!-- ======================= LECTURE 1-2 ======================= -->
@@ -913,8 +919,1289 @@
 
 </section>
 
+<!-- ======================= LECTURES 10-12 ======================= -->
+<section class="tab-panel" id="lec1012">
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Proof Vocabulary — Axiom → Theorem → Lemma → Corollary</h2>
+    <p>A mathematical theory is a <b>building</b>: we start with statements we accept for free, define our words precisely, prove small helper results, and only then build the big theorems.</p>
+    <div class="diagram scroll">
+      <div class="dg-cap">The proof family tree — who depends on whom?</div>
+      <svg viewBox="0 0 740 190">
+        <rect class="box a pulse" x="8" y="24" width="132" height="58" rx="12"/>
+        <rect class="box pulse" x="158" y="24" width="132" height="58" rx="12"/>
+        <rect class="box g pulse" x="308" y="24" width="132" height="58" rx="12"/>
+        <rect class="box p pulse" x="458" y="24" width="132" height="58" rx="12"/>
+        <rect class="box pulse" x="608" y="24" width="124" height="58" rx="12"/>
+        <path class="flow" d="M140 53 H158"/><path class="flow" d="M290 53 H308"/>
+        <path class="flow" d="M440 53 H458"/><path class="flow" d="M590 53 H608"/>
+        <text x="74" y="48">AXIOMS</text><text x="74" y="66" class="sub">assumed true</text>
+        <text x="224" y="48">DEFINITIONS</text><text x="224" y="66" class="sub">exact meanings</text>
+        <text x="374" y="48">LEMMAS</text><text x="374" y="66" class="sub">helper proofs</text>
+        <text x="524" y="48">THEOREM</text><text x="524" y="66" class="sub">big result</text>
+        <text x="670" y="48">COROLLARY</text><text x="670" y="66" class="sub">comes free</text>
+        <rect class="box r" x="180" y="118" width="380" height="46" rx="10"/>
+        <text x="370" y="138">CONJECTURE — believed, NOT proved yet</text>
+        <text x="370" y="155" class="sub">a blueprint, not a finished room</text>
+        <text x="370" y="184" class="sub">a proof is the valid argument that turns a claim into a theorem</text>
+      </svg>
+    </div>
+    <table>
+      <tr><th>Word</th><th>Simple definition</th><th>Role in the building</th></tr>
+      <tr><td><b>Axiom</b> / postulate</td><td>A statement we <b>assume true without proof</b>.</td><td>Foundation</td></tr>
+      <tr><td><b>Theorem</b></td><td>A statement that <b>can be shown true</b> by a valid proof.</td><td>Big finished room</td></tr>
+      <tr><td><b>Proposition</b></td><td>A <b>less important theorem</b> — still proved.</td><td>Small room</td></tr>
+      <tr><td><b>Lemma</b></td><td>A <b>helper theorem</b> used inside a bigger proof.</td><td>Scaffolding / tool</td></tr>
+      <tr><td><b>Corollary</b></td><td>A result that follows <b>almost immediately</b> from a theorem.</td><td>Free bonus</td></tr>
+      <tr><td><b>Conjecture</b></td><td>A statement we <b>believe</b> but have <b>not proved</b>.</td><td>Blueprint</td></tr>
+      <tr><td><b>Proof</b></td><td>A <b>valid argument</b> from definitions, axioms, premises and known results to the claim.</td><td>The construction work</td></tr>
+    </table>
+    <div class="callout trick"><span class="c-ico brain">🧠</span>
+      <div><b>Memory hook:</b> <b>A</b>xiom = <b>A</b>lways given · <b>L</b>emma = <b>L</b>ittle helper · <b>C</b>orollary = <b>C</b>omes free · <b>C</b>onjecture = <b>C</b>an't prove yet. The labels describe a result's <i>job</i>, not how hard the proof is.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>The Proof Machine — 5 Moves &amp; Direct Proof</h2>
+    <p><b>Golden rule:</b> to prove <b>p → q</b>, <b>assume p</b> and derive <b>q</b>. You may assume the <b>hypothesis</b>; you may <b>never</b> assume the conclusion.</p>
+    <div class="diagram scroll">
+      <div class="dg-cap">Every proof is a chain — each link needs a reason</div>
+      <svg viewBox="0 0 740 120">
+        <rect class="box f pulse" x="8" y="30" width="128" height="54" rx="10"/>
+        <rect class="box pulse" x="164" y="30" width="128" height="54" rx="10"/>
+        <rect class="box pulse" x="320" y="30" width="128" height="54" rx="10"/>
+        <rect class="box pulse" x="476" y="30" width="128" height="54" rx="10"/>
+        <rect class="box g pulse" x="632" y="30" width="100" height="54" rx="10"/>
+        <path class="flow" d="M136 57 H164"/><path class="flow" d="M292 57 H320"/>
+        <path class="flow" d="M448 57 H476"/><path class="flow" d="M604 57 H632"/>
+        <text x="72" y="52">① Assume p</text><text x="72" y="70" class="sub">"Let n be odd…"</text>
+        <text x="228" y="52">② Unpack</text><text x="228" y="70" class="sub">n = 2k + 1</text>
+        <text x="384" y="52">③ Reason</text><text x="384" y="70" class="sub">algebra + rules</text>
+        <text x="540" y="52">④ Reach q</text><text x="540" y="70" class="sub">n² is odd</text>
+        <text x="682" y="52">⑤ ∎</text><text x="682" y="70" class="sub">done</text>
+        <text x="370" y="108" class="sub">a proof is not a pile of equations — every line must follow from a definition, axiom, known theorem, or inference rule</text>
+      </svg>
+    </div>
+    <h3>Worked direct proof — if n is odd, then n² is odd</h3>
+    <ol>
+      <li>Assume n is odd → <b>n = 2k + 1</b> for some integer k.</li>
+      <li>Square: n² = (2k + 1)² = 4k² + 4k + 1.</li>
+      <li>Factor out 2: n² = <b>2(2k² + 2k) + 1</b>.</li>
+      <li>2k² + 2k is an integer, so n² has the form <b>2m + 1</b> → <b>n² is odd</b>. ∎</li>
+    </ol>
+    <ul>
+      <li><b>Product of two perfect squares:</b> m = a², n = b² → mn = (ab)² → a perfect square. ∎</li>
+      <li><b>Sum of two odd integers:</b> (2a+1) + (2b+1) = 2(a+b+1) → even. ∎</li>
+      <li><b>WLOG (without loss of generality):</b> if x, y have opposite parity, rename them so x is even and y is odd — addition is commutative. Then x + y = 2(a+b) + 1 → odd. Use WLOG only when the cases are truly symmetric.</li>
+    </ul>
+    <div class="callout tip"><span class="c-ico">💡</span>
+      <div><b>"For all" starts with an arbitrary element.</b> Say "let x be arbitrary" — never prove a universal claim by plugging in one number. One number is only enough to <i>disprove</i> (a counterexample).</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Contraposition &amp; Contradiction — the Two Flips</h2>
+    <table>
+      <tr><th>Method</th><th>To prove p → q</th><th>What you derive</th><th>Use when…</th></tr>
+      <tr><td><b>Direct</b></td><td>Assume <b>p</b></td><td><b>q</b></td><td>The hypothesis is easy to unpack.</td></tr>
+      <tr><td><b>Contraposition</b></td><td>Assume <b>¬q</b></td><td><b>¬p</b></td><td>The negation of the conclusion is cleaner.</td></tr>
+      <tr><td><b>Contradiction</b></td><td>Assume <b>p ∧ ¬q</b></td><td><b>r ∧ ¬r</b> 💥</td><td>The statement is naturally "suppose not…".</td></tr>
+    </table>
+    <p>🔁 <b>The safe flip:</b> <code>p → q ≡ ¬q → ¬p</code> (contrapositive). <b>Not</b> the converse <code>q → p</code>!</p>
+    <h3>Contraposition — if 3n + 2 is odd, then n is odd</h3>
+    <ol>
+      <li>Prove the contrapositive: <b>if n is even, then 3n + 2 is even.</b></li>
+      <li>Assume n is even → n = 2k.</li>
+      <li>3n + 2 = 3(2k) + 2 = 6k + 2 = <b>2(3k + 1)</b> → even. ∎</li>
+      <li>The contrapositive is true, so the original statement is true. ∎</li>
+    </ol>
+    <h3>Contradiction — √2 is irrational</h3>
+    <ol>
+      <li><b>Suppose the opposite:</b> √2 = a/b, with a, b integers, b ≠ 0, and gcd(a, b) = 1 (lowest terms).</li>
+      <li>Square: 2b² = a² → a² is even → <b>a is even</b> (lemma: n² even ⇒ n even). Let a = 2k.</li>
+      <li>Substitute: 2b² = 4k² → b² = 2k² → b² even → <b>b is even</b>.</li>
+      <li>Now a and b are <b>both even</b> → they share factor 2 → gcd(a, b) ≥ 2. But we assumed gcd = 1. <b>Contradiction r ∧ ¬r!</b> 💥</li>
+      <li>Therefore √2 is <b>irrational</b>. ∎</li>
+    </ol>
+    <div class="callout warn"><span class="c-ico">⚠️</span>
+      <div><b>Contradiction ≠ contraposition.</b> Contraposition stops at <b>¬p</b>; contradiction keeps going until some statement and its negation are both true. Also: "assume the opposite" does <b>not</b> mean "assume the conclusion" — that is circular reasoning.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Shortcuts: Vacuous, Trivial &amp; Equivalence Proofs</h2>
+    <table>
+      <tr><th>Kind</th><th>What you show</th><th>Why p → q is true</th><th>Mini example</th></tr>
+      <tr><td><b>Vacuous proof</b></td><td>The hypothesis <b>p is false</b></td><td>An implication with a false "if" never breaks.</td><td>"If 0 &gt; 1, then 0² &gt; 0" — hypothesis false.</td></tr>
+      <tr><td><b>Trivial proof</b></td><td>The conclusion <b>q is true</b></td><td>The "then" part holds regardless of the "if".</td><td>"If a ≥ b &gt; 0, then a⁰ ≥ b⁰" → 1 ≥ 1.</td></tr>
+    </table>
+    <p>📦 <b>Vacuous</b> = an implication about nothing. <b>Trivial</b> = the conclusion is already true. Name the <i>reason</i> on an exam — "easy" is not a proof type.</p>
+    <h3>Equivalence — prove both directions</h3>
+    <p>To prove <b>p ↔ q</b>, prove <b>p → q</b> and <b>q → p</b>. For several statements p₁ ↔ p₂ ↔ … ↔ pₙ, prove a <b>cycle</b>: p₁ → p₂ → … → pₙ → p₁.</p>
+    <ul>
+      <li><b>n is odd ↔ n² is odd:</b> (→) direct: (2k+1)² = 2(2k²+2k)+1. (←) contrapositive: n even = 2k → n² = 2(2k²) even. ∎</li>
+      <li><b>n is even ↔ n − 1 is odd:</b> (→) 2k − 1 = 2(k−1) + 1; (←) 2k + 1 + 1 = 2(k+1). ∎</li>
+      <li><b>Three-way cycle:</b> n even → n² even → n even (contraposition) and n even → n² + n = n(n+1) even. A cycle lets you travel from any statement to any other.</li>
+    </ul>
+    <div class="callout exam"><span class="c-ico">❓</span>
+      <div><b>Most common equivalence mistake:</b> proving only one direction and writing ↔. Two boxes, two proofs — always.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Counterexamples &amp; the Error Clinic</h2>
+    <p>A claim of the form <b>∀x P(x)</b> ("every / all / always") is <b>disproved by one counterexample</b>: one allowed value where P(x) is false. A counterexample <b>never proves</b> a universal claim — testing 1,000 cases says nothing about case 1,001.</p>
+    <div class="tips-grid">
+      <div class="tip-card"><span class="t-ico">☠️</span><h3>"Every positive integer is the sum of three squares"</h3><p><b>False.</b> Witness <b>7</b>: available squares ≤ 7 are 0, 1, 4; no three add to 7 (4+1+1=6, 4+4+0=8). 7 needs four squares: 4+1+1+1.</p></div>
+      <div class="tip-card"><span class="t-ico">☠️</span><h3>"The sum of two irrationals is irrational"</h3><p><b>False.</b> Witness <b>√2</b> and <b>−√2</b>: both irrational, but their sum is <b>0</b>, which is rational.</p></div>
+      <div class="tip-card"><span class="t-ico">☠️</span><h3>"Every prime is odd"</h3><p><b>False.</b> Witness <b>2</b>: prime and even. (One working case is not a proof either: 3 is prime but 3²+1 = 10 is not.)</p></div>
+      <div class="tip-card"><span class="t-ico">🔎</span><h3>Where to hunt</h3><p>Try boundaries and tiny weird values first: <b>0, 1, 2, −1, ½</b>, and the even prime <b>2</b>. One clean witness beats pages of algebra.</p></div>
+    </div>
+    <h3>Error clinic — spot the broken step</h3>
+    <table>
+      <tr><th>Broken "proof"</th><th>What went wrong</th><th>Fix</th></tr>
+      <tr><td>"n² &gt; 0, so n &gt; 0"</td><td>Converse error / affirming the conclusion</td><td>n = −1 is a counterexample.</td></tr>
+      <tr><td>"Cancel (a − b)" when a = b</td><td>Division by zero</td><td>State a ≠ b before cancelling.</td></tr>
+      <tr><td>"True for n = 1, 2, 3, so true for all n"</td><td>Proof by example</td><td>Use an arbitrary n, or induction.</td></tr>
+      <tr><td>"p → q, therefore q → p"</td><td>Converse mistaken for contrapositive</td><td>The valid flip is ¬q → ¬p.</td></tr>
+      <tr><td>"Let n = 2k" while proving n² even ⇒ n even</td><td>Assumed the conclusion</td><td>Assume n² even; use contraposition.</td></tr>
+    </table>
+    <div class="callout good"><span class="c-ico">✅</span>
+      <div><b>Proof-method chooser:</b> hypothesis easy → <b>Direct</b> · negation of conclusion easier → <b>Contraposition</b> · naturally "suppose not" → <b>Contradiction</b> · hypothesis impossible → <b>Vacuous</b> · conclusion already true → <b>Trivial</b> · two-way claim → <b>both directions</b> · smells false → <b>counterexample</b>.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>🎯 Flip Cards — Lectures 10–12</h2>
+    <div class="flip-grid">
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q1</span><p>Theorem vs lemma vs corollary?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p><b>Theorem</b> = big proved result · <b>lemma</b> = helper theorem · <b>corollary</b> = immediate free consequence. A <b>conjecture</b> is not proved yet.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q2</span><p>First line of a direct proof of p → q?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>"<b>Assume p.</b>" Then unpack p with a definition and derive q. Never start by assuming q.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q3</span><p>Contrapositive of p → q?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p><b>¬q → ¬p</b> — flip and negate both. The converse q → p is <b>not</b> equivalent.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q4</span><p>How does contradiction end?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>With <b>r ∧ ¬r</b> — some statement and its negation both true. That kills the assumption ¬p, so p is true.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q5</span><p>How do you disprove ∀x P(x)?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>Give <b>one counterexample</b> — one allowed x with P(x) false. One is enough; 1,000 successes prove nothing.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q6</span><p>How do you prove p ↔ q?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>Prove <b>p → q</b> and <b>q → p</b>. For many statements, prove a <b>cycle</b> of implications.</p></div>
+      </div></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ======================= LECTURE 13 ======================= -->
+<section class="tab-panel" id="lec13">
+
+  <div class="note-card">
+    <h2><span class="bar"></span>What Is a Set? — Roster &amp; Set-Builder Notation</h2>
+    <p><b>Definition 1.</b> A <b>set</b> is an <b>unordered collection of distinct objects</b>. The objects are called <b>elements</b> (or members). We write <b>a ∈ A</b> when a is in A and <b>a ∉ A</b> when it is not.</p>
+    <div class="tips-grid">
+      <div class="tip-card"><span class="t-ico">📋</span><h3>Roster / tabular method</h3><p>List every element between braces: <b>A = {1, 3, 5, 7, 9}</b>. Good for small finite sets.</p></div>
+      <div class="tip-card"><span class="t-ico">🧩</span><h3>Set-builder notation</h3><p>Describe the rule: <b>{x ∈ ℤ⁺ : x is odd and x &lt; 10}</b> — "all positive integers x such that x is odd and less than 10".</p></div>
+      <div class="tip-card"><span class="t-ico">🔁</span><h3>Order &amp; repeats don't matter</h3><p>{1, 2, 3} = {3, 2, 1} = {1, 1, 2, 3}. A set is decided by <b>membership</b>, not by how you write it.</p></div>
+      <div class="tip-card"><span class="t-ico">🌍</span><h3>Universal set U</h3><p>The "everything we are talking about" set for the current problem. Venn diagrams draw U as a rectangle around the circles.</p></div>
+    </div>
+    <table>
+      <tr><th>Set</th><th>Roster form</th><th>Set-builder form</th></tr>
+      <tr><td>Positive odd integers &lt; 10</td><td>{1, 3, 5, 7, 9}</td><td>{x ∈ ℤ⁺ : x is odd ∧ x &lt; 10} = {2k + 1 : k = 0, 1, 2, 3, 4}</td></tr>
+      <tr><td>Even integers between 1 and 9</td><td>{2, 4, 6, 8}</td><td>{x ∈ ℤ : 1 &lt; x &lt; 9 ∧ x is even}</td></tr>
+      <tr><td>Solutions of x² = 4</td><td>{−2, 2}</td><td>{x ∈ ℝ : x² = 4}</td></tr>
+      <tr><td>Nothing at all</td><td>∅ = { }</td><td>{x : x ≠ x} (no object can satisfy it)</td></tr>
+    </table>
+    <div class="callout warn"><span class="c-ico">⚠️</span>
+      <div><b>∅ is not {∅}.</b> The empty set has <b>no</b> elements; {∅} is a <b>singleton</b> whose one element is the empty set. |∅| = 0 but |{∅}| = 1. This tiny difference is a classic exam trap.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Number Sets, Intervals &amp; Equality</h2>
+    <table>
+      <tr><th>Symbol</th><th>Name</th><th>Elements</th></tr>
+      <tr><td><b>ℕ</b></td><td>Natural numbers</td><td>{0, 1, 2, 3, …} (Rosen starts at 0)</td></tr>
+      <tr><td><b>ℤ</b></td><td>Integers</td><td>{…, −2, −1, 0, 1, 2, …}</td></tr>
+      <tr><td><b>ℤ⁺</b></td><td>Positive integers</td><td>{1, 2, 3, …}</td></tr>
+      <tr><td><b>ℚ</b></td><td>Rational numbers</td><td>{p/q : p, q ∈ ℤ, q ≠ 0} — fractions and terminating/repeating decimals</td></tr>
+      <tr><td><b>ℝ</b></td><td>Real numbers</td><td>All points on the number line (rational + irrational: √2, π, e, …)</td></tr>
+      <tr><td><b>ℂ</b></td><td>Complex numbers</td><td>{a + bi : a, b ∈ ℝ, i² = −1}</td></tr>
+    </table>
+    <p><b>Intervals of real numbers</b> — the brackets tell you whether endpoints are included:</p>
+    <table>
+      <tr><th>Interval</th><th>Set-builder meaning</th><th>Endpoints included?</th></tr>
+      <tr><td><b>[a, b]</b></td><td>{x ∈ ℝ : a ≤ x ≤ b}</td><td>Both included (closed)</td></tr>
+      <tr><td><b>[a, b)</b></td><td>{x ∈ ℝ : a ≤ x &lt; b}</td><td>a included, b excluded</td></tr>
+      <tr><td><b>(a, b]</b></td><td>{x ∈ ℝ : a &lt; x ≤ b}</td><td>a excluded, b included</td></tr>
+      <tr><td><b>(a, b)</b></td><td>{x ∈ ℝ : a &lt; x &lt; b}</td><td>Both excluded (open)</td></tr>
+    </table>
+    <p><b>Definition 2 (set equality).</b> Two sets are <b>equal</b> — A = B — exactly when they have <b>the same elements</b>: every element of A is in B, and every element of B is in A.</p>
+    <ul>
+      <li>{1, 2, 3} = {3, 1, 2} = {1, 1, 2, 3} — order and repetition are irrelevant.</li>
+      <li>{1, 2} ≠ {1, 2, 3} — the second has one extra element.</li>
+      <li><b>Singleton set:</b> a set with exactly one element, e.g. {7} or {∅}.</li>
+    </ul>
+    <div class="callout tip"><span class="c-ico">💡</span>
+      <div><b>Quick check:</b> ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ — each number system contains the previous one. The symbol ⊂ here means proper subset (next card).</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Subsets &amp; Venn Diagrams — "Inside"</h2>
+    <p><b>Definition 3.</b> A is a <b>subset</b> of B — written <b>A ⊆ B</b> — if <b>every element of A is also an element of B</b>:</p>
+    <p style="text-align:center"><b>A ⊆ B ⇔ ∀x (x ∈ A → x ∈ B)</b>.</p>
+    <div class="diagram scroll">
+      <div class="dg-cap">A ⊆ B: the A circle sits completely inside the B circle</div>
+      <svg viewBox="0 0 740 264">
+        <rect class="dashbox" x="30" y="16" width="480" height="218" rx="16"/>
+        <text x="52" y="40" class="sub start">U — the universal set</text>
+        <circle class="box g soft pulse" cx="270" cy="130" r="94" style="fill:var(--green)"/>
+        <circle class="box p soft pulse" cx="238" cy="136" r="52" style="fill:var(--purple)"/>
+        <text x="270" y="52">B</text>
+        <text x="238" y="140">A</text>
+        <circle cx="220" cy="120" r="4" fill="var(--purple)"/><circle cx="244" cy="154" r="4" fill="var(--purple)"/><circle cx="260" cy="124" r="4" fill="var(--purple)"/>
+        <text x="560" y="52" class="start">A ⊆ B</text>
+        <text x="560" y="74" class="sub start">every element of A is in B</text>
+        <text x="560" y="108" class="start">A ⊂ B (proper)</text>
+        <text x="560" y="130" class="sub start">A ⊆ B and A ≠ B</text>
+        <text x="560" y="164" class="start">A ⊄ B</text>
+        <text x="560" y="186" class="sub start">some element of A is outside B</text>
+        <text x="270" y="258" class="sub">B has extra elements outside A — that makes A a proper subset of B</text>
+      </svg>
+    </div>
+    <p><b>Theorem 1.</b> For every set A: <b>∅ ⊆ A</b> (the empty set is a subset of everything) and <b>A ⊆ A</b> (every set is a subset of itself). Also, <b>A = B ⇔ A ⊆ B and B ⊆ A</b>.</p>
+    <ul>
+      <li><b>Proper subset A ⊂ B:</b> A ⊆ B but A ≠ B — B has at least one element that A does not.</li>
+      <li><b>Example:</b> A = {1, 3, 5}, B = {1, 2, 3, 4, 5}. Every element of A is in B, and B has 2 and 4 extra → <b>A ⊂ B</b>.</li>
+      <li><b>Example:</b> C = {1, 2, 6}. C ⊄ B because 6 ∉ B; and B ⊄ C because 3 ∉ C. Neither contains the other.</li>
+      <li><b>To prove A ⊆ B:</b> take an arbitrary x ∈ A and show x ∈ B. <b>To disprove A ⊆ B:</b> find one x ∈ A with x ∉ B (a counterexample).</li>
+    </ul>
+    <div class="callout trick"><span class="c-ico brain">🧠</span>
+      <div><b>Symbols:</b> <b>∈</b> "is an element of" (object → set) · <b>⊆</b> "is a subset of" (set → set) · <b>⊂</b> "proper subset" · <b>⊇/⊃</b> reverse direction. Do not mix up ∈ and ⊆: 1 ∈ {1,2,3}, but {1} ⊆ {1,2,3}.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Cardinality, Power Set &amp; Cartesian Product</h2>
+    <p><b>Definition 4 (cardinality).</b> The <b>size</b> of a finite set S, written <b>|S|</b>, is the number of <b>distinct</b> elements. A set is <b>finite</b> if its size is a natural number; otherwise it is <b>infinite</b>.</p>
+    <p><b>Definition 5 (power set).</b> The <b>power set P(S)</b> is the set of <b>all subsets</b> of S. If |S| = n, then <b>|P(S)| = 2<sup>n</sup></b> — each element is either "in" or "out".</p>
+    <div class="diagram scroll">
+      <div class="dg-cap">Power set of {a, b} — two yes/no choices per element → 2² = 4 subsets</div>
+      <svg viewBox="0 0 740 250">
+        <rect class="box p pulse" x="300" y="12" width="140" height="42" rx="10"/>
+        <text x="370" y="38">{a, b}</text>
+        <path class="flow" d="M340 54 C 300 72, 230 78, 190 96"/>
+        <path class="flow" d="M400 54 C 440 72, 510 78, 550 96"/>
+        <rect class="box pulse" x="120" y="96" width="140" height="42" rx="10"/>
+        <rect class="box pulse" x="480" y="96" width="140" height="42" rx="10"/>
+        <text x="190" y="114">{a}</text><text x="190" y="130" class="tiny">a is in</text>
+        <text x="550" y="114">∅</text><text x="550" y="130" class="tiny">a is out</text>
+        <path class="flow g" d="M170 138 L110 174"/><path class="flow g" d="M210 138 L270 174"/>
+        <path class="flow g" d="M530 138 L470 174"/><path class="flow g" d="M570 138 L630 174"/>
+        <text x="86" y="162" class="tiny">+b</text><text x="279" y="162" class="tiny">−b</text>
+        <text x="444" y="162" class="tiny">+b</text><text x="640" y="162" class="tiny">−b</text>
+        <rect class="box g pulse" x="20" y="176" width="140" height="38" rx="9"/>
+        <rect class="box g pulse" x="220" y="176" width="140" height="38" rx="9"/>
+        <rect class="box g pulse" x="380" y="176" width="140" height="38" rx="9"/>
+        <rect class="box g pulse" x="580" y="176" width="140" height="38" rx="9"/>
+        <text x="90" y="200">{a, b}</text><text x="290" y="200">{a}</text>
+        <text x="450" y="200">{b}</text><text x="650" y="200">∅</text>
+        <text x="370" y="240" class="sub">four leaves = four subsets = 2² — the empty set and the set itself are always included</text>
+      </svg>
+    </div>
+    <p><b>Example:</b> P({a, b}) = {∅, {a}, {b}, {a, b}} — 4 subsets, so |P({a,b})| = 2² = 4. For S = {1,2,3}, |P(S)| = 2³ = 8.</p>
+    <p><b>Definition 7 (Cartesian product).</b> <b>A × B = {(a, b) : a ∈ A ∧ b ∈ B}</b> — all <b>ordered pairs</b> with first coordinate from A and second from B. If |A| = m and |B| = n, then <b>|A × B| = m·n</b>.</p>
+    <ul>
+      <li>A = {1, 2}, B = {a, b} → A × B = {(1,a), (1,b), (2,a), (2,b)} (4 pairs).</li>
+      <li><b>Ordered</b> means (1, a) ≠ (a, 1) and (1, a) = (1, b) only if a = b. Sets ignore order; ordered pairs do <b>not</b>.</li>
+      <li>A × A is written <b>A²</b>; the idea extends to ordered n-tuples (a₁, …, aₙ) and A₁ × … × Aₙ.</li>
+      <li><b>Bridge to functions:</b> a <b>relation</b> from A to B is any subset of A × B; a <b>function</b> is a special relation where every a ∈ A appears in exactly one pair. (Next tab!)</li>
+    </ul>
+    <div class="callout exam"><span class="c-ico">❓</span>
+      <div><b>Exam checklist:</b> |A ∪ B| = |A| + |B| − |A ∩ B| (inclusion–exclusion) · |A × B| = |A|·|B| · |P(A)| = 2<sup>|A|</sup> · ∅ ⊆ every set, but ∅ ∈ only some sets. Read the symbol carefully!</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Set Notation Lab — Symbols &amp; Common Traps</h2>
+    <table>
+      <tr><th>Symbol</th><th>Read as</th><th>Example</th></tr>
+      <tr><td><b>∈ / ∉</b></td><td>is an element / is not an element</td><td>3 ∈ {1,2,3} · 4 ∉ {1,2,3}</td></tr>
+      <tr><td><b>⊆ / ⊂</b></td><td>subset / proper subset</td><td>{1,2} ⊆ {1,2,3} · {1,2} ⊂ {1,2,3}</td></tr>
+      <tr><td><b>∅</b></td><td>empty set</td><td>∅ = { } · |∅| = 0</td></tr>
+      <tr><td><b>|S|</b></td><td>cardinality (size)</td><td>|{a, b, c}| = 3</td></tr>
+      <tr><td><b>P(S)</b></td><td>power set</td><td>P({a}) = {∅, {a}}</td></tr>
+      <tr><td><b>A × B</b></td><td>Cartesian product</td><td>{1,2} × {a} = {(1,a), (2,a)}</td></tr>
+      <tr><td><b>U</b></td><td>universal set</td><td>The rectangle in a Venn diagram</td></tr>
+    </table>
+    <div class="callout warn"><span class="c-ico">⚠️</span>
+      <div><b>Top three traps:</b> ① ∅ vs {∅} — zero elements vs one element. ② ∈ vs ⊆ — object-to-set vs set-to-set. ③ {1, 2} vs (1, 2) — a set ignores order, an ordered pair does not. Slow down on these three and most set marks are safe.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>🎯 Flip Cards — Lecture 13</h2>
+    <div class="flip-grid">
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q1</span><p>Roster vs set-builder?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p><b>Roster:</b> list elements — {1,3,5}. <b>Set-builder:</b> give a rule — {x ∈ ℤ⁺ : x odd, x &lt; 10}.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q2</span><p>When is A ⊆ B?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>When <b>every element of A is in B</b>: ∀x(x∈A → x∈B). Proper subset A ⊂ B also requires A ≠ B.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q3</span><p>∅ vs {∅}?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p><b>∅</b> has no elements (size 0). <b>{∅}</b> is a singleton whose one element is ∅ (size 1).</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q4</span><p>|P(S)| for |S| = n?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p><b>2<sup>n</sup></b> — each of the n elements is either in or out of a subset.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q5</span><p>|A × B|?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p><b>|A| · |B|</b> — every first coordinate pairs with every second coordinate. A × B is a set of ordered pairs.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q6</span><p>How do you prove A = B?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>Show <b>A ⊆ B</b> and <b>B ⊆ A</b> — each by taking an arbitrary element and proving membership in the other set.</p></div>
+      </div></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ======================= LECTURES 14-15 ======================= -->
+<section class="tab-panel" id="lec1415">
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Four Operations: ∪ · ∩ · − · Complement</h2>
+    <p>A set operation takes one or two sets and builds a new set. Think of <b>∪</b> as "combine", <b>∩</b> as "overlap only", <b>−</b> as "remove", and the bar as "everything outside".</p>
+    <div class="diagram scroll">
+      <div class="dg-cap">Two overlapping sets inside the universal set U</div>
+      <svg viewBox="0 0 740 274">
+        <rect class="dashbox" x="12" y="12" width="420" height="232" rx="16"/>
+        <text x="36" y="36" class="sub start">U = universal set</text>
+        <circle class="box p pulse soft" cx="170" cy="140" r="88" style="fill:var(--purple)"/>
+        <circle class="box g pulse soft" cx="270" cy="140" r="88" style="fill:var(--green)"/>
+        <path class="ring" d="M220 67 A 88 88 0 0 1 220 213 A 88 88 0 0 1 220 67 Z"/>
+        <text x="108" y="144">A</text>
+        <text x="332" y="144">B</text>
+        <text x="220" y="145" class="tiny">A∩B</text>
+        <text x="170" y="262" class="tiny">A only = A − B</text>
+        <text x="330" y="262" class="tiny">B only = B − A</text>
+        <rect class="box pulse" x="456" y="16" width="272" height="50" rx="10"/>
+        <rect class="box g pulse" x="456" y="76" width="272" height="50" rx="10"/>
+        <rect class="box a pulse" x="456" y="136" width="272" height="50" rx="10"/>
+        <rect class="box r pulse" x="456" y="196" width="272" height="50" rx="10"/>
+        <text x="592" y="38">A ∪ B — in A OR B (or both)</text>
+        <text x="592" y="56" class="sub">"combine the two circles"</text>
+        <text x="592" y="98">A ∩ B — in A AND B</text>
+        <text x="592" y="116" class="sub">"only the overlap lens"</text>
+        <text x="592" y="158">A − B — in A but NOT B</text>
+        <text x="592" y="176" class="sub">"A with the overlap bitten out"</text>
+        <text x="592" y="218">Ā — in U but NOT in A</text>
+        <text x="592" y="236" class="sub">"everything outside A"</text>
+      </svg>
+    </div>
+    <table>
+      <tr><th>Operation</th><th>Set-builder definition</th><th>Plain English</th></tr>
+      <tr><td><b>Union A ∪ B</b></td><td>{x : x ∈ A <b>∨</b> x ∈ B}</td><td>Everything in A, or B, or both.</td></tr>
+      <tr><td><b>Intersection A ∩ B</b></td><td>{x : x ∈ A <b>∧</b> x ∈ B}</td><td>Only elements in <b>both</b>.</td></tr>
+      <tr><td><b>Difference A − B</b></td><td>{x : x ∈ A <b>∧ x ∉ B</b>}</td><td>Start with A, throw away anything in B.</td></tr>
+      <tr><td><b>Complement Ā</b></td><td>{x ∈ U : x <b>∉ A</b>} = U − A</td><td>Everything in the universal set U that is not in A.</td></tr>
+      <tr><td><b>Disjoint sets</b></td><td>A ∩ B = ∅</td><td>No shared elements — circles do not overlap.</td></tr>
+    </table>
+    <div class="callout tip"><span class="c-ico">💡</span>
+      <div><b>Worked example (Rosen):</b> U = {1,2,…,10}, A = {1,3,5,7,9}, B = {1,2,3,4,5}.
+      <b>A ∪ B</b> = {1,2,3,4,5,7,9} · <b>A ∩ B</b> = {1,3,5} · <b>A − B</b> = {7,9} · <b>B − A</b> = {2,4} · <b>Ā</b> = {2,4,6,8,10}.</div>
+    </div>
+    <div class="callout warn"><span class="c-ico">⚠️</span>
+      <div><b>Order matters for difference:</b> A − B ≠ B − A (above: {7,9} vs {2,4}). Union and intersection are commutative, difference is <b>not</b>. Also <b>Ā</b> always needs to know the universe U — complement is "relative to U".</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Set Identities — The Law Table</h2>
+    <p>These are the <b>algebra rules of sets</b>. They mirror the logic equivalences from Lecture 5: ∪ plays the role of ∨, ∩ plays the role of ∧, U plays T, ∅ plays F, and complement plays ¬.</p>
+    <table>
+      <tr><th>Law</th><th>Identity</th><th>Logic twin</th></tr>
+      <tr><td><b>Identity</b></td><td>A ∪ ∅ = A · A ∩ U = A</td><td>p ∨ F ≡ p · p ∧ T ≡ p</td></tr>
+      <tr><td><b>Domination</b></td><td>A ∪ U = U · A ∩ ∅ = ∅</td><td>p ∨ T ≡ T · p ∧ F ≡ F</td></tr>
+      <tr><td><b>Idempotent</b></td><td>A ∪ A = A · A ∩ A = A</td><td>p ∨ p ≡ p · p ∧ p ≡ p</td></tr>
+      <tr><td><b>Complements</b></td><td>A ∪ Ā = U · A ∩ Ā = ∅</td><td>p ∨ ¬p ≡ T · p ∧ ¬p ≡ F</td></tr>
+      <tr><td><b>Commutative</b></td><td>A ∪ B = B ∪ A · A ∩ B = B ∩ A</td><td>p ∨ q ≡ q ∨ p · p ∧ q ≡ q ∧ p</td></tr>
+      <tr><td><b>Associative</b></td><td>(A ∪ B) ∪ C = A ∪ (B ∪ C) · same for ∩</td><td>(p ∨ q) ∨ r ≡ p ∨ (q ∨ r)</td></tr>
+      <tr><td><b>Distributive</b></td><td>A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C) · A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)</td><td>p ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r)</td></tr>
+      <tr><td><b>De Morgan</b></td><td>complement of (A ∪ B) = Ā ∩ B̄ · complement of (A ∩ B) = Ā ∪ B̄</td><td>¬(p ∨ q) ≡ ¬p ∧ ¬q · ¬(p ∧ q) ≡ ¬p ∨ ¬q</td></tr>
+      <tr><td><b>Absorption</b></td><td>A ∪ (A ∩ B) = A · A ∩ (A ∪ B) = A</td><td>p ∨ (p ∧ q) ≡ p · p ∧ (p ∨ q) ≡ p</td></tr>
+      <tr><td><b>Difference</b></td><td>A − B = A ∩ B̄</td><td>p ∧ ¬q</td></tr>
+      <tr><td><b>Double complement</b></td><td>complement of (complement of A) = A</td><td>¬(¬p) ≡ p</td></tr>
+    </table>
+    <div class="callout trick"><span class="c-ico brain">🧠</span>
+      <div><b>Memory hook:</b> ∪ = OR (wider), ∩ = AND (narrower). De Morgan: "break the bar, <b>change</b> the operator" (∪ ↔ ∩). Difference = "A <b>and not</b> B" → A ∩ B̄.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Proving Set Identities — Element Method &amp; Membership Table</h2>
+    <p>Two ways to prove X = Y:</p>
+    <ul>
+      <li><b>Element method (two-way proof):</b> show <b>X ⊆ Y</b> (take an arbitrary x ∈ X, derive x ∈ Y) and <b>Y ⊆ X</b> (reverse).</li>
+      <li><b>Membership table:</b> list every 0/1 combination for the sets involved; show the column for X and the column for Y are <b>identical</b>.</li>
+    </ul>
+    <h3>Example — distributive law A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)</h3>
+    <p><b>Element proof (forward half):</b> let x ∈ A ∩ (B ∪ C). Then x ∈ A <b>and</b> (x ∈ B <b>or</b> x ∈ C). If x ∈ B then x ∈ A ∩ B; if x ∈ C then x ∈ A ∩ C. Either way x ∈ (A ∩ B) ∪ (A ∩ C). So A ∩ (B ∪ C) ⊆ (A ∩ B) ∪ (A ∩ C).</p>
+    <p><b>Reverse half:</b> let x ∈ (A ∩ B) ∪ (A ∩ C). Then (x ∈ A and x ∈ B) or (x ∈ A and x ∈ C). In both cases x ∈ A and x ∈ (B or C), so x ∈ A ∩ (B ∪ C). ∎</p>
+    <table>
+      <tr><th>A</th><th>B</th><th>C</th><th>B ∪ C</th><th>A ∩ (B ∪ C)</th><th>A ∩ B</th><th>A ∩ C</th><th>(A ∩ B) ∪ (A ∩ C)</th></tr>
+      <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>1</td><td>0</td><td>1</td><td>1</td><td><b>1</b></td><td>0</td><td>1</td><td><b>1</b></td></tr>
+      <tr><td>1</td><td>1</td><td>0</td><td>1</td><td><b>1</b></td><td>1</td><td>0</td><td><b>1</b></td></tr>
+      <tr><td>1</td><td>1</td><td>1</td><td>1</td><td><b>1</b></td><td>1</td><td>1</td><td><b>1</b></td></tr>
+    </table>
+    <p>Columns 5 and 8 are identical on all 8 rows → the two sets are equal. ∎</p>
+    <div class="callout exam"><span class="c-ico">❓</span>
+      <div><b>Exam habit:</b> "1" in a set column means "x is in that set". For three sets there are 2³ = 8 rows — build the table systematically (000, 001, 010, …) so you never miss a case.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Computer Representation — Sets as Bit Strings</h2>
+    <p>When the universe U is finite, represent a set A by a <b>bit string</b>: bit <i>i</i> is <b>1</b> if the <i>i</i>-th element of U is in A, and <b>0</b> otherwise. Then <b>set operations become bitwise operations</b> — exactly the OR / AND / NOT gates from Lecture 1–2!</p>
+    <div class="diagram scroll">
+      <div class="dg-cap">U = {1,2,3,4,5,6,7,8,9,10} — union is bitwise OR, intersection is bitwise AND</div>
+      <svg viewBox="0 0 740 220">
+        <text x="12" y="42" class="start">A = odd</text>
+        <text x="12" y="86" class="start">B = 1…5</text>
+        <path class="gridline" d="M110 58 H732 M110 102 H732 M110 146 H732 M110 190 H732"/>
+        <g>
+          <rect class="box" x="112" y="18" width="54" height="34" rx="7"/><rect class="box f" x="174" y="18" width="54" height="34" rx="7"/><rect class="box" x="236" y="18" width="54" height="34" rx="7"/><rect class="box f" x="298" y="18" width="54" height="34" rx="7"/><rect class="box" x="360" y="18" width="54" height="34" rx="7"/><rect class="box f" x="422" y="18" width="54" height="34" rx="7"/><rect class="box" x="484" y="18" width="54" height="34" rx="7"/><rect class="box f" x="546" y="18" width="54" height="34" rx="7"/><rect class="box" x="608" y="18" width="54" height="34" rx="7"/><rect class="box f" x="670" y="18" width="54" height="34" rx="7"/>
+          <text x="139" y="40">1</text><text x="201" y="40">0</text><text x="263" y="40">1</text><text x="325" y="40">0</text><text x="387" y="40">1</text><text x="449" y="40">0</text><text x="511" y="40">1</text><text x="573" y="40">0</text><text x="635" y="40">1</text><text x="697" y="40">0</text>
+        </g>
+        <g>
+          <rect class="box f" x="112" y="62" width="54" height="34" rx="7"/><rect class="box f" x="174" y="62" width="54" height="34" rx="7"/><rect class="box f" x="236" y="62" width="54" height="34" rx="7"/><rect class="box f" x="298" y="62" width="54" height="34" rx="7"/><rect class="box f" x="360" y="62" width="54" height="34" rx="7"/><rect class="box" x="422" y="62" width="54" height="34" rx="7"/><rect class="box" x="484" y="62" width="54" height="34" rx="7"/><rect class="box" x="546" y="62" width="54" height="34" rx="7"/><rect class="box" x="608" y="62" width="54" height="34" rx="7"/><rect class="box" x="670" y="62" width="54" height="34" rx="7"/>
+          <text x="139" y="84">1</text><text x="201" y="84">1</text><text x="263" y="84">1</text><text x="325" y="84">1</text><text x="387" y="84">1</text><text x="449" y="84">0</text><text x="511" y="84">0</text><text x="573" y="84">0</text><text x="635" y="84">0</text><text x="697" y="84">0</text>
+        </g>
+        <text x="12" y="126" class="start">A ∪ B = OR</text>
+        <g>
+          <rect class="box g pulse" x="112" y="106" width="54" height="34" rx="7"/><rect class="box g pulse" x="174" y="106" width="54" height="34" rx="7"/><rect class="box g pulse" x="236" y="106" width="54" height="34" rx="7"/><rect class="box g pulse" x="298" y="106" width="54" height="34" rx="7"/><rect class="box g pulse" x="360" y="106" width="54" height="34" rx="7"/><rect class="box" x="422" y="106" width="54" height="34" rx="7"/><rect class="box g pulse" x="484" y="106" width="54" height="34" rx="7"/><rect class="box" x="546" y="106" width="54" height="34" rx="7"/><rect class="box g pulse" x="608" y="106" width="54" height="34" rx="7"/><rect class="box" x="670" y="106" width="54" height="34" rx="7"/>
+          <text x="139" y="128">1</text><text x="201" y="128">1</text><text x="263" y="128">1</text><text x="325" y="128">1</text><text x="387" y="128">1</text><text x="449" y="128">0</text><text x="511" y="128">1</text><text x="573" y="128">0</text><text x="635" y="128">1</text><text x="697" y="128">0</text>
+        </g>
+        <text x="12" y="170" class="start">A ∩ B = AND</text>
+        <g>
+          <rect class="box p pulse" x="112" y="150" width="54" height="34" rx="7"/><rect class="box" x="174" y="150" width="54" height="34" rx="7"/><rect class="box p pulse" x="236" y="150" width="54" height="34" rx="7"/><rect class="box" x="298" y="150" width="54" height="34" rx="7"/><rect class="box p pulse" x="360" y="150" width="54" height="34" rx="7"/><rect class="box" x="422" y="150" width="54" height="34" rx="7"/><rect class="box" x="484" y="150" width="54" height="34" rx="7"/><rect class="box" x="546" y="150" width="54" height="34" rx="7"/><rect class="box" x="608" y="150" width="54" height="34" rx="7"/><rect class="box" x="670" y="150" width="54" height="34" rx="7"/>
+          <text x="139" y="172">1</text><text x="201" y="172">0</text><text x="263" y="172">1</text><text x="325" y="172">0</text><text x="387" y="172">1</text><text x="449" y="172">0</text><text x="511" y="172">0</text><text x="573" y="172">0</text><text x="635" y="172">0</text><text x="697" y="172">0</text>
+        </g>
+        <text x="370" y="212" class="sub">A ∪ B = 1111101010 · A ∩ B = 1010100000 · A − B = A AND (NOT B) = 0000001010 · Ā = 0101010101</text>
+      </svg>
+    </div>
+    <ul>
+      <li><b>Bitwise OR</b> gives A ∪ B: a position is 1 if it is 1 in <b>A or B</b>.</li>
+      <li><b>Bitwise AND</b> gives A ∩ B: a position is 1 only if it is 1 in <b>both</b>.</li>
+      <li><b>Bitwise NOT</b> gives Ā (flip every bit) — then AND with A for A − B = A ∩ B̄.</li>
+    </ul>
+    <div class="callout trick"><span class="c-ico brain">🧠</span>
+      <div><b>One representation, three shortcuts:</b> |A ∪ B| = |A| + |B| − |A ∩ B| (inclusion–exclusion) · |A × B| = |A|·|B| · |A − B| = |A| − |A ∩ B| when B ⊆ A.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Generalized Unions &amp; Intersections</h2>
+    <p>Instead of two sets, combine a whole family A₁, A₂, …, Aₙ:</p>
+    <ul>
+      <li><b>Generalized union:</b> ∪<sub>i=1..n</sub> Aᵢ = {x : x ∈ Aᵢ for <b>some</b> i} — "x is in at least one of them".</li>
+      <li><b>Generalized intersection:</b> ∩<sub>i=1..n</sub> Aᵢ = {x : x ∈ Aᵢ for <b>every</b> i} — "x is in all of them".</li>
+    </ul>
+    <p><b>Finite example:</b> A₁ = {1,2,3}, A₂ = {2,3,4}, A₃ = {3,4,5} → ∪ = {1,2,3,4,5}; ∩ = {3} (the only element in all three).</p>
+    <p><b>Slide Example 5 (tails):</b> for i = 1, 2, …, let Aᵢ = {i, i+1, i+2, …}. Then</p>
+    <ul>
+      <li><b>∪<sub>i=1..n</sub> Aᵢ = {1, 2, 3, …} = ℤ⁺</b> — A₁ = {1, 2, 3, …} already contains every positive integer, so the union is everything.</li>
+      <li><b>∩<sub>i=1..n</sub> Aᵢ = {n, n+1, n+2, …} = A<sub>n</sub></b> — an integer k is in every Aᵢ only if k ≥ n; if k &lt; n then k ∉ A<sub>k+1</sub>.</li>
+    </ul>
+    <p><b>Slide Example 6 (prefixes):</b> for i = 1, 2, 3, …, let Aᵢ = {1, 2, …, i}. Then</p>
+    <ul>
+      <li><b>∪<sub>i≥1</sub> Aᵢ = {1, 2, 3, …} = ℤ⁺</b> — every positive integer n belongs to A<sub>n</sub> (and to every larger Aᵢ).</li>
+      <li><b>∩<sub>i≥1</sub> Aᵢ = {1}</b> — A₁ = {1} already limits the intersection to at most 1, and 1 is in every Aᵢ.</li>
+    </ul>
+    <div class="callout warn"><span class="c-ico">⚠️</span>
+      <div><b>∪ = "some" (∃), ∩ = "every" (∀).</b> Same quantifier pattern as De Morgan for predicates: the negation of "in some" is "in none", and the negation of "in every" is "missed by some".</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>🎯 Flip Cards — Lectures 14–15</h2>
+    <div class="flip-grid">
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q1</span><p>A ∪ B vs A ∩ B?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p><b>∪</b> = in A <b>or</b> B (or both) — bigger set. <b>∩</b> = in A <b>and</b> B — only the overlap.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q2</span><p>A − B in one formula?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p><b>A − B = A ∩ B̄</b> — elements of A that are NOT in B. Order matters: A − B ≠ B − A.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q3</span><p>De Morgan for sets?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>complement of (A ∪ B) = <b>Ā ∩ B̄</b> · complement of (A ∩ B) = <b>Ā ∪ B̄</b> — break the bar and swap ∪ ↔ ∩.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q4</span><p>How do you prove A = B?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>Two-way element proof: A ⊆ B and B ⊆ A. Or a <b>membership table</b> whose two columns match on every row.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q5</span><p>Set bits: how is A ∪ B computed?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p><b>Bitwise OR</b> of the two characteristic bit strings. Intersection = AND, complement = NOT.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q6</span><p>∪ Aᵢ vs ∩ Aᵢ for a family?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>∪ Aᵢ = elements in <b>at least one</b> Aᵢ (some) · ∩ Aᵢ = elements in <b>every</b> Aᵢ (all).</p></div>
+      </div></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ======================= LECTURES 16-19 ======================= -->
+<section class="tab-panel" id="lec1619">
+
+  <div class="note-card">
+    <h2><span class="bar"></span>From Relations to Functions</h2>
+    <p><b>Definition 1 (binary relation).</b> If A × B is the Cartesian product of sets A and B, then any <b>subset of A × B</b> is a <b>binary relation from A to B</b>. A binary relation <b>on A</b> is a subset of A × A.</p>
+    <p><b>Slide example — students and grades.</b> A = {Adams, Chou, Goodfriend, Rodriguez, Stevens}, B = {A, B, C, D, F}. The relation</p>
+    <p style="text-align:center"><b>R = {(Adams, A), (Goodfriend, B), (Stevens, D), (Rodriguez, F)}</b></p>
+    <p>assigns grades to four students. <b>Chou has no grade</b> and grade <b>C is unused</b>. This is a relation, but <b>not a function</b>: not every student is assigned a grade.</p>
+    <p><b>Definition 2 (function).</b> A <b>function f from A to B</b> assigns <b>exactly one element of B to each element of A</b>. We write <b>f: A → B</b> and <b>f(a) = b</b>. A is the <b>domain</b>; B is the <b>codomain</b>.</p>
+    <div class="diagram scroll">
+      <div class="dg-cap">A function is a relation where every input has exactly one arrow out</div>
+      <svg viewBox="0 0 740 250">
+        <ellipse class="dashbox" cx="150" cy="125" rx="108" ry="96"/>
+        <ellipse class="dashbox" cx="520" cy="125" rx="108" ry="96"/>
+        <text x="150" y="24" class="sub">domain A</text>
+        <text x="520" y="24" class="sub">codomain B</text>
+        <circle class="box p pulse" cx="112" cy="70" r="17"/><text x="112" y="75">1</text>
+        <circle class="box p pulse" cx="112" cy="125" r="17"/><text x="112" y="130">2</text>
+        <circle class="box p pulse" cx="112" cy="180" r="17"/><text x="112" y="185">3</text>
+        <circle class="box p pulse" cx="180" cy="98" r="17"/><text x="180" y="103">4</text>
+        <circle class="box g pulse" cx="482" cy="70" r="17"/><text x="482" y="75">a</text>
+        <circle class="box g pulse" cx="482" cy="125" r="17"/><text x="482" y="130">b</text>
+        <circle class="box g pulse" cx="482" cy="180" r="17"/><text x="482" y="185">c</text>
+        <circle class="box g pulse" cx="558" cy="125" r="17"/><text x="558" y="130">d</text>
+        <path class="flow p" d="M129 70 C 250 60, 360 60, 465 70"/>
+        <path class="flow p" d="M129 125 C 250 120, 360 120, 465 125"/>
+        <path class="flow p" d="M129 180 C 250 185, 360 185, 465 180"/>
+        <path class="flow p" d="M197 98 C 300 90, 390 110, 465 125"/>
+        <text x="330" y="238" class="sub">every input 1–4 has exactly one arrow; outputs a, b, c are hit, d is not — this function is onto? no (d unused)</text>
+      </svg>
+    </div>
+    <div class="callout warn"><span class="c-ico">⚠️</span>
+      <div><b>Function test:</b> every element of A must have <b>at least one</b> arrow out (no one forgotten) and <b>at most one</b> arrow out (no input split into two outputs). An output may be hit by several inputs — that is still a function.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Domain, Codomain, Range, Image &amp; Preimage</h2>
+    <table>
+      <tr><th>Word</th><th>Simple definition</th><th>Example f: Z → Z, f(x) = x²</th></tr>
+      <tr><td><b>Domain</b></td><td>All allowed inputs (set A).</td><td>ℤ (all integers)</td></tr>
+      <tr><td><b>Codomain</b></td><td>The set B where outputs are allowed to live.</td><td>ℤ</td></tr>
+      <tr><td><b>Range</b> (image set)</td><td>The actual outputs that occur: {f(a) : a ∈ A}.</td><td>{0, 1, 4, 9, 16, …} — only perfect squares, not all of ℤ</td></tr>
+      <tr><td><b>Image of a</b></td><td>The output f(a).</td><td>image of 2 is f(2) = <b>4</b></td></tr>
+      <tr><td><b>Preimage of b</b></td><td>Every input a with f(a) = b.</td><td>preimages of 4 are <b>2 and −2</b></td></tr>
+    </table>
+    <p>⚠️ <b>Range ≠ codomain in general.</b> The codomain is the "allowed destination set"; the range is the subset that is actually reached. For f(x) = x² over ℤ, the codomain is ℤ but the range is {0, 1, 4, 9, …}.</p>
+    <div class="callout tip"><span class="c-ico">💡</span>
+      <div><b>Notation check:</b> f: A → B is a function, f(a) is one output, f(A) = {f(a) : a ∈ A} is the range. A preimage can have <b>many</b> inputs — that is exactly why f(x) = x² is not one-to-one.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Building New Functions — Sums, Products &amp; Images of Subsets</h2>
+    <p><b>Definition 4 (sum &amp; product of functions).</b> If f₁ and f₂ are functions from A to ℝ, then f₁ + f₂ and f₁·f₂ are also functions from A to ℝ, defined for every x ∈ A by</p>
+    <p style="text-align:center"><b>(f₁ + f₂)(x) = f₁(x) + f₂(x)</b> &nbsp;·&nbsp; <b>(f₁·f₂)(x) = f₁(x)·f₂(x)</b></p>
+    <p><b>Slide Example 4.</b> Let f₁, f₂ : ℝ → ℝ with f₁(x) = x² and f₂(x) = x − x². Then:</p>
+    <ul>
+      <li><b>(f₁ + f₂)(x)</b> = f₁(x) + f₂(x) = x² + (x − x²) = <b>x</b> — the x² terms cancel.</li>
+      <li><b>(f₁·f₂)(x)</b> = f₁(x)·f₂(x) = x²(x − x²) = <b>x³ − x⁴</b>.</li>
+    </ul>
+    <p><b>Definition 5 (image of a subset).</b> Let f : A → B and let S be a subset of A. The <b>image of S under f</b>, written f(S), is the subset of B made of the images of the elements of S:</p>
+    <p style="text-align:center"><b>f(S) = {t ∈ B : ∃s ∈ S (t = f(s))} = {f(s) : s ∈ S}</b></p>
+    <div class="diagram scroll">
+      <div class="dg-cap">Image of a subset S — feed every element of S through f and collect the outputs</div>
+      <svg viewBox="0 0 740 195">
+        <rect class="dashbox" x="20" y="16" width="250" height="154" rx="16"/>
+        <text x="40" y="38" class="sub start">A — domain</text>
+        <rect class="box p pulse" x="40" y="50" width="210" height="108" rx="44" style="fill:var(--purple);fill-opacity:.16"/>
+        <text x="52" y="70" class="tiny start">S = {b, c, d}</text>
+        <circle class="box p" cx="92" cy="96" r="13"/><text x="92" y="101">b</text>
+        <circle class="box p" cx="140" cy="118" r="13"/><text x="140" y="123">c</text>
+        <circle class="box p" cx="190" cy="96" r="13"/><text x="190" y="101">d</text>
+        <circle class="box" cx="92" cy="140" r="13"/><text x="92" y="145">a</text>
+        <circle class="box" cx="212" cy="140" r="13"/><text x="212" y="145">e</text>
+        <rect class="dashbox" x="380" y="16" width="320" height="154" rx="16"/>
+        <text x="400" y="38" class="sub start">B — codomain</text>
+        <circle class="box g pulse" cx="470" cy="84" r="15"/><text x="470" y="89">1</text>
+        <circle class="box" cx="530" cy="132" r="15"/><text x="530" y="137">2</text>
+        <circle class="box" cx="600" cy="132" r="15"/><text x="600" y="137">3</text>
+        <circle class="box g pulse" cx="560" cy="84" r="15"/><text x="560" y="89">4</text>
+        <path class="flow p" d="M105 96 C 240 70, 360 72, 455 84"/>
+        <path class="flow p" d="M153 118 C 260 108, 360 112, 545 84"/>
+        <path class="flow p" d="M203 96 C 280 88, 370 82, 455 84"/>
+        <text x="510" y="164" class="sub">f(S) = {f(b), f(c), f(d)} = {1, 4, 1} = {1, 4}</text>
+        <text x="370" y="189" class="sub">a → 2 and e → 3 are outside S, so 2 and 3 are NOT in f(S) — a set drops duplicates</text>
+      </svg>
+    </div>
+    <p><b>Slide Example 5.</b> A = {a, b, c, d, e}, B = {1, 2, 3, 4}, with f(a) = 2, f(b) = 1, f(c) = 4, f(d) = 1, f(e) = 1. For S = {b, c, d}:</p>
+    <p style="text-align:center"><b>f(S) = {f(b), f(c), f(d)} = {1, 4, 1} = {1, 4}</b></p>
+    <div class="callout warn"><span class="c-ico">⚠️</span>
+      <div><b>f(S) is a set, not a multiset.</b> Even though b and d both map to 1, the value 1 is written once. Also f(S) ⊆ B, while S ⊆ A — the image lives in the codomain. (Don't confuse f(S) with f(s): one is a set, the other one element.)</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Injective · Surjective · Bijective</h2>
+    <table>
+      <tr><th>Property</th><th>Formal definition</th><th>Plain English</th><th>Fails when…</th></tr>
+      <tr><td><b>One-to-one</b> (injective)</td><td>f(a) = f(b) ⇒ a = b</td><td>Different inputs get different outputs — no two arrows land on the same output.</td><td>Two inputs share an output.</td></tr>
+      <tr><td><b>Onto</b> (surjective)</td><td>For every b ∈ B, there is a ∈ A with f(a) = b</td><td>Every codomain element is hit by at least one arrow.</td><td>Some b ∈ B has no preimage.</td></tr>
+      <tr><td><b>Bijection</b></td><td>Both one-to-one <b>and</b> onto</td><td>Perfect pairing: every input to exactly one output, every output hit exactly once.</td><td>Either property fails.</td></tr>
+    </table>
+    <div class="diagram scroll">
+      <div class="dg-cap">Same three properties, three arrow pictures</div>
+      <svg viewBox="0 0 740 250">
+        <text x="125" y="22" class="sub">injective, not onto</text>
+        <ellipse class="dashbox" cx="70" cy="112" rx="50" ry="68"/><ellipse class="dashbox" cx="186" cy="112" rx="50" ry="68"/>
+        <circle class="box p" cx="70" cy="88" r="11"/><circle class="box p" cx="70" cy="112" r="11"/><circle class="box p" cx="70" cy="136" r="11"/>
+        <circle class="box g" cx="186" cy="84" r="11"/><circle class="box g" cx="186" cy="104" r="11"/><circle class="box g" cx="186" cy="124" r="11"/><circle class="box g" cx="186" cy="144" r="11"/>
+        <path class="flow" d="M81 88 C 115 88, 141 84, 175 84"/><path class="flow" d="M81 112 C 115 112, 141 104, 175 104"/><path class="flow" d="M81 136 C 115 136, 141 124, 175 124"/>
+        <text x="125" y="204" class="tiny">no shared outputs; 1 output unused</text>
+        <text x="375" y="22" class="sub">surjective, not injective</text>
+        <ellipse class="dashbox" cx="320" cy="112" rx="50" ry="68"/><ellipse class="dashbox" cx="436" cy="112" rx="50" ry="68"/>
+        <circle class="box p" cx="320" cy="84" r="11"/><circle class="box p" cx="320" cy="104" r="11"/><circle class="box p" cx="320" cy="124" r="11"/><circle class="box p" cx="320" cy="144" r="11"/>
+        <circle class="box g" cx="436" cy="88" r="11"/><circle class="box g" cx="436" cy="112" r="11"/><circle class="box g" cx="436" cy="136" r="11"/>
+        <path class="flow" d="M331 84 C 365 84, 391 88, 425 88"/><path class="flow" d="M331 104 C 365 104, 391 112, 425 112"/><path class="flow" d="M331 124 C 365 124, 391 136, 425 136"/><path class="flow" d="M331 144 C 365 148, 395 140, 425 136"/>
+        <text x="375" y="204" class="tiny">all 3 outputs hit; bottom output shared</text>
+        <text x="620" y="22" class="sub">bijective</text>
+        <ellipse class="dashbox" cx="570" cy="112" rx="50" ry="68"/><ellipse class="dashbox" cx="686" cy="112" rx="50" ry="68"/>
+        <circle class="box p" cx="570" cy="86" r="11"/><circle class="box p" cx="570" cy="112" r="11"/><circle class="box p" cx="570" cy="138" r="11"/>
+        <circle class="box g" cx="686" cy="86" r="11"/><circle class="box g" cx="686" cy="112" r="11"/><circle class="box g" cx="686" cy="138" r="11"/>
+        <path class="flow" d="M581 86 C 615 86, 641 86, 675 86"/><path class="flow" d="M581 112 C 615 112, 641 112, 675 112"/><path class="flow" d="M581 138 C 615 138, 641 138, 675 138"/>
+        <text x="620" y="204" class="tiny">perfect pairing both ways</text>
+      </svg>
+    </div>
+    <table>
+      <tr><th>Function</th><th>Injective?</th><th>Onto?</th><th>Why</th></tr>
+      <tr><td>f: ℤ → ℤ, f(x) = 2x + 1</td><td>✓</td><td>✗</td><td>2a+1 = 2b+1 ⇒ a = b; but even outputs are never hit.</td></tr>
+      <tr><td>f: ℤ → ℤ, f(x) = x + 1</td><td>✓</td><td>✓</td><td>Bijection: every integer y has preimage y − 1.</td></tr>
+      <tr><td>f: ℝ → ℝ, f(x) = x²</td><td>✗</td><td>✗</td><td>f(2) = f(−2) = 4 (not injective); negative outputs missed (not onto).</td></tr>
+      <tr><td>f: ℝ → ℝ, f(x) = x³</td><td>✓</td><td>✓</td><td>Bijection: strictly increasing and every real has a real cube root.</td></tr>
+    </table>
+    <h3>Increasing, decreasing &amp; the identity function</h3>
+    <table>
+      <tr><th>Term (Definition 7)</th><th>Whenever x &lt; y in the domain…</th><th>Slide-style example</th></tr>
+      <tr><td><b>Increasing</b></td><td>f(x) ≤ f(y)</td><td rowspan="2">f(x) = 2x + 1 is strictly increasing, so it never repeats an output</td></tr>
+      <tr><td><b>Strictly increasing</b></td><td>f(x) &lt; f(y)</td></tr>
+      <tr><td><b>Decreasing</b></td><td>f(x) ≥ f(y)</td><td rowspan="2">f(x) = −3x + 4 is strictly decreasing, so it is one-to-one too</td></tr>
+      <tr><td><b>Strictly decreasing</b></td><td>f(x) &gt; f(y)</td></tr>
+    </table>
+    <p>💡 A <b>strictly increasing</b> (or strictly decreasing) function is automatically <b>one-to-one</b>: if x ≠ y, one of them is smaller, so their outputs are strictly ordered and cannot be equal.</p>
+    <p><b>Example 6 — the identity function.</b> For any set A, the identity function <b>ι<sub>A</sub> : A → A</b> is defined by <b>ι<sub>A</sub>(x) = x</b> for all x ∈ A. It sends every element to itself. It is one-to-one (ι(x) = ι(y) means x = y) and onto (every b ∈ A is hit by b itself), so <b>ι<sub>A</sub> is a bijection</b>. (ι is the Greek letter <i>iota</i>.) It is the "do nothing" function and the identity for composition: f ∘ ι<sub>A</sub> = f and ι<sub>B</sub> ∘ f = f.</p>
+    <div class="callout trick"><span class="c-ico brain">🧠</span>
+      <div><b>Memory:</b> <b>in</b>jective = <b>in</b>puts never share (one-to-one) · <b>sur</b>jective = <b>sur</b>face covers all of B (onto) · <b>bi</b>jective = <b>both</b>. On finite sets with |A| = |B| = n, injective ⇔ onto ⇔ bijective.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Inverse Functions — Undo the Machine</h2>
+    <p><b>Definition.</b> If f: A → B is a <b>bijection</b>, its <b>inverse</b> f<sup>−1</sup>: B → A is defined by</p>
+    <p style="text-align:center"><b>f<sup>−1</sup>(b) = a ⇔ f(a) = b</b>.</p>
+    <p>The inverse <b>undoes</b> f: it sends each output back to its unique input. Only bijections have inverses — if f is not one-to-one, an output has several possible preimages; if f is not onto, some b has no preimage at all.</p>
+    <h3>Worked examples</h3>
+    <ul>
+      <li><b>f(x) = 2x + 3.</b> Solve y = 2x + 3 for x: x = (y − 3)/2 → <b>f<sup>−1</sup>(x) = (x − 3)/2</b>. Check: f<sup>−1</sup>(f(x)) = ((2x+3) − 3)/2 = x ✓.</li>
+      <li><b>f(x) = x³.</b> Inverse <b>f<sup>−1</sup>(x) = ∛x</b> (cube root). Check: ∛(x³) = x ✓.</li>
+      <li><b>Slide Example 9 — f : ℤ → ℤ, f(x) = x + 1.</b> It is a bijection. To reverse it, let y = x + 1 → x = y − 1, the unique integer sent to y. So <b>f<sup>−1</sup>(y) = y − 1</b>. Check: f<sup>−1</sup>(f(x)) = (x + 1) − 1 = x ✓.</li>
+      <li><b>f(x) = x² over ℝ is NOT invertible</b> — f(2) = f(−2) = 4. Restrict the domain to x ≥ 0: then f(x) = x² is a bijection onto [0, ∞), with inverse √x.</li>
+      <li><b>Finite example:</b> f = {(1, a), (2, b), (3, c)} → f<sup>−1</sup> = {(a, 1), (b, 2), (c, 3)} (swap every pair).</li>
+    </ul>
+    <div class="callout warn"><span class="c-ico">⚠️</span>
+      <div><b>f<sup>−1</sup> is not 1/f.</b> The inverse function undoes the mapping; the reciprocal multiplies to 1. For f(x) = 2x, f<sup>−1</sup>(x) = x/2, while 1/f(x) = 1/(2x) — completely different!</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Composition — Feed One Function into Another</h2>
+    <p><b>Definition 10.</b> For functions g: A → B and f: B → C, the <b>composition</b> f ∘ g is</p>
+    <p style="text-align:center"><b>(f ∘ g)(x) = f(g(x))</b>.</p>
+    <p>Read it <b>right to left</b>: first apply g, then feed the result into f. The range of g must land inside the domain of f for the composition to make sense.</p>
+    <h3>Worked example — f(x) = x², g(x) = x + 1</h3>
+    <ul>
+      <li><b>(f ∘ g)(x)</b> = f(g(x)) = f(x + 1) = <b>(x + 1)²</b>.</li>
+      <li><b>(g ∘ f)(x)</b> = g(f(x)) = g(x²) = <b>x² + 1</b>.</li>
+      <li>These are <b>not equal</b>: (x+1)² = x² + 2x + 1 ≠ x² + 1. So <b>composition is not commutative</b>.</li>
+    </ul>
+    <h3>Slide Example 11 — f(x) = 2x + 3 and g(x) = 3x + 2 (both ℤ → ℤ)</h3>
+    <ul>
+      <li><b>(f ∘ g)(x)</b> = f(g(x)) = f(3x + 2) = 2(3x + 2) + 3 = 6x + 4 + 3 = <b>6x + 7</b>.</li>
+      <li><b>(g ∘ f)(x)</b> = g(f(x)) = g(2x + 3) = 3(2x + 3) + 2 = 6x + 9 + 2 = <b>6x + 11</b>.</li>
+      <li>6x + 7 ≠ 6x + 11, so once again <b>f ∘ g ≠ g ∘ f</b>. ∎</li>
+    </ul>
+    <div class="diagram scroll">
+      <div class="dg-cap">Composition is a two-machine pipeline — order matters</div>
+      <svg viewBox="0 0 740 150">
+        <rect class="box p pulse" x="20" y="34" width="130" height="58" rx="11"/>
+        <rect class="box g pulse" x="250" y="34" width="130" height="58" rx="11"/>
+        <rect class="box a pulse" x="480" y="34" width="180" height="58" rx="11"/>
+        <path class="flow p" d="M150 63 H250"/><path class="flow a" d="M380 63 H480"/>
+        <text x="85" y="58">x</text><text x="85" y="78" class="sub">input</text>
+        <text x="315" y="58">g(x) = x + 1</text><text x="315" y="78" class="sub">first machine</text>
+        <text x="570" y="58">f(g(x)) = (x + 1)²</text><text x="570" y="78" class="sub">second machine</text>
+        <text x="370" y="126" class="sub">f ∘ g means "g first, then f" — read the symbol from the inside out / right to left</text>
+      </svg>
+    </div>
+    <h3>Inverse + composition — the identity connection</h3>
+    <ul>
+      <li>If f: A → B is a bijection, then <b>f<sup>−1</sup> ∘ f = I<sub>A</sub></b> (identity on A) and <b>f ∘ f<sup>−1</sup> = I<sub>B</sub></b> (identity on B).</li>
+      <li>f<sup>−1</sup> is also a bijection, from B back to A.</li>
+      <li><b>Warning:</b> (f ∘ g)<sup>−1</sup> = g<sup>−1</sup> ∘ f<sup>−1</sup> — the order <b>reverses</b>, like taking off shoes then socks.</li>
+    </ul>
+    <div class="callout exam"><span class="c-ico">❓</span>
+      <div><b>Exam check:</b> for f ∘ g, the domain is the domain of <b>g</b> (the first machine), and the codomain is the codomain of <b>f</b> (the last machine). If g(x) lands outside f's domain, the composition is undefined at that x.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Floor, Ceiling, Factorial &amp; Graphs</h2>
+    <table>
+      <tr><th>Function</th><th>Definition</th><th>Examples</th></tr>
+      <tr><td><b>Floor ⌊x⌋</b></td><td>The <b>greatest integer ≤ x</b> — round <b>down</b>.</td><td>⌊3.1⌋ = 3 · ⌊1/2⌋ = 0 · ⌊−1/2⌋ = −1 · ⌊7⌋ = 7</td></tr>
+      <tr><td><b>Ceiling ⌈x⌉</b></td><td>The <b>least integer ≥ x</b> — round <b>up</b>.</td><td>⌈3.1⌉ = 4 · ⌈1/2⌉ = 1 · ⌈−1/2⌉ = 0 · ⌈7⌉ = 7</td></tr>
+      <tr><td><b>Factorial n!</b></td><td>n! = n·(n−1)·…·2·1, with <b>0! = 1</b>; recurrence n! = n·(n−1)!</td><td>1! = 1 · 3! = 6 · 5! = 120 · 0! = 1</td></tr>
+    </table>
+    <div class="diagram scroll">
+      <div class="dg-cap">Floor (solid steps) vs ceiling (dashed steps) — they meet at integers</div>
+      <svg viewBox="0 0 740 300">
+        <path class="axis" d="M70 160 H690 M370 30 V278"/>
+        <path class="gridline" d="M250 30 V278 M310 30 V278 M430 30 V278 M490 30 V278 M550 30 V278"/>
+        <path class="curve c1" d="M250 240 H310 M310 200 H370 M370 160 H430 M430 120 H490 M490 80 H550"/>
+        <path class="curve c3" d="M250 200 H310 M310 160 H370 M370 120 H430 M430 80 H490 M490 40 H550" style="stroke-dasharray:6 5"/>
+        <circle cx="310" cy="240" r="3" fill="var(--cyan)"/><circle cx="370" cy="200" r="3" fill="var(--cyan)"/><circle cx="430" cy="160" r="3" fill="var(--cyan)"/><circle cx="490" cy="120" r="3" fill="var(--cyan)"/>
+        <circle cx="310" cy="200" r="3" fill="var(--amber)"/><circle cx="370" cy="160" r="3" fill="var(--amber)"/><circle cx="430" cy="120" r="3" fill="var(--amber)"/><circle cx="490" cy="80" r="3" fill="var(--amber)"/>
+        <text x="700" y="164" class="start tiny">x</text>
+        <text x="378" y="26" class="start tiny">y</text>
+        <text x="250" y="292" class="tiny">−2</text><text x="310" y="292" class="tiny">−1</text><text x="370" y="292" class="tiny">0</text><text x="430" y="292" class="tiny">1</text><text x="490" y="292" class="tiny">2</text><text x="550" y="292" class="tiny">3</text>
+        <text x="600" y="238" class="start tiny" style="fill:var(--cyan)">⌊x⌋ solid</text>
+        <text x="600" y="256" class="start tiny" style="fill:var(--amber)">⌈x⌉ dashed</text>
+      </svg>
+    </div>
+    <h3>Useful identities</h3>
+    <ul>
+      <li><b>x − 1 &lt; ⌊x⌋ ≤ x ≤ ⌈x⌉ &lt; x + 1</b> — floor is at most x; ceiling is at least x.</li>
+      <li><b>⌈x⌉ = −⌊−x⌋</b> and <b>⌊x⌋ = −⌈−x⌉</b> — reflect through 0 and swap floor/ceiling.</li>
+      <li>For an integer n: <b>⌊x + n⌋ = ⌊x⌋ + n</b> and <b>⌈x + n⌉ = ⌈x⌉ + n</b>.</li>
+      <li><b>⌊x⌋ = n ⇔ n ≤ x &lt; n + 1</b> and <b>⌈x⌉ = n ⇔ n − 1 &lt; x ≤ n</b> — n is the floor/ceiling exactly when it traps x between consecutive integers.</li>
+      <li>If x is an integer, <b>⌊x⌋ = ⌈x⌉ = x</b>.</li>
+    </ul>
+    <h3>Slide applications — round the right way</h3>
+    <div class="tips-grid">
+      <div class="tip-card"><span class="t-ico">💾</span><h3>Bytes for 100 bits</h3><p>1 byte = 8 bits. Bytes needed = <b>⌈100/8⌉ = ⌈12.5⌉ = 13</b>. Use the <b>ceiling</b> — 12 bytes hold only 96 bits, and you cannot store half a byte.</p></div>
+      <div class="tip-card"><span class="t-ico">📡</span><h3>ATM cells in 1 minute</h3><p>500 kbps × 60 s = 30,000,000 bits. One ATM cell = 53 bytes × 8 = 424 bits. Full cells = <b>⌊30,000,000/424⌋ = 70,754</b>. Use the <b>floor</b> — only whole cells count.</p></div>
+    </div>
+    <p><b>Rule of thumb:</b> "how many containers do I need to hold X?" → <b>ceiling</b> ⌈ ⌉ (round up so nothing is left over). "How many whole items fit?" → <b>floor</b> ⌊ ⌋ (round down so a partial item is not counted).</p>
+    <p><b>Graph of a function</b> = all pairs (a, b) with b = f(a). The <b>vertical line test</b>: a graph is a function iff no vertical line crosses it more than once. The graph of f<sup>−1</sup> is the reflection of the graph of f across the line <b>y = x</b> (when f is a bijection).</p>
+    <div class="callout tip"><span class="c-ico">💡</span>
+      <div><b>Data-science use:</b> ⌈n/2⌉ gives the middle position of a sorted list of n items (the upper middle); ⌊n/2⌋ gives the lower middle. Binary search uses a floor/ceiling midpoint — that is the same function from Lectures 18–22!</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>🎯 Flip Cards — Lectures 16–19</h2>
+    <div class="flip-grid">
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q1</span><p>When is a relation a function?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>When <b>every element of A has exactly one output in B</b>. No input is forgotten; no input gets two different outputs.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q2</span><p>Domain vs codomain vs range?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p><b>Domain</b> = allowed inputs · <b>codomain</b> = allowed destination set · <b>range</b> = outputs that actually occur.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q3</span><p>Injective vs surjective?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p><b>Injective:</b> f(a)=f(b) ⇒ a=b (no shared outputs). <b>Surjective:</b> every b ∈ B is hit. <b>Bijective:</b> both.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q4</span><p>When does f have an inverse?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>Exactly when f is a <b>bijection</b>. Then f<sup>−1</sup>(b) = a ⇔ f(a) = b, and f<sup>−1</sup>∘f = identity, f∘f<sup>−1</sup> = identity.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q5</span><p>Is f ∘ g the same as g ∘ f?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p><b>No — composition is not commutative.</b> f(x)=x², g(x)=x+1 gives (f∘g)(x)=(x+1)² but (g∘f)(x)=x²+1.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q6</span><p>⌊−1/2⌋ and ⌈−1/2⌉?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>⌊−1/2⌋ = <b>−1</b> (greatest integer ≤ −0.5) · ⌈−1/2⌉ = <b>0</b> (least integer ≥ −0.5). Negative numbers trip everyone up!</p></div>
+      </div></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ======================= LECTURES 20-21 ======================= -->
+<section class="tab-panel" id="lec2021">
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Sequences, Arithmetic &amp; Geometric Progressions</h2>
+    <p><b>Definition 1.</b> A <b>sequence</b> is a function from a subset of the integers (usually {0, 1, 2, …} or {1, 2, 3, …}) to a set S. We write <b>a<sub>n</sub></b> for the image of n and call it a <b>term</b> of the sequence. Think of it as an <b>ordered list with positions</b>: a<sub>0</sub>, a<sub>1</sub>, a<sub>2</sub>, … — the order matters.</p>
+    <div class="diagram scroll">
+      <div class="dg-cap">Two ways a sequence can grow: add the same number, or multiply by the same number</div>
+      <svg viewBox="0 0 740 200">
+        <text x="12" y="30" class="start">Arithmetic (add 6)</text>
+        <rect class="box pulse" x="12" y="42" width="82" height="38" rx="9"/><rect class="box pulse" x="122" y="42" width="82" height="38" rx="9"/><rect class="box pulse" x="232" y="42" width="82" height="38" rx="9"/><rect class="box pulse" x="342" y="42" width="82" height="38" rx="9"/><rect class="box pulse" x="452" y="42" width="82" height="38" rx="9"/>
+        <path class="flow" d="M94 61 H122"/><path class="flow" d="M204 61 H232"/><path class="flow" d="M314 61 H342"/><path class="flow" d="M424 61 H452"/>
+        <text x="53" y="66">5</text><text x="163" y="66">11</text><text x="273" y="66">17</text><text x="383" y="66">23</text><text x="493" y="66">29</text>
+        <text x="118" y="98" class="tiny">+6</text><text x="228" y="98" class="tiny">+6</text><text x="338" y="98" class="tiny">+6</text><text x="448" y="98" class="tiny">+6</text>
+        <text x="548" y="60" class="start">aₙ = 6n − 1 (n = 1, 2, …)</text>
+        <text x="548" y="78" class="sub start">common difference d = 6</text>
+        <text x="12" y="128" class="start">Geometric (×2)</text>
+        <rect class="box g pulse" x="12" y="140" width="82" height="38" rx="9"/><rect class="box g pulse" x="122" y="140" width="82" height="38" rx="9"/><rect class="box g pulse" x="232" y="140" width="82" height="38" rx="9"/><rect class="box g pulse" x="342" y="140" width="82" height="38" rx="9"/><rect class="box g pulse" x="452" y="140" width="82" height="38" rx="9"/>
+        <path class="flow g" d="M94 159 H122"/><path class="flow g" d="M204 159 H232"/><path class="flow g" d="M314 159 H342"/><path class="flow g" d="M424 159 H452"/>
+        <text x="53" y="164">1</text><text x="163" y="164">2</text><text x="273" y="164">4</text><text x="383" y="164">8</text><text x="493" y="164">16</text>
+        <text x="118" y="188" class="tiny">×2</text><text x="228" y="188" class="tiny">×2</text><text x="338" y="188" class="tiny">×2</text><text x="448" y="188" class="tiny">×2</text>
+        <text x="548" y="158" class="start">aₙ = 2ⁿ (n = 0, 1, 2, …)</text>
+        <text x="548" y="176" class="sub start">a = 1, common ratio r = 2</text>
+      </svg>
+    </div>
+    <table>
+      <tr><th>Type</th><th>Pattern</th><th>Formula</th><th>Slide example</th></tr>
+      <tr><td><b>Geometric progression</b></td><td>Multiply by the same <b>common ratio r</b></td><td>a, ar, ar², …, ar<sup>n</sup>, …</td><td>{b<sub>n</sub>} = (−1)<sup>n</sup> → 1, −1, 1, −1, … (a = 1, r = −1) · {c<sub>n</sub>} = 2·5<sup>n</sup> → 2, 10, 50, 250, … · {d<sub>n</sub>} = 6·(1/3)<sup>n</sup> → 6, 2, 2/3, 2/9, …</td></tr>
+      <tr><td><b>Arithmetic progression</b></td><td>Add the same <b>common difference d</b></td><td>a, a + d, a + 2d, …, a + nd, …</td><td>{s<sub>n</sub>} = −1 + 4n → −1, 3, 7, 11, … (a = −1, d = 4) · {t<sub>n</sub>} = 7 − 3n → 7, 4, 1, −2, … (a = 7, d = −3)</td></tr>
+    </table>
+    <div class="callout trick"><span class="c-ico brain">🧠</span>
+      <div><b>Spot the pattern:</b> look at <b>differences</b> between consecutive terms → arithmetic. Look at <b>ratios</b> → geometric. Neither? Try sums of previous terms (Fibonacci/Lucas) or compare with powers of 2 or 3.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Recurrence Relations &amp; the Fibonacci Sequence</h2>
+    <p><b>Definition 4.</b> A <b>recurrence relation</b> for {a<sub>n</sub>} is an equation that expresses a<sub>n</sub> in terms of one or more <b>previous terms</b> a<sub>0</sub>, a<sub>1</sub>, …, a<sub>n−1</sub> for all n ≥ n<sub>0</sub>. Initial conditions + recurrence = a fully defined sequence. A sequence whose terms satisfy the recurrence is called a <b>solution</b> of the recurrence.</p>
+    <h3>Worked recurrence — add 3 each step</h3>
+    <p>a<sub>n</sub> = a<sub>n−1</sub> + 3 for n = 1, 2, 3, …, with a<sub>0</sub> = 2.<br>
+       a<sub>1</sub> = 2 + 3 = <b>5</b> · a<sub>2</sub> = 5 + 3 = <b>8</b> · a<sub>3</sub> = 8 + 3 = <b>11</b> · …</p>
+    <h3>Fibonacci sequence (Definition 5)</h3>
+    <p>f<sub>0</sub> = 0, f<sub>1</sub> = 1, and <b>f<sub>n</sub> = f<sub>n−1</sub> + f<sub>n−2</sub></b> for n = 2, 3, 4, …</p>
+    <div class="diagram scroll">
+      <div class="dg-cap">Fibonacci: each box is the sum of the two boxes before it</div>
+      <svg viewBox="0 0 740 150">
+        <rect class="box pulse" x="10" y="28" width="64" height="44" rx="9"/><rect class="box pulse" x="88" y="28" width="64" height="44" rx="9"/><rect class="box p pulse" x="166" y="28" width="64" height="44" rx="9"/><rect class="box p pulse" x="244" y="28" width="64" height="44" rx="9"/><rect class="box g pulse" x="322" y="28" width="64" height="44" rx="9"/><rect class="box g pulse" x="400" y="28" width="64" height="44" rx="9"/><rect class="box a pulse" x="478" y="28" width="64" height="44" rx="9"/><rect class="box a pulse" x="556" y="28" width="64" height="44" rx="9"/><rect class="box r pulse" x="634" y="28" width="64" height="44" rx="9"/>
+        <path class="flow" d="M74 50 H88"/><path class="flow" d="M152 50 H166"/><path class="flow" d="M230 50 H244"/><path class="flow" d="M308 50 H322"/><path class="flow" d="M386 50 H400"/><path class="flow" d="M464 50 H478"/><path class="flow" d="M542 50 H556"/><path class="flow" d="M620 50 H634"/>
+        <text x="42" y="56">0</text><text x="120" y="56">1</text><text x="198" y="56">1</text><text x="276" y="56">2</text><text x="354" y="56">3</text><text x="432" y="56">5</text><text x="510" y="56">8</text><text x="588" y="56">13</text><text x="666" y="56">21</text>
+        <text x="42" y="92" class="tiny">f₀</text><text x="120" y="92" class="tiny">f₁</text><text x="198" y="92" class="tiny">f₂</text><text x="276" y="92" class="tiny">f₃</text><text x="354" y="92" class="tiny">f₄</text><text x="432" y="92" class="tiny">f₅</text><text x="510" y="92" class="tiny">f₆</text><text x="588" y="92" class="tiny">f₇</text><text x="666" y="92" class="tiny">f₈</text>
+        <text x="370" y="128" class="sub">f₂ = 1+0 = 1 · f₃ = 1+1 = 2 · f₄ = 2+1 = 3 · f₅ = 3+2 = 5 · f₆ = 5+3 = 8</text>
+      </svg>
+    </div>
+    <ul>
+      <li><b>Factorial recurrence:</b> a<sub>n</sub> = n! satisfies a<sub>n</sub> = n·a<sub>n−1</sub> with a<sub>1</sub> = 1 (since n! = n·(n−1)!).</li>
+      <li><b>Checking a solution:</b> is a<sub>n</sub> = 2a<sub>n−1</sub> − a<sub>n−2</sub> solved by…?
+        <b>a<sub>n</sub> = 3n</b> → 2·3(n−1) − 3(n−2) = 3n ✓ yes ·
+        <b>a<sub>n</sub> = 2<sup>n</sup></b> → 2·2 − 1 = 3 ≠ 4 at n = 2 ✗ no ·
+        <b>a<sub>n</sub> = 5</b> → 2·5 − 5 = 5 ✓ yes.</li>
+      <li><b>Compound interest (Example 8):</b> $10,000 at 11% per year → P<sub>n</sub> = 1.11·P<sub>n−1</sub>, P<sub>0</sub> = 10,000 → <b>P<sub>n</sub> = (1.11)<sup>n</sup>·10,000</b>. After 30 years: P<sub>30</sub> = (1.11)<sup>30</sup>·10,000 ≈ <b>$228,922.97</b>.</li>
+    </ul>
+    <div class="callout tip"><span class="c-ico">💡</span>
+      <div><b>Forward vs closed formula:</b> a recurrence builds terms <i>one step at a time</i>; a <b>closed formula</b> gives a<sub>n</sub> directly from n. Iteration (unrolling) is how we guess/prove the closed form — see the next card.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Solving Recurrences by Iteration &amp; Guessing Patterns</h2>
+    <h3>Iteration / backtracking — a<sub>n</sub> = a<sub>n−1</sub> + 3, a<sub>1</sub> = 2</h3>
+    <p>Unroll the recurrence until you see the pattern:</p>
+    <ul>
+      <li>a<sub>2</sub> = 2 + 3</li>
+      <li>a<sub>3</sub> = (2 + 3) + 3 = 2 + 3·2</li>
+      <li>a<sub>4</sub> = 2 + 3·3</li>
+      <li>… a<sub>n</sub> = <b>2 + 3(n − 1) = 3n − 1</b></li>
+    </ul>
+    <p><b>Backward version:</b> a<sub>n</sub> = (a<sub>n−2</sub> + 3) + 3 = a<sub>n−2</sub> + 3·2 = … = a<sub>1</sub> + 3(n−1) = 2 + 3(n−1). ∎</p>
+    <h3>Special integer sequences — how to guess a formula from terms</h3>
+    <table>
+      <tr><th>First terms</th><th>Pattern / clue</th><th>Formula or recurrence</th></tr>
+      <tr><td>1, 1/2, 1/4, 1/8, 1/16</td><td>Denominators are powers of 2 → geometric</td><td>a<sub>n</sub> = 1/2<sup>n</sup>, n = 0,1,2,… (a = 1, r = 1/2)</td></tr>
+      <tr><td>1, 3, 5, 7, 9</td><td>Add 2 each time → arithmetic</td><td>a<sub>n</sub> = 2n + 1 (a = 1, d = 2)</td></tr>
+      <tr><td>1, −1, 1, −1, 1</td><td>Alternating sign → power of −1</td><td>a<sub>n</sub> = (−1)<sup>n</sup> (a = 1, r = −1)</td></tr>
+      <tr><td>5, 11, 17, 23, 29, 35, 41, 47, 53, 59</td><td>Difference is always 6 → arithmetic</td><td>a<sub>n</sub> = 5 + 6(n−1) = <b>6n − 1</b></td></tr>
+      <tr><td>1, 3, 4, 7, 11, 18, 29, 47, 76, 123</td><td>Each term = sum of previous two (Lucas sequence)</td><td>L<sub>n</sub> = L<sub>n−1</sub> + L<sub>n−2</sub>, L<sub>1</sub> = 1, L<sub>2</sub> = 3</td></tr>
+      <tr><td>1, 7, 25, 79, 241, 727, 2185, 6559, 19681, 59047</td><td>Ratios near 3 → compare with 3<sup>n</sup></td><td>a<sub>n</sub> = <b>3<sup>n</sup> − 2</b> (conjecture; 3<sup>n</sup> values are 3, 9, 27, 81, … — each term is 2 less)</td></tr>
+    </table>
+    <div class="callout warn"><span class="c-ico">⚠️</span>
+      <div><b>A guessed formula is a conjecture, not a theorem.</b> Checking the first 10 terms supports a<sub>n</sub> = 3<sup>n</sup> − 2, but a proof needs induction (next weeks) or a full derivation. On exams, "conjecture" means "guess + say it is a guess".</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Summation Notation &amp; the Geometric Sum Formula</h2>
+    <p>A <b>summation</b> (Σ, capital Greek sigma) is a compact way to add terms of a sequence:</p>
+    <div class="diagram scroll">
+      <div class="dg-cap">Anatomy of Σ — read it as "sum of aᵢ as i runs from m to n"</div>
+      <svg viewBox="0 0 740 190">
+        <rect class="box p pulse" x="24" y="30" width="118" height="96" rx="14"/>
+        <text x="83" y="92" class="big" style="font-size:40px">Σ</text>
+        <text x="83" y="116" class="tiny">i = 1</text>
+        <text x="83" y="26" class="tiny">5</text>
+        <rect class="box pulse" x="178" y="46" width="74" height="58" rx="10"/>
+        <text x="215" y="82" class="big">i</text>
+        <path class="flow" d="M142 78 H178"/>
+        <path class="flow a" d="M252 78 H300"/>
+        <text x="83" y="143" class="sub">lower limit m = 1</text>
+        <text x="83" y="157" class="sub">upper limit n = 5 · index i</text>
+        <text x="215" y="150" class="sub">summand aᵢ = i</text>
+        <rect class="box g pulse" x="312" y="46" width="286" height="58" rx="10"/>
+        <text x="455" y="80">1 + 2 + 3 + 4 + 5 = 15</text>
+        <path class="flow g" d="M598 75 H636"/>
+        <rect class="box g pulse" x="640" y="46" width="86" height="58" rx="10"/>
+        <text x="683" y="80" class="big">15</text>
+        <text x="370" y="176" class="sub">Σⱼ₌ₘⁿ aⱼ = aₘ + aₘ₊₁ + ⋯ + aₙ — the index letter is a dummy: i, j, k all mean the same</text>
+      </svg>
+    </div>
+    <ul>
+      <li><b>Index of summation:</b> the variable (i, j, k, …) that counts from the <b>lower limit</b> m to the <b>upper limit</b> n.</li>
+      <li><b>Example:</b> Σ<sub>i=1..5</sub> i = 1 + 2 + 3 + 4 + 5 = <b>15</b> · Σ<sub>i=0..4</sub> 2<sup>i</sup> = 1 + 2 + 4 + 8 + 16 = <b>31</b> · Σ<sub>j=1..n</sub> j = n(n+1)/2.</li>
+      <li><b>Changing the index:</b> shift by letting new index = old index − c. For Σ<sub>i=1..n</sub> (2i + 5), set j = i − 1 (so i = j + 1): limits become j = 0 to n − 1, summand becomes 2(j + 1) + 5 = 2j + 7 → <b>Σ<sub>j=0..n−1</sub> (2j + 7)</b>. The value does not change — only the labels.</li>
+    </ul>
+    <h3>Theorem 1 — finite geometric sum</h3>
+    <p>If a and r are real numbers with r ≠ 0, then</p>
+    <p style="text-align:center"><b>Σ<sub>j=0..n</sub> a r<sup>j</sup> = (a r<sup>n+1</sup> − a)/(r − 1)</b> if r ≠ 1, &nbsp; and &nbsp; <b>(n + 1)a</b> if r = 1.</p>
+    <p><b>Proof idea (multiply by r and shift):</b> Let S<sub>n</sub> = Σ<sub>j=0..n</sub> a r<sup>j</sup>. Then rS<sub>n</sub> = Σ<sub>j=0..n</sub> a r<sup>j+1</sup> = Σ<sub>k=1..n+1</sub> a r<sup>k</sup> (index shift k = j + 1) = S<sub>n</sub> + (a r<sup>n+1</sup> − a). So rS<sub>n</sub> − S<sub>n</sub> = a r<sup>n+1</sup> − a → S<sub>n</sub>(r − 1) = a r<sup>n+1</sup> − a → S<sub>n</sub> = (a r<sup>n+1</sup> − a)/(r − 1). If r = 1, every term is a, and there are n + 1 terms → (n + 1)a. ∎</p>
+    <div class="callout tip"><span class="c-ico">💡</span>
+      <div><b>Quick check:</b> 1 + 2 + 4 + 8 + 16 = Σ<sub>j=0..4</sub> 1·2<sup>j</sup> = (2⁵ − 1)/(2 − 1) = 31 ✓. The formula works for any starting value a and ratio r ≠ 1.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Double Sums, Index Shifts &amp; the Formula Sheet</h2>
+    <h3>Double summation — nested loops in code</h3>
+    <p>Σ<sub>i=1..4</sub> Σ<sub>j=1..3</sub> i·j: expand the <b>inner</b> sum first, then the outer.</p>
+    <ul>
+      <li>Inner: Σ<sub>j=1..3</sub> i·j = i + 2i + 3i = 6i.</li>
+      <li>Outer: Σ<sub>i=1..4</sub> 6i = 6 + 12 + 18 + 24 = <b>60</b>.</li>
+    </ul>
+    <h3>Table 2 — sums worth memorizing</h3>
+    <table>
+      <tr><th>Sum</th><th>Closed form</th><th>Check with n = 3</th></tr>
+      <tr><td>Σ<sub>k=0..n</sub> a r<sup>k</sup> (r ≠ 0)</td><td>(a r<sup>n+1</sup> − a)/(r − 1), r ≠ 1</td><td>a=1,r=2,n=3 → 1+2+4+8 = 15 = (16−1)/(2−1) ✓</td></tr>
+      <tr><td>Σ<sub>k=1..n</sub> k</td><td>n(n + 1)/2</td><td>1+2+3 = 6 = 3·4/2 ✓</td></tr>
+      <tr><td>Σ<sub>k=1..n</sub> k²</td><td>n(n + 1)(2n + 1)/6</td><td>1+4+9 = 14 = 3·4·7/6 ✓</td></tr>
+      <tr><td>Σ<sub>k=1..n</sub> k³</td><td>n²(n + 1)²/4 = [n(n+1)/2]²</td><td>1+8+27 = 36 = 3²·4²/4 ✓</td></tr>
+    </table>
+    <p><b>Example:</b> Σ<sub>k=1..10</sub> k = 10·11/2 = <b>55</b> · Σ<sub>k=1..4</sub> k² = 4·5·9/6 = <b>30</b> · Σ<sub>k=1..4</sub> k³ = 4²·5²/4 = <b>100</b>.</p>
+    <div class="callout trick"><span class="c-ico brain">🧠</span>
+      <div><b>Split and pull out constants:</b> Σ (a<sub>i</sub> + b<sub>i</sub>) = Σ a<sub>i</sub> + Σ b<sub>i</sub> and Σ c·a<sub>i</sub> = c·Σ a<sub>i</sub>. So Σ<sub>k=1..n</sub> (2k + 1) = 2·n(n+1)/2 + n = n(n+1) + n = n² + 2n. Break a scary sum into the formula-sheet pieces!</div>
+    </div>
+    <div class="callout exam"><span class="c-ico">❓</span>
+      <div><b>Exam checklist:</b> ① identify arithmetic (add d) or geometric (multiply r) · ② write the closed form or recurrence · ③ for sums, match to Table 2 · ④ for double sums, work inside-out · ⑤ for index shifts, update the limits <i>and</i> the summand together.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>🎯 Flip Cards — Lectures 20–21</h2>
+    <div class="flip-grid">
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q1</span><p>Arithmetic vs geometric progression?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p><b>Arithmetic:</b> add the same d → a, a+d, a+2d, … · <b>Geometric:</b> multiply by the same r → a, ar, ar², …</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q2</span><p>What is a recurrence relation?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>An equation defining a<sub>n</sub> from earlier terms (e.g. Fibonacci f<sub>n</sub> = f<sub>n−1</sub> + f<sub>n−2</sub>), plus initial conditions.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q3</span><p>Geometric sum Σ<sub>j=0..n</sub> a r<sup>j</sup>?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>(a r<sup>n+1</sup> − a)/(r − 1) if r ≠ 1; (n+1)a if r = 1. Derived by multiplying by r and shifting the index.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q4</span><p>Σ<sub>k=1..n</sub> k and Σ<sub>k=1..n</sub> k²?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>Σk = <b>n(n+1)/2</b> · Σk² = <b>n(n+1)(2n+1)/6</b> · bonus Σk³ = [n(n+1)/2]².</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q5</span><p>Evaluate Σ<sub>i=1..4</sub> Σ<sub>j=1..3</sub> ij.</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>Inner = i(1+2+3) = 6i; outer = 6(1+2+3+4) = <b>60</b>.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q6</span><p>Shift Σ<sub>i=1..n</sub> (2i + 5) to start at j = 0?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>Let i = j + 1 → limits 0..n−1, summand 2(j+1)+5 = 2j+7 → <b>Σ<sub>j=0..n−1</sub> (2j + 7)</b>.</p></div>
+      </div></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ======================= LECTURES 22-24 ======================= -->
+<section class="tab-panel" id="lec2224">
+
+  <div class="note-card">
+    <h2><span class="bar"></span>What Is an Algorithm? — Properties &amp; the Maximum Routine</h2>
+    <p><b>Definition.</b> An <b>algorithm</b> is a <b>finite sequence of precise instructions</b> for performing a computation or solving a problem. The word comes from the 9th-century mathematician <b>Al-Khwarizmi</b> (the old word "algorism" became "algorithm" by the 18th century).</p>
+    <div class="tips-grid">
+      <div class="tip-card"><span class="t-ico">📥</span><h3>1 · Input</h3><p>Values come from a specified set.</p></div>
+      <div class="tip-card"><span class="t-ico">📤</span><h3>2 · Output</h3><p>Each input produces the solution values.</p></div>
+      <div class="tip-card"><span class="t-ico">🎯</span><h3>3 · Definiteness</h3><p>Every step is defined precisely — no "do something clever".</p></div>
+      <div class="tip-card"><span class="t-ico">✅</span><h3>4 · Correctness</h3><p>It produces the desired output after finitely many steps for every allowed input.</p></div>
+      <div class="tip-card"><span class="t-ico">⚙️</span><h3>5 · Effectiveness</h3><p>Each step can actually be carried out exactly, in finite time.</p></div>
+      <div class="tip-card"><span class="t-ico">🌍</span><h3>6 · Generality</h3><p>It works for all problems of the desired form, not just one lucky input.</p></div>
+    </div>
+    <h3>Algorithm 1 — finding the maximum element</h3>
+    <div class="code-block">procedure max(a₁, a₂, …, aₙ : integers)
+  max := a₁
+  for i := 2 to n
+    if max &lt; aᵢ then max := aᵢ
+  return max   {max is the largest element}</div>
+    <p><b>Trace</b> on [3, 7, 2, 9, 5]: start max = 3 → 7 &gt; 3 so max = 7 → 2 is not bigger → 9 &gt; 7 so max = 9 → 5 is not bigger → return <b>9</b>.</p>
+    <div class="diagram scroll">
+      <div class="dg-cap">The max scan — one pass, one temporary champion</div>
+      <svg viewBox="0 0 740 150">
+        <rect class="box" x="10" y="30" width="92" height="50" rx="9"/><rect class="box f pulse" x="132" y="30" width="92" height="50" rx="9"/><rect class="box" x="254" y="30" width="92" height="50" rx="9"/><rect class="box g pulse" x="376" y="30" width="92" height="50" rx="9"/><rect class="box" x="498" y="30" width="92" height="50" rx="9"/>
+        <path class="flow" d="M102 55 H132"/><path class="flow" d="M224 55 H254"/><path class="flow" d="M346 55 H376"/><path class="flow" d="M468 55 H498"/>
+        <text x="56" y="60">3</text><text x="178" y="60">7</text><text x="300" y="60">2</text><text x="422" y="60">9</text><text x="544" y="60">5</text>
+        <text x="56" y="100" class="tiny">max=3</text><text x="178" y="100" class="tiny">max=7</text><text x="300" y="100" class="tiny">max=7</text><text x="422" y="100" class="tiny">max=9</text><text x="544" y="100" class="tiny">max=9</text>
+        <rect class="box p pulse" x="622" y="30" width="108" height="50" rx="9"/>
+        <text x="676" y="60">return 9</text>
+        <text x="370" y="136" class="sub">compare each element with the current max — update only when strictly larger</text>
+      </svg>
+    </div>
+    <div class="callout tip"><span class="c-ico">💡</span>
+      <div><b>Pseudocode is not a programming language.</b> It is precise English + indentation. `:=` means "assign", and the comment in braces explains what the output means. On exams, write pseudocode the way the slides do — procedure name, parameters, steps, return.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Searching — Linear vs Binary</h2>
+    <table>
+      <tr><th>Algorithm</th><th>Requirement</th><th>Idea</th><th>Worst-case comparisons</th></tr>
+      <tr><td><b>Linear search</b></td><td>Any list</td><td>Check a₁, a₂, … until x is found or the list ends.</td><td>n</td></tr>
+      <tr><td><b>Binary search</b></td><td>List must be <b>sorted increasing</b></td><td>Compare x with the middle; throw away the half that cannot contain x; repeat.</td><td>≈ log₂ n + 1</td></tr>
+    </table>
+    <h3>Algorithm 2 — linear search</h3>
+    <div class="code-block">procedure linear search(x : integer, a₁, a₂, …, aₙ : distinct integers)
+  i := 1
+  while (i ≤ n and x ≠ aᵢ)
+    i := i + 1
+  if i ≤ n then location := i
+  else location := 0
+  return location   {index of x, or 0 if not found}</div>
+    <h3>Algorithm 3 — binary search</h3>
+    <div class="code-block">procedure binary search(x : integer, a₁, a₂, …, aₙ : increasing integers)
+  i := 1        {left endpoint}
+  j := n        {right endpoint}
+  while i &lt; j
+    m := ⌊(i + j)/2⌋
+    if x &gt; aₘ then i := m + 1
+    else j := m
+  if x = aᵢ then location := i
+  else location := 0
+  return location</div>
+    <div class="diagram scroll">
+      <div class="dg-cap">Binary search halves the candidates — 16 → 8 → 4 → 2 → 1</div>
+      <svg viewBox="0 0 740 170">
+        <rect class="box pulse" x="20" y="28" width="116" height="48" rx="10"/><rect class="box p pulse" x="176" y="28" width="96" height="48" rx="10"/><rect class="box g pulse" x="312" y="28" width="76" height="48" rx="10"/><rect class="box a pulse" x="428" y="28" width="56" height="48" rx="10"/><rect class="box r pulse" x="524" y="28" width="42" height="48" rx="10"/>
+        <path class="flow" d="M136 52 H176"/><path class="flow" d="M272 52 H312"/><path class="flow" d="M388 52 H428"/><path class="flow" d="M484 52 H524"/>
+        <text x="78" y="56">16 terms</text><text x="224" y="56">8 terms</text><text x="350" y="56">4 terms</text><text x="456" y="56">2 terms</text><text x="545" y="56">1 term</text>
+        <text x="370" y="112" class="sub">each comparison with the middle discards about half of the remaining list</text>
+        <text x="370" y="136" class="sub">sorted list: 1 2 3 5 6 7 8 10 | 12 13 15 16 18 19 20 22 — search for 19</text>
+        <text x="370" y="158" class="sub">19 &gt; 10 → right half · 19 &gt; 16 → right half · 19 ≤ 19 → left half · 18 &lt; 19 → found at position 14</text>
+      </svg>
+    </div>
+    <h3>Worked example — search 19 in the 16-term list</h3>
+    <p><b>List:</b> 1, 2, 3, 5, 6, 7, 8, 10, 12, 13, 15, 16, 18, 19, 20, 22.</p>
+    <ol>
+      <li>Split into 8 + 8. Compare 19 with the largest of the first half, <b>10</b>. Since 10 &lt; 19, discard the first 8 terms → search positions <b>9–16</b>.</li>
+      <li>Split 12,13,15,16 | 18,19,20,22. Compare 19 with <b>16</b>. Since 16 &lt; 19, discard the first four → search positions <b>13–16</b>.</li>
+      <li>Split 18,19 | 20,22. Compare 19 with the largest of the first pair, <b>19</b>. Since 19 is not greater, keep <b>18,19</b> (positions 13–14).</li>
+      <li>Split 18 | 19. Since 18 &lt; 19, the answer is the second one: <b>19 is the 14th term</b>. ∎</li>
+    </ol>
+    <div class="callout warn"><span class="c-ico">⚠️</span>
+      <div><b>Binary search only works on a sorted list.</b> If the data is unsorted, you must sort first (extra cost) or use linear search. Also note the slide's midpoint uses <b>⌊(i+j)/2⌋</b>; the earlier description uses ⌊(n+1)/2⌋ for the first split — both pick a middle, and the exact floor choice can differ by one position.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Sorting — Bubble Sort &amp; Insertion Sort</h2>
+    <h3>Algorithm 4 — bubble sort</h3>
+    <p>Repeatedly compare neighbours; if they are out of order, swap. After pass 1 the largest element has "bubbled" to the end; after pass 2 the two largest are fixed; and so on.</p>
+    <div class="code-block">procedure bubblesort(a₁, …, aₙ : real numbers with n ≥ 2)
+  for i := 1 to n − 1
+    for j := 1 to n − i
+      if aⱼ &gt; aⱼ₊₁ then interchange aⱼ and aⱼ₊₁
+  {a₁, …, aₙ is in increasing order}</div>
+    <h3>Worked trace — sort 3, 2, 4, 1, 5</h3>
+    <div class="diagram scroll">
+      <div class="dg-cap">Bubble sort — after each pass, the sorted tail (green) grows from the right</div>
+      <svg viewBox="0 0 740 230">
+        <text x="12" y="34" class="start">start</text><text x="12" y="84" class="start">pass 1</text><text x="12" y="134" class="start">pass 2</text><text x="12" y="184" class="start">pass 3</text>
+        <g>
+          <rect class="box" x="96" y="14" width="64" height="38" rx="8"/><rect class="box" x="168" y="14" width="64" height="38" rx="8"/><rect class="box" x="240" y="14" width="64" height="38" rx="8"/><rect class="box" x="312" y="14" width="64" height="38" rx="8"/><rect class="box" x="384" y="14" width="64" height="38" rx="8"/>
+          <text x="128" y="38">3</text><text x="200" y="38">2</text><text x="272" y="38">4</text><text x="344" y="38">1</text><text x="416" y="38">5</text>
+        </g>
+        <g>
+          <rect class="box" x="96" y="64" width="64" height="38" rx="8"/><rect class="box" x="168" y="64" width="64" height="38" rx="8"/><rect class="box" x="240" y="64" width="64" height="38" rx="8"/><rect class="box" x="312" y="64" width="64" height="38" rx="8"/><rect class="box g" x="384" y="64" width="64" height="38" rx="8"/>
+          <text x="128" y="88">2</text><text x="200" y="88">3</text><text x="272" y="88">1</text><text x="344" y="88">4</text><text x="416" y="88">5</text>
+        </g>
+        <g>
+          <rect class="box" x="96" y="114" width="64" height="38" rx="8"/><rect class="box" x="168" y="114" width="64" height="38" rx="8"/><rect class="box" x="240" y="114" width="64" height="38" rx="8"/><rect class="box g" x="312" y="114" width="64" height="38" rx="8"/><rect class="box g" x="384" y="114" width="64" height="38" rx="8"/>
+          <text x="128" y="138">2</text><text x="200" y="138">1</text><text x="272" y="138">3</text><text x="344" y="138">4</text><text x="416" y="138">5</text>
+        </g>
+        <g>
+          <rect class="box" x="96" y="164" width="64" height="38" rx="8"/><rect class="box" x="168" y="164" width="64" height="38" rx="8"/><rect class="box g" x="240" y="164" width="64" height="38" rx="8"/><rect class="box g" x="312" y="164" width="64" height="38" rx="8"/><rect class="box g" x="384" y="164" width="64" height="38" rx="8"/>
+          <text x="128" y="188">1</text><text x="200" y="188">2</text><text x="272" y="188">3</text><text x="344" y="188">4</text><text x="416" y="188">5</text>
+        </g>
+        <text x="520" y="38" class="sub start">compare 3,2 → swap</text>
+        <text x="520" y="88" class="sub start">5 fixed; 3,1 swapped</text>
+        <text x="520" y="138" class="sub start">4,5 fixed; 2,1 swapped</text>
+        <text x="520" y="188" class="sub start">3,4,5 fixed; 1,2 ok</text>
+      </svg>
+    </div>
+    <p><b>Pass details:</b> 3,2,4,1,5 → compare (3,2) swap → 2,3,4,1,5 → (3,4) ok → (4,1) swap → 2,3,1,4,5 → (4,5) ok. Largest 5 fixed. Pass 2 → 2,1,3,4,5 (4,5 fixed). Pass 3 → 1,2,3,4,5 (3,4,5 fixed). Pass 4 checks (1,2) → done. ∎</p>
+    <h3>Algorithm 5 — insertion sort</h3>
+    <p>Keep a sorted <b>prefix</b>. Take the next element and insert it into the correct position among the already-sorted elements (like sorting playing cards in your hand).</p>
+    <div class="code-block">procedure insertion sort(a₁, a₂, …, aₙ : real numbers with n ≥ 2)
+  for j := 2 to n
+    i := 1
+    while aⱼ &gt; aᵢ
+      i := i + 1
+    m := aⱼ
+    for k := 0 to j − i − 1
+      aⱼ₋ₖ := aⱼ₋ₖ₋₁
+    aᵢ := m
+  {a₁, …, aₙ is in increasing order}</div>
+    <p><b>Trace on 3, 2, 4, 1, 5:</b> [3] → insert 2 before 3 → <b>[2, 3]</b> → insert 4 after 3 → <b>[2, 3, 4]</b> → insert 1 at the front → <b>[1, 2, 3, 4]</b> → insert 5 at the end → <b>[1, 2, 3, 4, 5]</b>. ∎</p>
+    <div class="callout trick"><span class="c-ico brain">🧠</span>
+      <div><b>Bubble vs insertion:</b> Bubble sort repeatedly <b>swaps neighbours</b> and grows the sorted part at the <b>end</b>. Insertion sort grows the sorted part at the <b>front</b> by <b>inserting</b> the next card. Both are O(n²) worst case; insertion sort is usually faster on nearly-sorted data.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Big-O — "Grows No Faster Than"</h2>
+    <p><b>Definition 1.</b> Let f and g be functions from the integers or reals to the reals. We say <b>f(x) is O(g(x))</b> if there are constants <b>C</b> and <b>k</b> such that</p>
+    <p style="text-align:center"><b>|f(x)| ≤ C|g(x)|</b> whenever <b>x &gt; k</b>.</p>
+    <p>The constants C and k are called <b>witnesses</b>. One pair is enough — and then infinitely many larger pairs also work. Intuitively: <b>f grows no faster than some fixed multiple of g</b> for large x. Big-O is an <b>upper bound</b>, not an exact equality.</p>
+    <table>
+      <tr><th>Claim</th><th>Witnesses / proof</th></tr>
+      <tr><td><b>x² + 2x + 1 is O(x²)</b></td><td>For x &gt; 1: x &lt; x² and 1 &lt; x² → x² + 2x + 1 ≤ x² + 2x² + x² = <b>4x²</b> → C = 4, k = 1. (Also C = 3, k = 2 works: for x &gt; 2, 2x ≤ x² and 1 ≤ x² → ≤ 3x².)</td></tr>
+      <tr><td><b>7x² is O(x³)</b></td><td>When x &gt; 7: 7x² &lt; x³ → <b>C = 1, k = 7</b>.</td></tr>
+      <tr><td><b>n² is NOT O(n)</b></td><td>Suppose n² ≤ Cn for all n &gt; k. Divide by n &gt; 0 → n ≤ C for all n &gt; k. But n can be larger than both k and C → contradiction. ∎</td></tr>
+      <tr><td><b>x³ is NOT O(7x²)</b></td><td>Suppose x³ ≤ C·7x² for all x &gt; k. Divide by x² &gt; 0 → x ≤ 7C for all x &gt; k. But x can be arbitrarily large → contradiction. ∎</td></tr>
+    </table>
+    <div class="callout warn"><span class="c-ico">⚠️</span>
+      <div><b>The "=" in f(x) = O(g(x)) is a one-way relationship, not equality.</b> It does <b>not</b> mean g is O(f): 7x² is O(x³), but x³ is <b>not</b> O(7x²). Also O is not unique — x²+2x+1 is O(x²), O(x³), O(x²+x+7), … The <b>simplest/smallest</b> order is usually the useful one.</div>
+    </div>
+    <div class="callout tip"><span class="c-ico">💡</span>
+      <div><b>How to prove f = O(g):</b> ① write |f(x)|; ② replace every piece by a larger power of x (for x &gt; 1); ③ combine into C·|g(x)|; ④ read off C and k. To <b>disprove</b> f = O(g), suppose witnesses exist, divide by the positive factor, and show the resulting inequality cannot hold for arbitrarily large x.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Big-O Toolkit — Polynomials, Factorials &amp; the Growth Race</h2>
+    <p><b>Theorem 1.</b> If f(x) = a<sub>n</sub>x<sup>n</sup> + a<sub>n−1</sub>x<sup>n−1</sup> + … + a₁x + a₀, then <b>f(x) is O(x<sup>n</sup>)</b>. Witnesses: <b>C = |a<sub>n</sub>| + |a<sub>n−1</sub>| + … + |a₀|</b> and <b>k = 1</b>.</p>
+    <p><b>Proof idea:</b> for x &gt; 1, |f(x)| ≤ |a<sub>n</sub>|x<sup>n</sup> + … + |a₀| ≤ x<sup>n</sup>(|a<sub>n</sub>| + … + |a₀|) = Cx<sup>n</sup> (triangle inequality; lower powers are ≤ x<sup>n</sup>). ∎</p>
+    <table>
+      <tr><th>Function</th><th>Big-O estimate</th><th>Why</th></tr>
+      <tr><td>1 + 2 + … + n</td><td><b>O(n²)</b></td><td>Each of the n terms ≤ n → sum ≤ n·n = n² (C = 1, k = 1).</td></tr>
+      <tr><td>n!</td><td><b>O(n<sup>n</sup>)</b></td><td>n! = 1·2·…·n ≤ n·n·…·n = n<sup>n</sup> (C = 1, k = 1).</td></tr>
+      <tr><td>log n!</td><td><b>O(n log n)</b></td><td>log(n!) ≤ log(n<sup>n</sup>) = n log n.</td></tr>
+      <tr><td>n</td><td><b>O(2<sup>n</sup>)</b></td><td>n &lt; 2<sup>n</sup> for all positive integers n (C = 1, k = 1).</td></tr>
+      <tr><td>log<sub>b</sub> n</td><td><b>O(n)</b></td><td>log<sub>b</sub> n = (log₂ n)/(log₂ b) &lt; n/(log₂ b) → C = 1/log₂ b, k = 1.</td></tr>
+    </table>
+    <div class="diagram scroll">
+      <div class="dg-cap">The growth race for large n — lower on the chart = slower growth = better</div>
+      <svg viewBox="0 0 740 318">
+        <path class="axis" d="M56 28 V264 H664"/>
+        <path class="gridline" d="M56 213.7 H664 M56 163.4 H664 M56 113.1 H664 M56 62.9 H664"/>
+        <text x="50" y="216.7" class="sub tiny end">16</text>
+        <text x="50" y="166.4" class="sub tiny end">32</text>
+        <text x="50" y="116.1" class="sub tiny end">48</text>
+        <text x="50" y="65.9" class="sub tiny end">64</text>
+        <path class="curve c4" d="M56 264 L142.9 260.9 L229.7 259 L316.6 257.7 L403.4 256.7 L490.3 255.9 L577.1 255.2 L664 254.6"/>
+        <path class="curve c1" d="M56 260.9 L142.9 257.7 L229.7 254.6 L316.6 251.4 L403.4 248.3 L490.3 245.1 L577.1 242 L664 238.9"/>
+        <path class="curve c3" d="M56 264 L142.9 257.7 L229.7 249.1 L316.6 238.9 L403.4 227.5 L490.3 215.3 L577.1 202.2 L664 188.6"/>
+        <path class="curve c2" d="M56 260.9 L142.9 251.4 L229.7 235.7 L316.6 213.7 L403.4 185.4 L490.3 150.9 L577.1 110 L664 62.9"/>
+        <circle class="pulse" cx="664" cy="254.6" r="4" fill="var(--green)"/>
+        <circle class="pulse" cx="664" cy="238.9" r="4" fill="var(--cyan)"/>
+        <circle class="pulse" cx="664" cy="188.6" r="4" fill="var(--amber)"/>
+        <circle class="pulse" cx="664" cy="62.9" r="4" fill="var(--purple)"/>
+        <text x="676" y="66.9" class="start tiny" style="fill:var(--purple)">n²</text>
+        <text x="676" y="192.6" class="start tiny" style="fill:var(--amber)">n log n</text>
+        <text x="676" y="242.9" class="start tiny" style="fill:var(--cyan)">n</text>
+        <text x="676" y="258.6" class="start tiny" style="fill:var(--green)">log n</text>
+        <text x="56" y="281" class="sub tiny">1</text>
+        <text x="142.9" y="281" class="sub tiny">2</text>
+        <text x="229.7" y="281" class="sub tiny">3</text>
+        <text x="316.6" y="281" class="sub tiny">4</text>
+        <text x="403.4" y="281" class="sub tiny">5</text>
+        <text x="490.3" y="281" class="sub tiny">6</text>
+        <text x="577.1" y="281" class="sub tiny">7</text>
+        <text x="664" y="281" class="sub tiny">8</text>
+        <text x="680" y="281" class="sub start">n</text>
+        <text x="370" y="18" class="sub">2ⁿ and n! shoot far above this chart — exponential and factorial growth are the real villains</text>
+      </svg>
+    </div>
+    <h3>Growth hierarchy (slow → fast)</h3>
+    <p style="text-align:center"><b>1 &lt; log n &lt; n &lt; n log n &lt; n² &lt; n³ &lt; 2<sup>n</sup> &lt; n!</b></p>
+    <ul>
+      <li><b>O(1)</b> constant · <b>O(log n)</b> logarithmic (binary search) · <b>O(n)</b> linear (linear search) · <b>O(n log n)</b> (good sorting) · <b>O(n²)</b> quadratic (bubble/insertion sort) · <b>O(2<sup>n</sup>)</b> exponential · <b>O(n!)</b> factorial.</li>
+      <li><b>Sum rule:</b> if f₁ = O(g₁) and f₂ = O(g₂), then f₁ + f₂ = O(max(g₁, g₂)) — the slower-growing term is swallowed.</li>
+      <li><b>Product rule:</b> f₁·f₂ = O(g₁·g₂). Constants can be dropped: 7n² is O(n²).</li>
+    </ul>
+    <div class="callout good"><span class="c-ico">✅</span>
+      <div><b>Peek ahead — Ω and Θ:</b> f = Ω(g) means f grows <b>at least</b> as fast as g (lower bound); f = Θ(g) means f and g grow at the <b>same rate</b> (f = O(g) <b>and</b> g = O(f)). Big-O alone is only the ceiling.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>🎯 Flip Cards — Lectures 22–24</h2>
+    <div class="flip-grid">
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q1</span><p>Two must-have properties of an algorithm?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p><b>Definiteness</b> (precise steps) and <b>correctness</b> (right output after finitely many steps for every valid input). Also input, output, effectiveness, generality.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q2</span><p>Binary search requirement?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>The list must be <b>sorted increasing</b>. Compare with the middle, discard half, repeat → about log₂ n comparisons.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q3</span><p>Bubble sort in one line?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>Compare neighbours and swap if out of order; after each pass the largest remaining element is fixed at the end. Worst case O(n²).</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q4</span><p>Big-O definition?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>f = O(g) if <b>|f(x)| ≤ C|g(x)|</b> for all x &gt; k, for some constants C, k. One witness pair is enough.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q5</span><p>Witnesses for x² + 2x + 1 = O(x²)?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p><b>C = 4, k = 1</b> (or C = 3, k = 2). For x &gt; 1: x²+2x+1 ≤ 4x².</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q6</span><p>Order these: n, 2ⁿ, n², log n, n log n.</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p><b>log n &lt; n &lt; n log n &lt; n² &lt; 2ⁿ</b>. Exponentials beat every polynomial; n! beats 2ⁿ.</p></div>
+      </div></div>
+    </div>
+  </div>
+
+</section>
+
 <footer class="footer">
-  MA216 · Discrete Structures · <b>Lectures 1–9 · Propositions → Quantifiers → Equivalences → Inference → Proofs</b> · BS Cyber Security · Fall 2026
+  MA216 · Discrete Structures · <b>Lectures 1–24 · Logic → Proofs → Sets → Functions → Sequences → Algorithms → Big-O</b> · BS Cyber Security · Fall 2026
 </footer>
 
 <button id="toTop" title="Back to top">↑</button>

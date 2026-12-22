@@ -465,6 +465,21 @@ body {
 .diagram .spin { transform-box: fill-box; transform-origin: center; animation: dgSpin 9s linear infinite; }
 @keyframes dgSpin { to { transform: rotate(360deg); } }
 .diagram .dashgo { stroke-dasharray: 5 5; animation: dash 0.8s linear infinite; }
+/* diagrams for sets, functions, sequences, growth */
+.diagram .axis { stroke: var(--muted); stroke-width: 1.5; opacity: 0.65; }
+.diagram .gridline { stroke: var(--card-border); stroke-width: 1; stroke-dasharray: 3 6; }
+.diagram .curve { fill: none; stroke-width: 2.8; stroke-linecap: round; }
+.diagram .curve.c1 { stroke: var(--cyan); }
+.diagram .curve.c2 { stroke: var(--purple); }
+.diagram .curve.c3 { stroke: var(--amber); }
+.diagram .curve.c4 { stroke: var(--green); }
+.diagram .dashbox { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 6; }
+.diagram .ring { fill: none; stroke: var(--amber); stroke-width: 2; stroke-dasharray: 5 5; animation: dash 1.2s linear infinite; }
+.diagram .soft { fill-opacity: 0.22; }
+.diagram .grow { transform-box: fill-box; transform-origin: bottom; animation: barGrow 3.6s ease-in-out infinite; }
+@keyframes barGrow { 0%, 100% { transform: scaleY(0.72); } 50% { transform: scaleY(1); } }
+.diagram .float { animation: dgFloat 4.2s ease-in-out infinite; }
+@keyframes dgFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
 
 /* Week 9 visual helpers */
 .diagram text.start { text-anchor: start; }
@@ -475,6 +490,12 @@ body {
 .diagram.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 @media (max-width: 640px) {
   .diagram.scroll svg { min-width: 620px; }
+  .diagram.scroll .dg-cap::after {
+    content: " · swipe ↔";
+    color: var(--cyan);
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
 }
 
 /* ============================================================

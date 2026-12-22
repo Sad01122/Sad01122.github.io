@@ -271,8 +271,10 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ================= KEYBOARD ================= */
   document.addEventListener('keydown', (e) => {
     if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
-    if (/^[1-9]$/.test(e.key)) {
-      const b = tabBtns[+e.key - 1];
+    // Tabs: 1–9 → tabs 1–9, 0 → 10th tab, - → 11th tab (pages with fewer tabs ignore extras)
+    const tabKey = /^[1-9]$/.test(e.key) ? +e.key - 1 : e.key === '0' ? 9 : e.key === '-' ? 10 : -1;
+    if (tabKey >= 0) {
+      const b = tabBtns[tabKey];
       if (b) b.click();
     }
     if (e.key.toLowerCase() === 'r') {

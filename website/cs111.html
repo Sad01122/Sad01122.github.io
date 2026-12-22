@@ -113,7 +113,7 @@
 <header class="subject-hero">
   <span class="code-lg">CS111 · THEORY</span>
   <h1><span>Programming Fundamentals</span></h1>
-  <p>Think → Plan → Express → Execute · Dr. Zakir Khan · Weeks 1–6</p>
+  <p>Think → Plan → Express → Execute · Dr. Zakir Khan · Weeks 1–6, 13</p>
 </header>
 
 <div class="tabs">
@@ -123,6 +123,7 @@
   <button class="tab-btn" data-tab="week4"><span class="dot"></span> Week 4 · Loops</button>
   <button class="tab-btn" data-tab="week5"><span class="dot"></span> Week 5 · Functions</button>
   <button class="tab-btn" data-tab="week6"><span class="dot"></span> Week 6 · Scope &amp; Recursion</button>
+  <button class="tab-btn" data-tab="week13"><span class="dot"></span> Week 13 · Structures, Union &amp; Enum</button>
 </div>
 
 <!-- ======================= WEEK 1 ======================= -->
@@ -1572,8 +1573,595 @@ cout &lt;&lt; sum;                <span class="cm">// sentinel is NOT added</spa
 
 </section>
 
+<!-- ======================= WEEK 13 ======================= -->
+<section class="tab-panel" id="week13">
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Why Structs? — Parallel Arrays Break Apart</h2>
+    <p>You need a class list: every student has a <b>name</b>, a <b>roll</b> and a <b>CGPA</b>. The old way keeps
+       one array per field — called <b>parallel arrays</b>. The data is only "together" because index <code>i</code>
+       happens to match in every array. Nothing enforces that.</p>
+
+    <div class="code-block"><button class="copy-btn">Copy</button><span class="kw">string</span> name[4]  = {<span class="str">"Ali"</span>, <span class="str">"Sara"</span>, <span class="str">"Omar"</span>, <span class="str">"Hina"</span>};
+<span class="kw">int</span>    marks[4] = { <span class="num">72</span>,    <span class="num">91</span>,     <span class="num">65</span>,     <span class="num">88</span>  };</div>
+
+    <div class="diagram scroll">
+      <div class="dg-cap">Sort the marks only — every name is now attached to the wrong number</div>
+      <svg viewBox="0 0 740 250" role="img" aria-label="Parallel arrays after sorting marks only: names stay in place, marks move, so each name shows the wrong score">
+        <text x="12" y="22" class="sub start">BEFORE — index matches</text>
+        <rect class="box p" x="12" y="32" width="92" height="36" rx="8"/><text x="58" y="55">Ali 72</text>
+        <rect class="box p" x="112" y="32" width="92" height="36" rx="8"/><text x="158" y="55">Sara 91</text>
+        <rect class="box p" x="212" y="32" width="92" height="36" rx="8"/><text x="258" y="55">Omar 65</text>
+        <rect class="box p" x="312" y="32" width="92" height="36" rx="8"/><text x="358" y="55">Hina 88</text>
+        <text x="440" y="55" class="sub start">✔ name[i] ↔ marks[i]</text>
+
+        <path class="flow" d="M404 76 V104"/>
+        <text x="480" y="96" class="sub start">sort marks[ ] high → low</text>
+
+        <text x="12" y="128" class="sub start">AFTER — names did not move</text>
+        <rect class="box" x="12" y="138" width="92" height="36" rx="8"/><text x="58" y="161">Ali</text>
+        <rect class="box" x="112" y="138" width="92" height="36" rx="8"/><text x="158" y="161">Sara</text>
+        <rect class="box" x="212" y="138" width="92" height="36" rx="8"/><text x="258" y="161">Omar</text>
+        <rect class="box" x="312" y="138" width="92" height="36" rx="8"/><text x="358" y="161">Hina</text>
+
+        <rect class="box r" x="12" y="184" width="92" height="36" rx="8"/><text x="58" y="207">91 ✘</text>
+        <rect class="box r" x="112" y="184" width="92" height="36" rx="8"/><text x="158" y="207">88 ✘</text>
+        <rect class="box r" x="212" y="184" width="92" height="36" rx="8"/><text x="258" y="207">72 ✘</text>
+        <rect class="box r" x="312" y="184" width="92" height="36" rx="8"/><text x="358" y="207">65 ✘</text>
+
+        <text x="440" y="207" class="sub start">✘ every pair is now wrong</text>
+      </svg>
+    </div>
+
+    <p>An <b>array of structs</b> fixes this: each student is <b>one row</b>, so sorting moves the name and the marks
+       <b>together</b> — they can never drift apart.</p>
+
+    <div class="callout tip"><span class="c-ico">💡</span>
+      <div><b>One-line rule:</b> parallel arrays keep positions in sync <b>by luck</b>; an array of structs keeps them
+      in sync <b>by design</b>.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>The Blueprint — Defining a Struct</h2>
+    <p>Think of a <b>student ID card</b>. The <b>card design</b> — which lines exist — is the <code>struct</code>.
+       Each <b>printed card</b> is a variable. Printing a new card never changes the design.</p>
+
+    <div class="code-block"><button class="copy-btn">Copy</button><span class="cm">#include &lt;string&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">struct</span> <span class="fn">Student</span> {
+    <span class="kw">string</span> name;
+    <span class="kw">int</span>    roll;
+    <span class="kw">float</span>  cgpa;
+};   <span class="cm">// ← do not forget this semicolon</span></div>
+
+    <div class="diagram scroll">
+      <div class="dg-cap">Card design = struct · printed card = variable · each line = member</div>
+      <svg viewBox="0 0 740 214" role="img" aria-label="A dashed card template maps to the struct definition, a solid card maps to the variable, and each line maps to a member">
+        <rect class="dashbox" x="18" y="30" width="196" height="132" rx="14"/>
+        <text x="116" y="22" class="sub">DESIGN (template)</text>
+        <text x="116" y="60" class="start tiny">name: ______</text>
+        <text x="116" y="86" class="start tiny">roll: ______</text>
+        <text x="116" y="112" class="start tiny">cgpa: ______</text>
+        <text x="116" y="146" class="tiny">creates NO memory</text>
+
+        <path class="flow p" d="M222 96 H268"/>
+        <text x="245" y="82" class="tiny">struct</text>
+
+        <rect class="box" x="276" y="30" width="196" height="132" rx="14"/>
+        <text x="374" y="22" class="sub">VARIABLE s1</text>
+        <text x="374" y="60" class="start tiny">name: "Sara"</text>
+        <text x="374" y="86" class="start tiny">roll: 102</text>
+        <text x="374" y="112" class="start tiny">cgpa: 3.7</text>
+        <text x="374" y="146" class="tiny">one real record</text>
+
+        <path class="flow g" d="M480 96 H526"/>
+        <text x="503" y="82" class="tiny">dot</text>
+
+        <rect class="box g" x="534" y="30" width="192" height="132" rx="14"/>
+        <text x="630" y="22" class="sub">MEMBER access</text>
+        <text x="630" y="52" class="tiny">s1.name</text>
+        <text x="630" y="74" class="tiny">s1.roll</text>
+        <text x="630" y="96" class="tiny">s1.cgpa</text>
+        <text x="630" y="146" class="tiny">variable.member</text>
+
+        <text x="370" y="196" class="sub">Defining a struct creates no variable — only a blueprint</text>
+      </svg>
+    </div>
+
+    <p>Read the definition in three pieces:</p>
+    <table>
+      <tr><th>Piece</th><th>Meaning</th></tr>
+      <tr><td><code>struct Student</code></td><td>declares a <b>new type</b> called <code>Student</code> (capital letter by convention)</td></tr>
+      <tr><td><code>string name; int roll; float cgpa;</code></td><td>the <b>members</b> — names and types, written like ordinary variables</td></tr>
+      <tr><td><code>};</code></td><td>closes the definition — <b>the semicolon is required</b></td></tr>
+    </table>
+
+    <div class="callout warn"><span class="c-ico">⚠️</span>
+      <div><b>Members may have different types.</b> That is the whole point: an array holds many values of <em>one</em>
+      type; a struct holds one value of <em>many</em> types.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Creating and Using — the Dot Operator</h2>
+    <div class="code-block"><button class="copy-btn">Copy</button><span class="kw">Student</span> s1;                    <span class="cm">// one real record</span>
+s1.name = <span class="str">"Sara"</span>;              <span class="cm">// write a member</span>
+s1.roll = <span class="num">102</span>;
+s1.cgpa = <span class="num">3.7</span>;
+
+cout &lt;&lt; s1.name &lt;&lt; <span class="str">" "</span> &lt;&lt; s1.roll;   <span class="cm">// Sara 102</span>
+
+<span class="kw">Student</span> s2 = {<span class="str">"Ali"</span>, <span class="num">101</span>, <span class="num">3.2</span>};      <span class="cm">// initialise in MEMBER ORDER</span></div>
+
+    <p>The <b>dot operator</b> picks exactly one member: <code>variable.member</code>. Read <code>s1.cgpa</code> as
+       <em>"inside card s1, the cgpa line"</em>.</p>
+
+    <table>
+      <tr><th>Statement</th><th></th><th>Why</th></tr>
+      <tr><td><code>s1.roll = 105;</code></td><td>✅</td><td>writes one member</td></tr>
+      <tr><td><code>Student.roll = 105;</code></td><td>❌</td><td><code>Student</code> is the <b>type</b>; use a variable: <code>s1.roll</code></td></tr>
+      <tr><td><code>s2 = s1;</code></td><td>✅</td><td>assignment copies <b>all</b> members</td></tr>
+      <tr><td><code>if (s1 == s2)</code></td><td>❌</td><td>no <code>==</code> for structs — compare members one by one</td></tr>
+      <tr><td><code>cout &lt;&lt; s1;</code></td><td>❌</td><td><code>cout</code> has no rule for a whole struct — print members</td></tr>
+      <tr><td><code>s1.cgpa += 0.1;</code></td><td>✅</td><td>a member behaves like a variable of that type</td></tr>
+    </table>
+
+    <div class="callout exam"><span class="c-ico">❓</span>
+      <div><b>Copy is by value.</b> <code>Student b = a;</code> gives <code>b</code> its <b>own copy</b> of every
+      member — then <code>b.roll = 999;</code> leaves <code>a.roll</code> untouched. Two separate cards.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Arrays of Structs — A Whole Class in One Array</h2>
+    <div class="code-block"><button class="copy-btn">Copy</button><span class="kw">Student</span> c[3];
+
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; <span class="num">3</span>; i++) {
+    cin &gt;&gt; c[i].name &gt;&gt; c[i].roll;
+}
+cout &lt;&lt; c[<span class="num">1</span>].name;      <span class="cm">// the second student's name</span></div>
+
+    <p>Read <code>c[i].name</code> left to right: <em>in array <code>c</code> → student <code>i</code> → member
+       <code>name</code></em>. Each element is one <b>complete record</b>:</p>
+
+    <div class="diagram scroll">
+      <div class="dg-cap">Each row is one record — sorting moves whole rows</div>
+      <svg viewBox="0 0 740 178" role="img" aria-label="Array of structs shown as a table where each row is one student record">
+        <rect class="box p" x="14" y="14" width="120" height="34" rx="8"/><text x="74" y="36" class="cell">Element</text>
+        <rect class="box p" x="142" y="14" width="150" height="34" rx="8"/><text x="217" y="36" class="cell">.name</text>
+        <rect class="box p" x="300" y="14" width="110" height="34" rx="8"/><text x="355" y="36" class="cell">.roll</text>
+
+        <rect class="box" x="14" y="56" width="120" height="34" rx="8"/><text x="74" y="78" class="cell">c[0]</text>
+        <rect class="box g" x="142" y="56" width="150" height="34" rx="8"/><text x="217" y="78">"Ali"</text>
+        <rect class="box g" x="300" y="56" width="110" height="34" rx="8"/><text x="355" y="78">101</text>
+
+        <rect class="box" x="14" y="98" width="120" height="34" rx="8"/><text x="74" y="120" class="cell">c[1]</text>
+        <rect class="box g" x="142" y="98" width="150" height="34" rx="8"/><text x="217" y="120">"Sara"</text>
+        <rect class="box g" x="300" y="98" width="110" height="34" rx="8"/><text x="355" y="120">102</text>
+
+        <rect class="box" x="14" y="140" width="120" height="34" rx="8"/><text x="74" y="162" class="cell">c[2]</text>
+        <rect class="box g" x="142" y="140" width="150" height="34" rx="8"/><text x="217" y="162">"Omar"</text>
+        <rect class="box g" x="300" y="140" width="110" height="34" rx="8"/><text x="355" y="162">103</text>
+
+        <text x="446" y="78" class="start">← one student</text>
+        <text x="446" y="120" class="start">← one student</text>
+        <text x="446" y="162" class="start">← one student</text>
+        <text x="446" y="40" class="sub start">one array, whole class</text>
+      </svg>
+    </div>
+
+    <h3>Watch it — find the topper</h3>
+    <p>The same max-finding loop you already know from arrays. Only now you compare <code>c[i].marks</code> and
+       remember the <b>index</b>, so you can still read the roll number afterwards.</p>
+
+    <div class="demo">
+      <div class="demo-top">
+        <div class="demo-title">🏆 <span>Topper finder</span> · 101→72 · 102→91 · 103→85</div>
+        <div class="demo-btns">
+          <button class="demo-btn" id="w13-top-prev" type="button">← Prev</button>
+          <button class="demo-btn primary" id="w13-top-next" type="button">Next →</button>
+          <button class="demo-btn" id="w13-top-reset" type="button">↺ Reset</button>
+        </div>
+      </div>
+      <div class="mem-grid" id="w13-top-grid"></div>
+      <div class="demo-note" id="w13-top-note">Press <b>Next</b> to walk the loop.</div>
+      <div class="demo-top" style="margin:10px 0 0;">
+        <span class="demo-count" id="w13-top-count">Step 1 / 1</span>
+        <div class="demo-dots" id="w13-top-dots"></div>
+      </div>
+    </div>
+
+    <div class="callout tip"><span class="c-ico">💡</span>
+      <div><b>Track the index, not the value.</b> If you only keep the best <em>mark</em>, you lose the roll number.
+      Keeping <code>best</code> lets you print <code>c[best].roll</code> at the end.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Bug Hunt — Three Classic Struct Errors</h2>
+    <table>
+      <tr><th>#</th><th>Broken code</th><th>Problem</th><th>Fix</th></tr>
+      <tr><td>1</td><td><code>struct Point { int x; int y; }</code></td><td>no <code>;</code> after the closing brace</td><td><code>struct Point { int x; int y; };</code></td></tr>
+      <tr><td>2</td><td><code>Student s; Student.roll = 5;</code></td><td>using the <b>type</b> as if it were a variable</td><td><code>s.roll = 5;</code></td></tr>
+      <tr><td>3</td><td><code>Student c[3]; for (int i = 0; i &lt;= 3; i++)</code></td><td>index <code>3</code> is out of bounds for a 3-element array</td><td><code>i &lt; 3</code></td></tr>
+    </table>
+
+    <h3>True or false?</h3>
+    <table>
+      <tr><th>Statement</th><th></th><th>Why</th></tr>
+      <tr><td>Defining a struct creates a variable.</td><td><b>False</b></td><td>it only defines a new type (a blueprint)</td></tr>
+      <tr><td>A struct can hold members of different types.</td><td><b>True</b></td><td><code>string</code>, <code>int</code>, <code>float</code> together</td></tr>
+      <tr><td><code>s2 = s1;</code> copies all members.</td><td><b>True</b></td><td>assignment copies every member</td></tr>
+      <tr><td><code>cout &lt;&lt; s1;</code> prints every member.</td><td><b>False</b></td><td>print the members one by one</td></tr>
+      <tr><td><code>c[2].roll</code> is the roll of the third student.</td><td><b>True</b></td><td>indexes start at 0</td></tr>
+    </table>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Structs and Functions — Value, Reference, Return</h2>
+    <p>The Week 5–6 rules you already know — only now the "value" is a <b>whole record</b>.</p>
+
+    <div class="code-block"><button class="copy-btn">Copy</button><span class="cm">// 1) BY VALUE — the function gets a copy. Fine for reading.</span>
+<span class="kw">void</span> <span class="fn">show</span>(<span class="kw">Student</span> s) {
+    cout &lt;&lt; s.name;
+}
+
+<span class="cm">// 2) BY REFERENCE — works on the caller's record, so changes stick.</span>
+<span class="kw">void</span> <span class="fn">raise</span>(<span class="kw">Student</span>&amp; s) {
+    s.cgpa += <span class="num">0.1</span>;
+}
+
+<span class="cm">// 3) RETURN a struct — a function can hand back a whole record.</span>
+<span class="kw">Student</span> <span class="fn">make</span>(<span class="kw">int</span> r) {
+    <span class="kw">Student</span> s = {<span class="str">"New"</span>, r, <span class="num">0</span>};
+    <span class="kw">return</span> s;
+}</div>
+
+    <div class="diagram scroll">
+      <div class="dg-cap">Same storage or a copy? That is the only question</div>
+      <svg viewBox="0 0 740 196" role="img" aria-label="By value copies the struct into the function, by reference points at the caller's struct, const reference reads without copying">
+        <rect class="box p" x="16" y="34" width="150" height="62" rx="10"/>
+        <text x="91" y="58" class="tiny">main: s</text>
+        <text x="91" y="78" class="tiny">cgpa 3.7</text>
+
+        <path class="flow" d="M170 78 H236"/>
+        <text x="203" y="66" class="tiny">copy</text>
+        <rect class="box" x="240" y="34" width="150" height="62" rx="10"/>
+        <text x="315" y="58" class="tiny">show(Student s)</text>
+        <text x="315" y="78" class="tiny">own copy · read only</text>
+        <text x="315" y="112" class="sub">changes die here</text>
+
+        <rect class="box g" x="408" y="34" width="150" height="62" rx="10"/>
+        <text x="483" y="58" class="tiny">raise(Student&amp;)</text>
+        <text x="483" y="78" class="tiny">same storage</text>
+        <text x="483" y="112" class="sub">✔ s.cgpa becomes 3.8</text>
+        <path class="flow p" d="M172 30 C300 6 380 6 404 30"/>
+
+        <rect class="box a" x="574" y="34" width="152" height="62" rx="10"/>
+        <text x="650" y="58" class="tiny">const Student&amp;</text>
+        <text x="650" y="78" class="tiny">no copy, no writes</text>
+        <text x="650" y="112" class="sub">best for big records</text>
+
+        <text x="370" y="166" class="sub">Forgetting the &amp; is the classic "why did my marks not change?" bug</text>
+      </svg>
+    </div>
+
+    <table>
+      <tr><th>Passing style</th><th>Copies the record?</th><th>Can change the caller?</th><th>Use when</th></tr>
+      <tr><td><code>Student s</code></td><td><b>Yes</b> (every member)</td><td>❌ no</td><td>small record, read only</td></tr>
+      <tr><td><code>Student&amp; s</code></td><td>No</td><td>✅ yes</td><td>you need to update members</td></tr>
+      <tr><td><code>const Student&amp; s</code></td><td>No</td><td>❌ no (<code>const</code>)</td><td><b>big record, read only</b></td></tr>
+    </table>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>Nested Structs &amp; Pointers (the Arrow)</h2>
+    <p>A student has a date of birth, and a date has three numbers. So give <code>Date</code> its own struct and use
+       it <b>inside</b> <code>Student</code>:</p>
+
+    <div class="code-block"><button class="copy-btn">Copy</button><span class="kw">struct</span> <span class="fn">Date</span> {
+    <span class="kw">int</span> d, m, y;
+};
+
+<span class="kw">struct</span> <span class="fn">Student</span> {
+    <span class="kw">string</span> name;
+    <span class="kw">Date</span>   dob;      <span class="cm">// date of birth — a struct member</span>
+};
+
+<span class="kw">Student</span> s;
+s.dob.y = <span class="num">2006</span>;      <span class="cm">// one dot per level</span></div>
+
+    <table>
+      <tr><th>Expression</th><th>Meaning</th></tr>
+      <tr><td><code>s</code></td><td>the student</td></tr>
+      <tr><td><code>s.dob</code></td><td>that student's date of birth — itself a <code>Date</code></td></tr>
+      <tr><td><code>s.dob.y</code></td><td>the <b>year</b> inside that date</td></tr>
+    </table>
+
+    <div class="callout warn"><span class="c-ico">⚠️</span>
+      <div><b>Order matters.</b> <code>Date</code> must be defined <b>before</b> <code>Student</code> uses it — the
+      compiler has to know the type first.</div>
+    </div>
+
+    <h3>Pointers to structs — <code>-&gt;</code> is just shorthand</h3>
+    <div class="code-block"><button class="copy-btn">Copy</button><span class="kw">Student</span> s = {<span class="str">"Sara"</span>, <span class="num">102</span>, <span class="num">3.7</span>};
+<span class="kw">Student</span>* p = &amp;s;          <span class="cm">// p holds the address of the whole struct</span>
+
+cout &lt;&lt; (*p).roll;        <span class="cm">// 102 — dereference, then dot</span>
+cout &lt;&lt; p-&gt;roll;          <span class="cm">// 102 — same thing, easier</span>
+p-&gt;cgpa = <span class="num">3.9</span>;          <span class="cm">// changes s itself</span></div>
+
+    <div class="diagram scroll">
+      <div class="dg-cap"><code>p-&gt;roll</code> means exactly <code>(*p).roll</code></div>
+      <svg viewBox="0 0 740 176" role="img" aria-label="A pointer holds the address of a struct; arrow is dot after dereference">
+        <rect class="box a" x="18" y="46" width="132" height="58" rx="10"/>
+        <text x="84" y="72" class="tiny">p</text>
+        <text x="84" y="92" class="tiny">address 0x2A40</text>
+
+        <path class="flow a" d="M154 75 H236"/>
+        <text x="195" y="64" class="tiny">points to</text>
+
+        <rect class="box p" x="240" y="32" width="330" height="88" rx="10"/>
+        <text x="405" y="52" class="sub">Student s (one block)</text>
+        <text x="296" y="82" class="tiny">name</text><text x="296" y="104" class="tiny">"Sara"</text>
+        <text x="404" y="82" class="tiny">roll</text><text x="404" y="104" class="tiny">102</text>
+        <text x="504" y="82" class="tiny">cgpa</text><text x="504" y="104" class="tiny">3.7</text>
+
+        <rect class="box g" x="596" y="46" width="128" height="58" rx="10"/>
+        <text x="660" y="70" class="tiny">p-&gt;roll</text>
+        <text x="660" y="90" class="tiny">= (*p).roll</text>
+
+        <text x="370" y="152" class="sub">Dot for a variable · arrow for a pointer to a struct</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span><code>enum</code> — Names for Fixed Choices</h2>
+    <p>A day is one of five values. An <b>enumeration</b> gives those integers readable names, so the code reads
+       like English: <code>today == FRI</code> instead of <code>today == 4</code>.</p>
+
+    <div class="code-block"><button class="copy-btn">Copy</button><span class="kw">enum</span> <span class="fn">Day</span> { MON, TUE, WED, THU, FRI };
+
+<span class="kw">Day</span> today = WED;
+cout &lt;&lt; today;              <span class="cm">// 2  ← it is still a number inside</span>
+
+<span class="kw">if</span> (today == FRI)
+    cout &lt;&lt; <span class="str">"Weekend soon!"</span>;
+
+<span class="kw">enum</span> <span class="fn">Level</span> { LOW = <span class="num">1</span>, MID = <span class="num">5</span>, HIGH = <span class="num">10</span> };   <span class="cm">// choose values by hand</span></div>
+
+    <div class="diagram scroll">
+      <div class="dg-cap">Counting starts at 0 — and continues after any value you set</div>
+      <svg viewBox="0 0 740 190" role="img" aria-label="Enum values: MON 0 to FRI 4, and the tricky RED 0, GREEN 5, BLUE 6 example">
+        <text x="14" y="24" class="sub start">enum Day { MON, TUE, WED, THU, FRI };</text>
+        <rect class="box" x="14" y="36" width="128" height="44" rx="9"/>
+        <text x="78" y="56" class="tiny">MON</text><text x="78" y="72" class="tiny">0</text>
+        <rect class="box" x="150" y="36" width="128" height="44" rx="9"/>
+        <text x="214" y="56" class="tiny">TUE</text><text x="214" y="72" class="tiny">1</text>
+        <rect class="box f" x="286" y="36" width="128" height="44" rx="9"/>
+        <text x="350" y="56" class="tiny">WED</text><text x="350" y="72" class="tiny">2</text>
+        <rect class="box" x="422" y="36" width="128" height="44" rx="9"/>
+        <text x="486" y="56" class="tiny">THU</text><text x="486" y="72" class="tiny">3</text>
+        <rect class="box" x="558" y="36" width="128" height="44" rx="9"/>
+        <text x="622" y="56" class="tiny">FRI</text><text x="622" y="72" class="tiny">4</text>
+
+        <text x="14" y="114" class="sub start">enum Color { RED, GREEN = 5, BLUE };   ← the poll that catches everyone</text>
+        <rect class="box r" x="14" y="126" width="128" height="44" rx="9"/>
+        <text x="78" y="146" class="tiny">RED</text><text x="78" y="162" class="tiny">0</text>
+        <rect class="box a" x="150" y="126" width="128" height="44" rx="9"/>
+        <text x="214" y="146" class="tiny">GREEN</text><text x="214" y="162" class="tiny">5 ✎ set by hand</text>
+        <rect class="box g" x="286" y="126" width="128" height="44" rx="9"/>
+        <text x="350" y="146" class="tiny">BLUE</text><text x="350" y="162" class="tiny">6 ← keeps counting</text>
+        <text x="438" y="146" class="start">cout &lt;&lt; BLUE → 6</text>
+        <text x="438" y="166" class="sub start">the common wrong answer is 2</text>
+      </svg>
+    </div>
+
+    <div class="demo">
+      <div class="demo-top">
+        <div class="demo-title">🚦 <span>Traffic light</span> · an enum driving a switch</div>
+        <div class="demo-btns">
+          <button class="demo-btn" id="w13-tl-red" type="button">light = RED</button>
+          <button class="demo-btn" id="w13-tl-yellow" type="button">light = YELLOW</button>
+          <button class="demo-btn" id="w13-tl-green" type="button">light = GREEN</button>
+          <button class="demo-btn warm" id="w13-tl-cout" type="button">cout &lt;&lt; light</button>
+        </div>
+      </div>
+      <div class="mem-grid">
+        <div class="mem-box"><h5>Stored value</h5><div class="mem-val" id="w13-tl-val">0</div><small>inside, an enum is just an int</small></div>
+        <div class="mem-box"><h5>switch output</h5><div class="mem-val" id="w13-tl-out">Stop</div><small id="w13-tl-say">case RED → "Stop"</small></div>
+      </div>
+      <div class="code-block" id="w13-tl-code"></div>
+      <div class="demo-note" id="w13-tl-note">Press a light colour and watch which <b>case</b> runs.</div>
+    </div>
+
+    <table>
+      <tr><th>Fact</th><th>Detail</th></tr>
+      <tr><td>Underlying value</td><td>an <b>integer</b> — <code>cout &lt;&lt; light</code> prints the number, not the name</td></tr>
+      <tr><td>First name</td><td><b>0</b> by default</td></tr>
+      <tr><td>Hand-set values</td><td>allowed; the next name <b>continues</b> from there</td></tr>
+      <tr><td>Direct int assignment</td><td><code>Color c = 1;</code> is rejected — use a name: <code>Color c = GREEN;</code></td></tr>
+      <tr><td>Why bother</td><td>readable code, and the compiler can warn about invalid values</td></tr>
+    </table>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span><code>union</code> — Members Share One Piece of Memory</h2>
+    <div class="code-block"><button class="copy-btn">Copy</button><span class="kw">union</span> <span class="fn">Value</span> {
+    <span class="kw">int</span>   i;
+    <span class="kw">float</span> f;
+    <span class="kw">char</span>  c;
+};
+
+<span class="kw">Value</span> v;
+v.i = <span class="num">65</span>;        <span class="cm">// v holds an int</span>
+v.f = <span class="num">2.5</span>;       <span class="cm">// NOW a float — the int is gone</span>
+cout &lt;&lt; v.f;     <span class="cm">// 2.5 ✔  (printing v.i here would be meaningless)</span></div>
+
+    <p>A union is <b>one locker that holds one item at a time</b>. Writing a member <b>replaces</b> whatever was there.</p>
+
+    <div class="demo">
+      <div class="demo-top">
+        <div class="demo-title">🧰 <span>Struct vs union</span> · who remembers?</div>
+        <div class="demo-btns">
+          <button class="demo-btn" id="w13-un-i" type="button">write i = 65</button>
+          <button class="demo-btn" id="w13-un-c" type="button">write c = 'Z'</button>
+          <button class="demo-btn" id="w13-un-f" type="button">write f = 2.5</button>
+          <button class="demo-btn" id="w13-un-reset" type="button">↺ Reset</button>
+        </div>
+      </div>
+      <div id="w13-un-stage"></div>
+      <div class="demo-note" id="w13-un-note">Write a member, then another. Compare what the struct and the union remember.</div>
+    </div>
+
+    <div class="diagram scroll">
+      <div class="dg-cap">One shared room — size = the largest member</div>
+      <svg viewBox="0 0 740 190" role="img" aria-label="Struct gives every member its own box; union members all overlay one shared box sized to the largest member">
+        <text x="14" y="22" class="sub start">struct Data — a room for EVERY member</text>
+        <rect class="box p" x="14" y="34" width="96" height="52" rx="9"/>
+        <text x="62" y="56" class="tiny">i</text><text x="62" y="74" class="tiny">4 B</text>
+        <rect class="box p" x="116" y="34" width="96" height="52" rx="9"/>
+        <text x="164" y="56" class="tiny">c</text><text x="164" y="74" class="tiny">1 B</text>
+        <rect class="box p" x="218" y="34" width="96" height="52" rx="9"/>
+        <text x="266" y="56" class="tiny">f</text><text x="266" y="74" class="tiny">4 B</text>
+        <text x="322" y="66" class="start">→ 3 separate members kept</text>
+
+        <text x="14" y="124" class="sub start">union Data — ONE shared room</text>
+        <rect class="box a" x="14" y="136" width="300" height="40" rx="9"/>
+        <text x="90" y="160" class="tiny">i</text>
+        <text x="164" y="160" class="tiny">c (overlays i)</text>
+        <text x="266" y="160" class="tiny">f</text>
+        <text x="322" y="150" class="start">→ 4 bytes total</text>
+        <text x="322" y="168" class="sub start">only the last write is valid</text>
+      </svg>
+    </div>
+
+    <table>
+      <tr><th>Property</th><th>Consequence</th></tr>
+      <tr><td>All members start at the <b>same address</b></td><td>writing one overwrites the others</td></tr>
+      <tr><td>Size = size of the <b>largest</b> member</td><td><code>union { int i; double d; };</code> → <b>8 bytes</b>, not 12</td></tr>
+      <tr><td>Only the <b>last written</b> member is valid</td><td>reading another gives garbage — and the compiler will not catch it</td></tr>
+      <tr><td>Purpose</td><td>save memory when only <b>one</b> value is needed at a time</td></tr>
+    </table>
+
+    <div class="callout warn"><span class="c-ico">⚠️</span>
+      <div><b>Never</b> read a union member other than the one you wrote last. Keeping track of which member is
+      "active" is <b>your</b> job — the language will not do it for you.</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span><code>struct</code> vs <code>union</code> vs <code>enum</code></h2>
+    <div class="diagram scroll">
+      <div class="dg-cap">Same syntax family, three different jobs</div>
+      <svg viewBox="0 0 740 206" role="img" aria-label="Comparison: struct keeps every member, union shares memory sized to the largest member, enum names one integer constant">
+        <rect class="box p" x="14" y="24" width="228" height="150" rx="14"/>
+        <text x="128" y="50" class="big">struct</text>
+        <text x="128" y="76" class="tiny">holds ALL members</text>
+        <text x="128" y="98" class="tiny">room for every member</text>
+        <text x="128" y="126" class="tiny">a record — a student</text>
+        <text x="128" y="152" class="tiny">Student s;</text>
+
+        <rect class="box a" x="256" y="24" width="228" height="150" rx="14"/>
+        <text x="370" y="50" class="big">union</text>
+        <text x="370" y="76" class="tiny">holds ONE at a time</text>
+        <text x="370" y="98" class="tiny">size of largest member</text>
+        <text x="370" y="126" class="tiny">either-or data</text>
+        <text x="370" y="152" class="tiny">Value v;</text>
+
+        <rect class="box g" x="498" y="24" width="228" height="150" rx="14"/>
+        <text x="612" y="50" class="big">enum</text>
+        <text x="612" y="76" class="tiny">one named constant</text>
+        <text x="612" y="98" class="tiny">like an int</text>
+        <text x="612" y="126" class="tiny">fixed choices (days)</text>
+        <text x="612" y="152" class="tiny">Day d = MON;</text>
+      </svg>
+    </div>
+
+    <table>
+      <tr><th>Feature</th><th><code>struct</code></th><th><code>union</code></th><th><code>enum</code></th></tr>
+      <tr><td>Holds</td><td><b>all</b> members together</td><td><b>one</b> member at a time</td><td><b>one</b> named constant</td></tr>
+      <tr><td>Memory</td><td>room for <b>every</b> member</td><td>size of the <b>largest</b></td><td>like an <code>int</code></td></tr>
+      <tr><td>Use it for</td><td>a record (a student)</td><td>either-or data</td><td>fixed choices (days)</td></tr>
+      <tr><td>Example</td><td><code>Student s;</code></td><td><code>Value v;</code></td><td><code>Day d = MON;</code></td></tr>
+    </table>
+
+    <div class="callout tip"><span class="c-ico">💡</span>
+      <div><b>Choosing rule:</b> most of the time you need a <b>struct</b>. Use <code>enum</code> for a fixed set of
+      choices, and <code>union</code> only when the fields genuinely exclude each other and memory matters.</div>
+    </div>
+
+    <h3>Bug hunt — Part 2</h3>
+    <table>
+      <tr><th>#</th><th>Broken code</th><th>Problem</th><th>Fix</th></tr>
+      <tr><td>1</td><td><code>void raise(Student s) { s.cgpa += 0.1; }</code></td><td>works on a <b>copy</b> — the caller sees nothing</td><td><code>void raise(Student&amp; s)</code></td></tr>
+      <tr><td>2</td><td><code>Student* p = &amp;s; p.roll = 5;</code></td><td><code>p</code> is a pointer — dot does not apply</td><td><code>p-&gt;roll = 5;</code></td></tr>
+      <tr><td>3</td><td><code>enum Color { RED, GREEN }; Color c = 1;</code></td><td>an <b>int cannot be assigned</b> to an enum</td><td><code>Color c = GREEN;</code></td></tr>
+    </table>
+  </div>
+
+  <div class="note-card">
+    <h2><span class="bar"></span>🧠 Rapid Recall — Week 13</h2>
+    <div class="flip-grid">
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q1</span><p>What ends a struct definition?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p><code>};</code> — brace <b>and</b> semicolon. The missing <code>;</code> is the #1 compile error this week.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q2</span><p>Definition vs variable?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p><code>struct Student {…};</code> is a <b>blueprint</b> · <code>Student s1;</code> is a <b>real record</b>.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q3</span><p>Two things you <b>cannot</b> do?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p><code>s1 == s2</code> and <code>cout &lt;&lt; s1</code> — compare and print <b>member by member</b>.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q4</span><p>Read <code>c[i].name</code> aloud?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>In array <code>c</code> → student <code>i</code> → member <code>name</code>. One dot per level.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q5</span><p>Which parameter can change the caller's struct?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p>By <b>reference</b>: <code>Student&amp; s</code>. Plain <code>Student s</code> is a copy.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q6</span><p>What is <code>BLUE</code> in <code>{ RED, GREEN = 5, BLUE }</code>?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p><b>6</b> — counting continues after the hand-set value. The common wrong answer is 2.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q7</span><p>Size of a union with <code>int</code> and <code>double</code>?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p><b>8 bytes</b> — the size of its <b>largest</b> member, not the sum.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><span class="q-label">Q8</span><p><code>p-&gt;roll</code> is the same as?</p><span class="flip-hint">↻ tap</span></div>
+        <div class="flip-face flip-back"><span class="a-label">A</span><p><code>(*p).roll</code> — follow the pointer, then take the member.</p></div>
+      </div></div>
+    </div>
+
+    <ul class="trick-list" style="margin-top:14px;">
+      <li><b>Struct = a card design; variable = a printed card.</b> <span class="mem">Defining it prints nothing.</span></li>
+      <li><b>Dot goes one level deeper.</b> <span class="mem">s → s.dob → s.dob.y.</span></li>
+      <li><b>Arrow = dot after dereference.</b> <span class="mem">p-&gt;roll ≡ (*p).roll.</span></li>
+      <li><b>Enum counts 0, 1, 2…</b> <span class="mem">…and keeps counting after any value you set.</span></li>
+      <li><b>Union = one locker, one item.</b> <span class="mem">Size of the largest · only the last write is valid.</span></li>
+    </ul>
+
+    <div class="callout warn"><span class="c-ico">⚠️</span>
+      <div><b>Quiz 4 is this week</b> (per the course plan). Expect: define/use a struct, spot the missing
+      <code>;</code>, read <code>c[i].name</code>, explain value vs reference, evaluate an enum with a hand-set
+      value, and give the size of a union.</div>
+    </div>
+
+    <p><b>Next:</b> Week 14 — file handling · <b>Related:</b> <a href="cs111l.html" style="color:var(--cyan)">CS111L lab work →</a>
+       · <b>Back:</b> Week 6 — scope &amp; recursion</p>
+  </div>
+
+</section>
+
 <footer class="footer">
-  CS111 · Programming Fundamentals · <b>Weeks 1–6</b> · BS Cyber Security · Fall 2026
+  CS111 · Programming Fundamentals · <b>Weeks 1–6, 13</b> · BS Cyber Security · Fall 2026
 </footer>
 
 <button id="toTop" title="Back to top">↑</button>
@@ -1797,6 +2385,207 @@ cout &lt;&lt; sum;                <span class="cm">// sentinel is NOT added</spa
   });
 
   build(4);
+})();
+
+/* ---------- WEEK 13 · topper finder ---------- */
+(function () {
+  var grid = document.getElementById('w13-top-grid');
+  if (!grid) return;
+  var note = document.getElementById('w13-top-note');
+  var count = document.getElementById('w13-top-count');
+  var dots = document.getElementById('w13-top-dots');
+  var prev = document.getElementById('w13-top-prev');
+  var next = document.getElementById('w13-top-next');
+  var reset = document.getElementById('w13-top-reset');
+
+  var DATA = [[101, 72], [102, 91], [103, 85]];
+  var steps = [
+    { i: 0, best: 0, line: 'int best = 0;',
+      note: '<b>Start:</b> assume the first student is the best — <b>best = 0</b>, so <b>c[0].marks = 72</b>.' },
+    { i: 1, best: 0, line: 'if (c[1].marks > c[0].marks)',
+      note: '<b>i = 1:</b> is <b>c[1].marks (91) > c[0].marks (72)</b>? Yes → <b>best = 1</b>.' },
+    { i: 2, best: 1, line: 'if (c[2].marks > c[1].marks)',
+      note: '<b>i = 2:</b> is <b>c[2].marks (85) > c[1].marks (91)</b>? No → <b>best stays 1</b>.' },
+    { i: 3, best: 1, line: 'cout << c[best].roll;',
+      note: '<b>i = 3:</b> <b>3 &lt; 3</b> is false, so the loop stops. <b>c[1].roll</b> prints <b>102</b> — the topper is Sara.' }
+  ];
+  var idx = 0;
+
+  function render() {
+    var s = steps[idx];
+    grid.innerHTML = '';
+    DATA.forEach(function (row, k) {
+      var box = document.createElement('div');
+      box.className = 'mem-box' + (k === s.best && idx > 0 ? ' changed' : '');
+      var h = document.createElement('h5');
+      h.textContent = 'c[' + k + '] · roll ' + row[0];
+      var v = document.createElement('div');
+      v.className = 'mem-val';
+      v.textContent = row[1];
+      var small = document.createElement('small');
+      small.textContent = k === s.i ? 'being compared now' :
+        (k === s.best && idx > 0 ? 'current best' : 'marks');
+      box.appendChild(h); box.appendChild(v); box.appendChild(small);
+      grid.appendChild(box);
+    });
+    var code = document.createElement('div');
+    code.className = 'demo-note';
+    code.style.fontFamily = 'ui-monospace, Consolas, monospace';
+    code.style.fontSize = '0.82rem';
+    code.textContent = s.line;
+    grid.appendChild(code);
+    note.innerHTML = s.note;
+    count.textContent = 'Step ' + (idx + 1) + ' / ' + steps.length;
+    prev.disabled = idx === 0;
+    next.disabled = idx === steps.length - 1;
+    [].forEach.call(dots.children, function (d, i2) { d.classList.toggle('on', i2 <= idx); });
+  }
+
+  steps.forEach(function (_, i) {
+    var d = document.createElement('span');
+    d.className = 'demo-dot';
+    if (i === 0) d.classList.add('on');
+    dots.appendChild(d);
+  });
+
+  prev.addEventListener('click', function () { if (idx > 0) { idx--; render(); } });
+  next.addEventListener('click', function () { if (idx < steps.length - 1) { idx++; render(); } });
+  reset.addEventListener('click', function () { idx = 0; render(); });
+  render();
+})();
+
+/* ---------- WEEK 13 · enum traffic light ---------- */
+(function () {
+  var box = document.getElementById('w13-tl-val');
+  if (!box) return;
+  var out = document.getElementById('w13-tl-out');
+  var code = document.getElementById('w13-tl-code');
+  var note = document.getElementById('w13-tl-note');
+
+  var N = ['RED', 'YELLOW', 'GREEN'];
+  var SAY = ['Stop', 'Wait', 'Go'];
+  var CASES = ['RED', 'YELLOW', 'GREEN'];
+
+  function draw(k, msg) {
+    box.textContent = k;
+    out.textContent = SAY[k];
+    var lines = ['enum Light { RED, YELLOW, GREEN };',
+                 'Light light = ' + N[k] + ';',
+                 'switch (light) {'];
+    CASES.forEach(function (c, i) {
+      lines.push((i === k ? '▸ ' : '  ') + 'case ' + c + ': cout << "' + SAY[i] + '"; break;');
+    });
+    lines.push('}');
+    code.innerHTML = '';
+    lines.forEach(function (t) {
+      var d = document.createElement('div');
+      d.textContent = t;
+      if (t.slice(0, 1) === '▸') d.style.color = 'var(--green)';
+      code.appendChild(d);
+    });
+    var say = document.getElementById('w13-tl-say');
+    if (say) say.textContent = 'case ' + N[k] + ' \u2192 "' + SAY[k] + '"';
+    note.innerHTML = msg;
+  }
+
+  function pick(k) {
+    return function () {
+      draw(k, 'light = <b>' + N[k] + '</b> → the switch matches <b>case ' + N[k] +
+               '</b> → prints <b>"' + SAY[k] + '"</b>.');
+    };
+  }
+
+  document.getElementById('w13-tl-red').addEventListener('click', pick(0));
+  document.getElementById('w13-tl-yellow').addEventListener('click', pick(1));
+  document.getElementById('w13-tl-green').addEventListener('click', pick(2));
+  document.getElementById('w13-tl-cout').addEventListener('click', function () {
+    var k = parseInt(box.textContent, 10);
+    note.innerHTML = '<b>cout &lt;&lt; light</b> prints <b>' + k +
+                     '</b>, not "' + N[k] + '". Inside, an enum is just an <b>int</b>.';
+  });
+  draw(0, 'Press a light colour and watch which <b>case</b> runs.');
+})();
+
+/* ---------- WEEK 13 · struct vs union ---------- */
+(function () {
+  var stage = document.getElementById('w13-un-stage');
+  if (!stage) return;
+  var note = document.getElementById('w13-un-note');
+
+  var M = [['i', '65', 'int'], ['c', "'Z'", 'char'], ['f', '2.5', 'float']];
+  var s = {}, active = null;
+
+  function reset() {
+    s = { i: '?', c: '?', f: '?' };
+    active = null;
+    render('Write a member, then another. Compare what the <b>struct</b> and the <b>union</b> remember.');
+  }
+
+  function render(msg) {
+    stage.innerHTML = '';
+    var wrap = document.createElement('div');
+
+    var l1 = document.createElement('div');
+    l1.className = 'demo-count';
+    l1.style.margin = '4px 0 6px';
+    l1.innerHTML = '<b>struct Data s;</b> — a room for EVERY member';
+    wrap.appendChild(l1);
+
+    var rowS = document.createElement('div');
+    rowS.className = 'demo-btns';
+    rowS.style.marginBottom = '12px';
+    M.forEach(function (m) {
+      var b = document.createElement('div');
+      b.className = 'mem-box';
+      b.style.flex = '1';
+      b.style.minWidth = '92px';
+      if (active === m[0]) b.classList.add('changed');
+      b.innerHTML = '<h5>s.' + m[0] + ' (' + m[2] + ')</h5><div class="mem-val">' + s[m[0]] + '</div>';
+      rowS.appendChild(b);
+    });
+    wrap.appendChild(rowS);
+
+    var l2 = document.createElement('div');
+    l2.className = 'demo-count';
+    l2.style.margin = '4px 0 6px';
+    l2.innerHTML = '<b>union Data u;</b> — ONE shared room · 4 bytes (largest member)';
+    wrap.appendChild(l2);
+
+    var rowU = document.createElement('div');
+    rowU.className = 'demo-btns';
+    M.forEach(function (m) {
+      var b = document.createElement('div');
+      b.className = 'mem-box';
+      b.style.flex = '1';
+      b.style.minWidth = '92px';
+      var valid = active === m[0];
+      if (!valid) b.style.opacity = '0.45';
+      b.innerHTML = '<h5>u.' + m[0] + ' (' + m[2] + ')</h5><div class="mem-val" style="font-size:1.15rem">' +
+        (valid ? s[m[0]] : (active ? '✘ invalid' : '?')) + '</div>';
+      rowU.appendChild(b);
+    });
+    wrap.appendChild(rowU);
+
+    stage.appendChild(wrap);
+    note.innerHTML = msg;
+  }
+
+  function write(k) {
+    var m = M.filter(function (x) { return x[0] === k; })[0];
+    var replaced = active && active !== k;
+    s[k] = m[1];
+    active = k;
+    render((replaced
+      ? 'Struct keeps <b>every</b> member ✔ — but <b>u.' + k + ' = ' + s[k] +
+        '</b> overwrote the previous union member, so <b>only u.' + k + ' is valid</b> now.'
+      : 'Both now hold <b>' + k + ' = ' + s[k] + '</b>. Write another member and watch the union lose this one.'));
+  }
+
+  document.getElementById('w13-un-i').addEventListener('click', function () { write('i'); });
+  document.getElementById('w13-un-c').addEventListener('click', function () { write('c'); });
+  document.getElementById('w13-un-f').addEventListener('click', function () { write('f'); });
+  document.getElementById('w13-un-reset').addEventListener('click', reset);
+  reset();
 })();
 </script>
 </body>
