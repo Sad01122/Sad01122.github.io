@@ -1,0 +1,2196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PhishingGuard — Project Presentation</title>
+<style>
+:root{
+  --navy:#0b2239; --navy2:#133a56; --teal:#0e9f9f; --teald:#0a6f73; --teall:#e6f5f5;
+  --ink:#1b2a38; --gray:#5b6b7b; --mid:#8a99a8; --line:#d9e3ea; --card:#f5f8fa;
+  --white:#fff; --pale:#eef4f7; --green:#2e8b5f; --greenbg:#e7f5ed; --amber:#b9760c;
+  --amberbg:#fdf3df; --red:#c03a3a; --redbg:#fbecec; --sky:#a9c1d4;
+  --codebg:#071722; --codeink:#e6f1f6; --codedim:#5b8096;
+  --mono:"Cascadia Mono",Consolas,"SFMono-Regular",monospace;
+  --sans:"Segoe UI","Segoe UI Variable Text",system-ui,-apple-system,sans-serif;
+  --semi:"Segoe UI Semibold","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#06101a;color:#e9f1f7;font-family:var(--sans);overflow:hidden}
+button{font-family:inherit}
+kbd{font:600 10px var(--mono);background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-bottom-width:2px;border-radius:4px;padding:1px 5px;color:#dbeaf3}
+
+/* ================= stage / deck ================= */
+#stage{position:fixed;inset:0 0 58px 0;overflow:hidden;
+  background:radial-gradient(1000px 620px at 50% 42%,#12324c 0%,#0a1b2a 56%,#060f18 100%)}
+#deck{width:1280px;height:720px;position:absolute;left:50%;top:50%;transform-origin:center center;
+  transform:translate(-50%,-50%) scale(1);
+  box-shadow:0 30px 90px rgba(0,0,0,.58),0 0 0 1px rgba(255,255,255,.07);border-radius:2px;overflow:hidden;background:#fff}
+.slide{position:absolute;inset:0;background:#fff;color:var(--ink);overflow:hidden;
+  opacity:0;visibility:hidden;transform:translateX(22px) scale(.997);
+  transition:opacity .34s ease,transform .48s cubic-bezier(.2,.8,.2,1),visibility .34s;
+  font-family:var(--sans);font-size:16px;line-height:1.35;text-align:left}
+.slide.active{opacity:1;visibility:visible;transform:none;z-index:2}
+.slide.dark{background:var(--navy);color:#fff}
+.notes{display:none}
+body.still *,body.still *::before,body.still *::after{animation:none!important;transition:none!important}
+
+/* build reveals */
+[data-at]{opacity:0;visibility:hidden;transform:translateY(12px);
+  transition:opacity .42s ease,transform .52s cubic-bezier(.2,.8,.2,1),visibility .42s}
+[data-at].on{opacity:1;visibility:visible;transform:none}
+.pop[data-at]{transform:translateY(9px) scale(.965)}
+.pop[data-at].on{transform:none}
+
+/* ================= slide chrome ================= */
+.s-top{position:absolute;left:0;right:0;top:0;height:24px;z-index:4}
+.s-top::before{content:"";position:absolute;left:0;right:0;top:0;height:20px;background:var(--navy)}
+.s-top::after{content:"";position:absolute;left:0;right:0;top:19px;height:4px;
+  background:linear-gradient(90deg,var(--teal),#2fc6b7 45%,var(--teal))}
+.shead{position:absolute;left:72px;right:122px;top:37px;z-index:3}
+.eyebrow{font-size:11.6px;font-weight:700;letter-spacing:.21em;text-transform:uppercase;color:var(--teal);line-height:1.3}
+.eyebrow .cd{display:inline-block;margin-left:8px;padding:1px 7px;border:1px solid rgba(14,159,159,.38);border-radius:99px;
+  background:var(--teall);color:var(--teald);letter-spacing:.12em;font-size:9.5px;vertical-align:1px}
+.shead h1{margin:5px 0 0;font:600 37px/1.06 var(--semi);color:var(--navy);letter-spacing:-.012em}
+.lede{margin:8px 0 0;font-size:15px;line-height:1.35;color:var(--gray)}
+.lede b{color:var(--teald);font-weight:600}
+.slogo{position:absolute;right:51px;top:32px;width:43px;height:43px;z-index:3;border-radius:50%;
+  box-shadow:0 4px 12px rgba(11,34,57,.18),0 0 0 1px rgba(14,159,159,.25)}
+.sfoot{position:absolute;left:72px;right:72px;bottom:13px;height:31px;z-index:3;
+  border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;
+  padding-bottom:2px;font-size:11px;color:var(--mid);letter-spacing:.01em}
+.content::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(760px 380px at 100% 0,rgba(14,159,159,.075),transparent 66%),
+             radial-gradient(540px 360px at 0 100%,rgba(19,58,86,.045),transparent 72%)}
+.abs{position:absolute}
+
+/* ================= shared pieces ================= */
+.card{background:var(--card);border:1px solid var(--line);border-radius:11px;position:relative}
+.card.white{background:#fff}
+.card .bar{position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--teal);border-radius:11px 0 0 11px}
+.chip{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:700;border-radius:99px;white-space:nowrap}
+.icon{width:1em;height:1em;display:inline-block;vertical-align:-.12em;flex:none}
+.bullets{list-style:none;margin:0;padding:0}
+.bullets li{position:relative;padding-left:24px;line-height:1.42;color:var(--gray)}
+.bullets li::before{content:"";position:absolute;left:6px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.bullets li b{color:var(--navy);font-weight:600}
+.bullets.green li::before{background:var(--green)}
+.bullets.red li::before{background:var(--red)}
+.bullets.check li::before{content:"✓";background:none;color:var(--green);font-weight:700;left:0;top:0;width:auto;height:auto;font-size:13px;line-height:1.4}
+
+/* code panels */
+.codewrap{background:var(--codebg);border:1px solid rgba(126,180,200,.16);border-radius:12px;overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:0 14px 32px rgba(7,23,34,.2);position:relative;min-width:0}
+.codehead{display:flex;align-items:center;gap:8px;padding:0 13px;height:31px;flex:none;
+  border-bottom:1px solid rgba(126,180,200,.12);background:rgba(255,255,255,.035);font-size:10.5px;color:#86a8ba}
+.dots{display:flex;gap:5px;margin-right:4px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#274452}
+.dots i:nth-child(1){background:#ef7b7b}.dots i:nth-child(2){background:#e8b44a}.dots i:nth-child(3){background:#5cc08a}
+.fname{font:600 10.5px var(--mono);color:#d5e8f0;white-space:nowrap}
+.lrange{color:#6c90a4;font-family:var(--mono);white-space:nowrap}
+.lrange b{color:#a9cad9;font-weight:600}
+.cbadge{margin-left:auto;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:#f0bd6a;
+  border:1px solid rgba(232,180,74,.35);border-radius:4px;padding:1px 5px;line-height:1.35;white-space:nowrap}
+pre.code{margin:0;padding:8px 0;font:12px/1.55 var(--mono);color:var(--codeink);overflow:hidden;flex:1}
+.cl{display:flex;gap:10px;padding:0 14px 0 10px;white-space:pre;position:relative;
+  transition:background .3s,opacity .3s,box-shadow .3s;min-height:1.55em}
+.cl .no{width:26px;flex:none;text-align:right;color:#4f7489;user-select:none;font-size:.9em;line-height:inherit}
+.cl .tx{white-space:pre}
+.codebox[data-nums] .cl .no{width:40px}
+.cl.hl{background:linear-gradient(90deg,rgba(47,198,183,.2),rgba(47,198,183,.035));
+  box-shadow:inset 3px 0 0 #3ad6c7}
+.cl.hl .no{color:#8fe9df}
+.codebox.focus .cl:not(.hl){opacity:.34}
+.k{color:#82aaff}.t{color:#7dcfff}.f{color:#ffcb6b}.s{color:#a5e075}.n{color:#ff9e64}
+.c{color:#5f8499;font-style:italic}.p{color:#c792ea}.o{color:#89ddff}
+pre.code.sm{font-size:11.4px;line-height:1.58}
+pre.code.xs{font-size:10.8px;line-height:1.55}
+
+/* small code (light / mini) */
+.minicode{background:#0b2434;border:1px solid rgba(126,180,200,.18);border-radius:8px;padding:6px 10px;
+  font:11px/1.62 var(--mono);color:#d9e9f1;overflow:hidden}
+.minicode .cl{padding:0 6px;gap:8px;min-height:1.62em}
+.minicode .cl .no{width:22px;color:#5f8499;font-size:9px}
+.minicode .cl.hl{background:rgba(47,198,183,.18);box-shadow:inset 2px 0 0 #3ad6c7}
+.lightcode{font-family:var(--mono);font-size:12px;color:var(--ink)}
+
+/* rule cards (S10) */
+.rulecard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 10px 8px;position:relative;
+  transition:border-color .3s,box-shadow .35s,transform .35s,background .3s;min-width:0;overflow:hidden}
+.rulecard::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--line);transition:background .3s}
+.rulecard .rno{font:700 9.5px var(--mono);letter-spacing:.08em;color:var(--mid)}
+.rulecard .rpts{position:absolute;right:9px;top:8px;font:700 10.5px var(--mono);color:var(--mid);
+  border:1px solid var(--line);border-radius:99px;padding:1px 6px;background:var(--card);transition:.3s}
+.rulecard h4{margin:4px 0 3px;font:600 12.6px/1.16 var(--semi);color:var(--navy);letter-spacing:-.005em}
+.rulecard p{margin:0;font-size:10.1px;line-height:1.34;color:var(--gray)}
+.rulecard .rstat{position:absolute;left:10px;bottom:7px;font:700 8.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mid);opacity:.75}
+.rulecard.hit{border-color:rgba(185,118,12,.38);background:#fffdf7}
+.rulecard.hit::before{background:var(--amber)}
+.rulecard.hit .rpts{color:#8a5400;border-color:rgba(185,118,12,.32);background:var(--amberbg)}
+.rulecard.hit .rstat{color:#9a6209}
+.rulecard.cur{border-color:var(--teal);box-shadow:0 10px 24px rgba(10,111,115,.18),0 0 0 2px rgba(14,159,159,.13);transform:translateY(-3px)}
+.rulecard.cur::before{background:var(--teal)}
+.rulecard.cur .rno{color:var(--teald)}
+.rulecard.cur .rstat{color:var(--teald);opacity:1}
+
+/* generic category chips */
+.cat{display:inline-flex;align-items:center;gap:5px;font-weight:700;border-radius:99px;padding:4px 11px;font-size:11px;letter-spacing:.02em;white-space:nowrap}
+.cat.safe{color:var(--green);background:var(--greenbg);border:1px solid #cfe8d9}
+.cat.susp{color:#9a6209;background:var(--amberbg);border:1px solid #f0dfbe}
+.cat.phish{color:var(--red);background:var(--redbg);border:1px solid #f0d2d2}
+.cat.off{color:var(--mid);background:var(--pale);border:1px solid var(--line)}
+
+/* ================= HUD ================= */
+#hud{position:fixed;left:0;right:0;bottom:0;height:58px;z-index:50;display:flex;align-items:center;gap:18px;
+  padding:0 22px;background:rgba(7,18,28,.95);border-top:1px solid rgba(126,180,200,.16);
+  box-shadow:0 -10px 30px rgba(0,0,0,.28);backdrop-filter:blur(10px);color:#a9c3d3;font-size:12px}
+#brand{display:flex;align-items:center;gap:9px;font-weight:600;color:#eaf5fa;white-space:nowrap}
+#brand img{width:25px;height:25px;border-radius:50%}
+#brand span{color:var(--teal)}
+#hint{flex:1;text-align:center;color:#86a6b9;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#nav{display:flex;align-items:center;gap:7px;flex:none}
+#nav button,#hud .hbtn{height:32px;border-radius:8px;border:1px solid rgba(126,180,200,.22);background:rgba(255,255,255,.045);
+  color:#dcecf4;font:600 12px var(--sans);cursor:pointer;padding:0 11px;transition:.18s;display:inline-flex;align-items:center;gap:5px}
+#nav button:hover,#hud .hbtn:hover{background:rgba(47,198,183,.15);border-color:rgba(47,198,183,.45);color:#fff}
+#prev,#next{width:34px;padding:0!important;font-size:15px!important;justify-content:center}
+#pageno{font:600 11.5px var(--mono);color:#bfd7e3;min-width:66px;text-align:center;letter-spacing:.03em}
+#stepno{font:600 10.5px var(--mono);color:#8fb3c4;border:1px solid rgba(126,180,200,.18);border-radius:99px;padding:3px 9px;white-space:nowrap}
+#stepno b{color:#5fe0d2;font-weight:700}
+#bar{position:fixed;left:0;right:0;bottom:56px;height:3px;background:rgba(255,255,255,.07);z-index:51}
+#bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#57e2d3);transform-origin:left center;transition:transform .35s ease}
+.hbtn.on{background:rgba(47,198,183,.2)!important;border-color:rgba(47,198,183,.55)!important;color:#fff!important}
+
+/* notes drawer */
+#notes{position:fixed;right:18px;bottom:72px;width:390px;max-height:56vh;z-index:60;display:flex;flex-direction:column;
+  background:rgba(8,24,36,.97);border:1px solid rgba(126,180,200,.24);border-radius:14px;
+  box-shadow:0 22px 60px rgba(0,0,0,.5);padding:15px 17px 14px;opacity:0;visibility:hidden;transform:translateY(10px);
+  transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1),visibility .25s;color:#cfdfe8}
+#notes.open{opacity:1;visibility:visible;transform:none}
+#notes .nk{font:700 9.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#4fd5c7}
+#notes h4{margin:5px 0 8px;font:600 17px/1.25 var(--semi);color:#fff}
+#notes .nb{font-size:12.6px;line-height:1.6;color:#b9d0dd;overflow:auto;padding-right:4px}
+#notes .nb::-webkit-scrollbar{width:6px}#notes .nb::-webkit-scrollbar-thumb{background:#234455;border-radius:6px}
+#notes .nfoot{margin-top:10px;padding-top:8px;border-top:1px solid rgba(126,180,200,.14);font-size:10.5px;color:#789aad;display:flex;justify-content:space-between}
+
+/* overview overlay */
+#overview{position:fixed;inset:0;z-index:70;background:rgba(4,12,20,.86);backdrop-filter:blur(9px);
+  display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+#overview.open{opacity:1;visibility:visible}
+#overview header{display:flex;align-items:center;justify-content:space-between;padding:20px 28px 12px;color:#dfeef6}
+#overview header h3{margin:0;font:600 18px var(--semi)}
+#overview header p{margin:0;font-size:12px;color:#8fb0c2}
+#ovgrid{flex:1;overflow:auto;padding:6px 28px 28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-content:start}
+.ovcard{text-align:left;background:rgba(255,255,255,.055);border:1px solid rgba(126,180,200,.18);border-radius:11px;
+  padding:11px 13px 10px;color:#dcecf4;cursor:pointer;transition:.18s;font-family:var(--sans);position:relative;min-height:86px;appearance:none}
+.ovcard:hover{background:rgba(47,198,183,.14);border-color:rgba(47,198,183,.5);transform:translateY(-2px)}
+.ovcard.cur{border-color:#3ad6c7;background:rgba(47,198,183,.14);box-shadow:0 0 0 1px rgba(58,214,199,.35)}
+.ovcard .on{font:700 10px var(--mono);color:#4fd5c7;letter-spacing:.08em}
+.ovcard .ot{font:600 13.5px/1.25 var(--semi);color:#fff;margin:4px 0 5px}
+.ovcard .os{font-size:10.5px;color:#89a9bc;line-height:1.3}
+.ovcard .ob{position:absolute;right:10px;top:9px;font:700 8px var(--mono);letter-spacing:.08em;color:#f0bd6a;border:1px solid rgba(232,180,74,.4);border-radius:4px;padding:1px 5px}
+#overview .ovclose{height:32px;border-radius:8px;border:1px solid rgba(126,180,200,.3);background:rgba(255,255,255,.06);color:#e7f3f9;padding:0 12px;cursor:pointer;font-weight:600}
+#toast{position:fixed;left:50%;bottom:76px;transform:translate(-50%,10px);z-index:80;background:rgba(8,24,36,.95);
+  border:1px solid rgba(126,180,200,.28);color:#dfeef6;font-size:12px;border-radius:9px;padding:8px 13px;
+  opacity:0;visibility:hidden;transition:.25s;pointer-events:none;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+#toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* ================= S1 cover / S17 thanks ================= */
+.cover{background:radial-gradient(820px 520px at 82% 44%,rgba(14,159,159,.16),transparent 65%),
+  linear-gradient(120deg,#0a2035 0%,#0b2239 48%,#0c2942 100%)}
+.cover::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:48px 48px;-webkit-mask-image:radial-gradient(720px 560px at 72% 48%,#000 20%,transparent 82%);mask-image:radial-gradient(720px 560px at 72% 48%,#000 20%,transparent 82%)}
+.edgebar{position:absolute;left:0;top:0;bottom:0;width:10px;background:linear-gradient(180deg,#19b3ae,var(--teal) 55%,#0a6f73);z-index:3}
+.hexdeco{position:absolute;pointer-events:none;overflow:visible}
+.hexdeco .hx{fill:none;stroke:#1d4a66;stroke-width:2}
+.hexdeco .hx2{fill:rgba(14,159,159,.06);stroke:rgba(47,198,183,.38);stroke-width:1.6;stroke-dasharray:7 9;animation:dashspin 30s linear infinite;transform-origin:center}
+@keyframes dashspin{to{stroke-dashoffset:-320}}
+.cover-copy{position:absolute;left:82px;top:55px;width:760px;z-index:5}
+.cover .uni{font:700 18.5px/1.2 var(--sans);letter-spacing:.15em;color:#fff}
+.cover .campus{font-size:13.5px;letter-spacing:.07em;color:var(--sky);margin-top:5px}
+.cover .rule{width:72px;height:4px;background:var(--teal);border-radius:2px;margin:30px 0 18px}
+.cover .kicker{font:700 13px/1.2 var(--sans);letter-spacing:.2em;color:#25bdb7}
+.cover h1{margin:11px 0 0;font:600 77px/1.02 var(--semi);letter-spacing:-.018em;color:#fff;text-shadow:0 5px 26px rgba(0,0,0,.25)}
+.cover .sub{margin-top:13px;font-size:23px;line-height:1.25;color:#c7d6e3}
+.cover .tag{margin-top:9px;font-size:14.5px;color:var(--sky);letter-spacing:.01em}
+.cover .by{margin-top:58px;font:700 11.5px/1 var(--sans);letter-spacing:.2em;color:#25bdb7}
+.cover .names{margin-top:10px;font-size:14.5px;font-weight:700;color:#fff;letter-spacing:.01em}
+.cover .names i{font-style:normal;color:#25bdb7;padding:0 4px}
+.cover .hair{width:690px;height:1px;background:rgba(255,255,255,.16);margin:17px 0 12px}
+.cover .meta{font-size:12.5px;line-height:1.6;color:var(--sky)}
+.cover-art{position:absolute;left:835px;top:51px;width:430px;height:620px;z-index:5}
+.tile{position:absolute;left:94px;top:100px;width:292px;height:292px;background:#fff;border-radius:27px;display:grid;place-items:center;
+  box-shadow:0 28px 70px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.16);animation:floaty 6s ease-in-out infinite;z-index:3}
+.tile img{width:247px;height:247px;object-fit:contain;display:block}
+.orbit{position:absolute;left:35px;top:41px;width:410px;height:410px;border-radius:50%;border:1px dashed rgba(47,198,183,.35);animation:spin 50s linear infinite;z-index:2}
+.orbit::before,.orbit::after{content:"";position:absolute;border-radius:50%}
+.orbit::before{width:9px;height:9px;background:#3ad6c7;top:36px;left:74px;box-shadow:0 0 16px #3ad6c7}
+.orbit::after{width:6px;height:6px;background:#f0bd6a;bottom:46px;right:52px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.cover-chips{position:absolute;left:934px;top:470px;width:292px;display:flex;justify-content:center;gap:10px;z-index:5}
+.cover-chips .chip{height:34px;padding:0 16px;font-size:11.5px}
+.cover-cap{position:absolute;left:909px;top:526px;width:342px;text-align:center;color:var(--sky);font-size:12.5px;line-height:1.4;z-index:5}
+.fcode{position:absolute;z-index:6;font:600 11px/1.35 var(--mono);padding:6px 10px;border-radius:8px;
+  background:rgba(7,24,38,.86);border:1px solid rgba(47,198,183,.36);color:#8fe9df;white-space:nowrap;
+  box-shadow:0 10px 26px rgba(0,0,0,.32);animation:floaty 5.2s ease-in-out infinite;backdrop-filter:blur(4px)}
+.fcode.a{left:0;top:6px;animation-delay:-1.3s}
+.fcode.b{right:-12px;top:88px;border-color:rgba(232,180,74,.4);color:#ffd28a;animation-delay:-2.8s}
+.fcode.c{left:-18px;top:318px;border-color:rgba(240,113,113,.4);color:#ffb1b1;animation-delay:-3.9s}
+.fcode.d{right:-6px;top:392px;animation-delay:-.7s}
+.fcode.e{left:6px;top:580px;border-color:rgba(167,139,250,.4);color:#d7c7ff;animation-delay:-2.1s}
+.thanks .t-copy{position:absolute;left:82px;top:120px;width:770px;z-index:5}
+.thanks .kicker{font:700 12px/1 var(--sans);letter-spacing:.24em;color:#25bdb7}
+.thanks h1{margin:10px 0 0;font:600 67px/1.02 var(--semi);letter-spacing:-.015em;color:#fff}
+.thanks .qa{margin-top:15px;font:600 29px/1.15 var(--semi);color:#25bdb7}
+.thanks .qsub{margin-top:13px;font-size:16px;color:var(--sky)}
+.thanks .rule{width:72px;height:4px;border-radius:2px;background:var(--teal);margin:28px 0 17px}
+.thanks .lab{font:700 11.5px/1 var(--sans);letter-spacing:.2em;color:#25bdb7}
+.thanks .names{margin-top:10px;font-size:14.5px;font-weight:700;color:#fff}
+.thanks .names i{font-style:normal;color:#25bdb7;padding:0 4px}
+.thanks .meta{margin-top:14px;font-size:12.5px;line-height:1.65;color:var(--sky)}
+.thanks .topics{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px;max-width:640px}
+.thanks .topics span{font:600 10.5px var(--mono);color:#cfe6ee;background:rgba(255,255,255,.055);border:1px solid rgba(126,180,200,.26);
+  padding:5px 10px;border-radius:99px;transition:.2s}
+.thanks .topics span:hover{background:rgba(47,198,183,.16);border-color:rgba(47,198,183,.5)}
+.thanks .tile{left:0;top:60px;width:240px;height:240px;border-radius:24px}
+.thanks .tile img{width:203px;height:203px}
+.thanks-art{position:absolute;left:923px;top:140px;width:300px;height:520px;z-index:5;text-align:center}
+.thanks{background:radial-gradient(820px 520px at 82% 46%,rgba(14,159,159,.15),transparent 65%),linear-gradient(120deg,#0a2035 0%,#0b2239 48%,#0c2942 100%)}
+.thanks::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:48px 48px;-webkit-mask-image:radial-gradient(700px 560px at 82% 48%,#000 20%,transparent 82%);mask-image:radial-gradient(700px 560px at 82% 48%,#000 20%,transparent 82%)}
+.thanks-art .fcode.a{left:-168px;top:16px}
+.thanks-art .fcode.b{left:104px;top:4px;border-color:rgba(232,180,74,.4);color:#ffd28a}
+.thanks-art .fcode.c{left:-190px;top:268px;border-color:rgba(240,113,113,.4);color:#ffb1b1}
+.thanks-art .fcode.d{right:-74px;top:296px}
+.thanks-art .fcode.e{left:-142px;top:392px;border-color:rgba(167,139,250,.4);color:#d7c7ff}
+.thanks .topics{max-width:690px}
+.thanks-cap{position:absolute;left:0;top:314px;width:240px;text-align:center}
+.thanks-cap b{display:block;font:600 22px var(--semi);color:#fff}
+.thanks-cap span{display:block;margin-top:5px;font-size:11.5px;color:var(--sky)}
+
+/* ================= S3 introduction ================= */
+.s3-lead{left:72px;top:144px;width:575px;font:600 27px/1.17 var(--semi);color:var(--navy);letter-spacing:-.008em}
+.s3-bullets{left:72px;top:262px;width:570px;display:flex;flex-direction:column;gap:16px;font-size:16px}
+.s3-bullets li{padding-left:25px;line-height:1.46}
+.s3-quote{left:72px;top:557px;width:575px;font-size:14.5px;line-height:1.4;color:var(--teald);font-style:italic}
+.analyzer{left:676px;top:140px;width:532px;height:486px;background:var(--card);border:1px solid var(--line);border-radius:13px;
+  box-shadow:0 16px 36px rgba(11,34,57,.09);overflow:hidden}
+.an-head{height:48px;background:linear-gradient(90deg,var(--navy),#123a56);display:flex;align-items:center;padding:0 20px;gap:6px}
+.an-head b{font:700 11px var(--sans);letter-spacing:.19em;color:#fff;margin-right:auto}
+.an-head i{width:8px;height:8px;border-radius:50%;background:#e06c6c}.an-head i:nth-of-type(2){background:#e8b44a}.an-head i:nth-of-type(3){background:#5cc08a}
+.an-body{padding:12px 21px 13px;height:438px;display:flex;flex-direction:column}
+.an-lab{font:700 9px var(--sans);letter-spacing:.17em;color:var(--mid);text-transform:uppercase;margin-bottom:5px}
+.urlbox{background:#0f2638;border-radius:8px;padding:9px 12px;font:12.2px/1.35 var(--mono);color:#fff;white-space:nowrap;overflow:hidden;position:relative}
+.urlbox .u-sch{color:#f0bd6a}.urlbox .u-fake{color:#f39a9a}.urlbox .u-at{color:#ff6b6b;background:rgba(240,113,113,.22);border-radius:3px;padding:0 2px;font-weight:700}
+.urlbox .u-host{color:#63e3d6;background:rgba(47,198,183,.16);border-radius:3px;padding:0 2px;font-weight:700;box-shadow:0 0 0 1px rgba(47,198,183,.3)}
+.urlbox.on{animation:none}
+#s3[data-step="2"] .urlbox .u-host,#s3[data-step="3"] .urlbox .u-host,#s3[data-step="4"] .urlbox .u-host,#s3[data-step="5"] .urlbox .u-host,#s3[data-step="6"] .urlbox .u-host{animation:pulseHost 1.1s ease 2}
+@keyframes pulseHost{0%,100%{box-shadow:0 0 0 1px rgba(47,198,183,.3)}50%{box-shadow:0 0 0 4px rgba(47,198,183,.24)}}
+.hostread{height:22px;display:flex;align-items:center;gap:6px;font-size:11.3px;color:var(--gray);margin-top:4px}
+.hostread b{font:600 11.6px var(--mono);color:var(--red);background:var(--redbg);border-radius:4px;padding:1px 6px}
+.an-score{display:flex;align-items:center;gap:11px;height:82px;margin-top:1px}
+.an-num{width:87px;text-align:center;flex:none}
+.an-num .big{font:600 62px/1 var(--semi);color:var(--amber);letter-spacing:-.02em;display:block;margin-top:2px}
+.an-score .cat{font-size:13px;padding:5px 14px}
+.an-note{font-size:12.2px;line-height:1.38;color:var(--gray);max-width:190px}
+.an-rule{height:1px;background:var(--line);margin:3px 0 8px}
+.why-row{display:flex;gap:9px;align-items:flex-start;height:29px;font-size:12.4px;line-height:1.3;color:var(--ink)}
+.why-row b{flex:none;width:31px;font:700 12px var(--mono);color:var(--amber)}
+.why-row span{flex:1}
+.an-red{margin-top:6px;font-size:12.2px;font-weight:700;line-height:1.32;color:var(--red)}
+.an-code{margin-top:auto;padding-top:7px}
+.an-code .minicode{padding:5px 10px}
+.an-code .minicode .cl{font-size:10.5px}
+
+/* ================= S4 problem ================= */
+.pcards{position:absolute;left:72px;top:190px;width:1136px;display:grid;grid-template-columns:repeat(3,1fr);gap:37px}
+.pcard{height:194px;padding:17px 20px 14px 27px;overflow:hidden}
+.pcard .bar{width:7px;border-radius:0}
+.pcard .pn{font:700 12px var(--sans);letter-spacing:.14em;color:var(--teal)}
+.pcard h3{margin:6px 0 0;font:600 18px/1.2 var(--semi);color:var(--navy)}
+.pcard p{margin:8px 0 0;font-size:13.2px;line-height:1.45;color:var(--gray);max-width:292px}
+.pcard .picon{position:absolute;right:16px;top:14px;width:38px;height:38px;border-radius:11px;background:var(--teall);display:grid;place-items:center;color:var(--teald)}
+.pcard .picon svg{width:21px;height:21px}
+.trick{position:absolute;left:72px;top:411px;width:1136px;height:190px;background:var(--redbg);border:1px solid #f0d2d2;border-radius:11px;overflow:hidden}
+.trick .tbar{position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--red)}
+.trick-lab{position:absolute;left:31px;top:16px;font:700 10px var(--sans);letter-spacing:.17em;color:var(--red)}
+.trick-url{position:absolute;left:30px;top:40px;display:flex;align-items:baseline;font:26px/1.3 var(--mono);white-space:nowrap;letter-spacing:-.01em}
+.trick-url span{transition:opacity .4s,color .4s,background .4s}
+.trick-url .scheme{color:#9a6209}
+.trick-url .fake{color:#a14d4d}
+.trick-url .at{color:#fff;background:var(--red);border-radius:4px;padding:1px 4px;margin:0 1px;font-weight:700;box-shadow:0 3px 8px rgba(192,58,58,.3)}
+.trick-url .host{color:var(--red);background:rgba(192,58,58,.1);border-radius:4px;padding:1px 5px;font-weight:700;transition:all .45s}
+#s4[data-step="4"] .trick-url .host{opacity:.28;background:transparent}
+#s4[data-step="5"] .trick-url .host,#s4[data-step="6"] .trick-url .host{opacity:1;background:rgba(192,58,58,.16);box-shadow:0 0 0 2px rgba(192,58,58,.34);animation:pulseRed 1s ease 2}
+@keyframes pulseRed{50%{box-shadow:0 0 0 5px rgba(192,58,58,.18)}}
+.trick-ann{position:absolute;left:30px;top:84px;width:555px;display:grid;grid-template-columns:103px 160px 250px;font-size:10.5px;line-height:1.25}
+.trick-ann .a1{grid-column:1 / span 2;text-align:center;color:#a14d4d}
+.trick-ann .a2{grid-column:3 / 4;text-align:left;padding-left:10px;color:var(--red);font-weight:700;position:relative;white-space:nowrap}
+.trick-ann .a2::before{content:"";position:absolute;left:0;top:-9px;width:1px;height:8px;background:var(--red)}
+.trick-ann .a2::after{content:"";position:absolute;left:-3px;top:-9px;width:7px;height:7px;border-left:1.5px solid var(--red);border-top:1.5px solid var(--red);transform:rotate(-45deg)}
+.trick-explain{position:absolute;left:31px;top:115px;width:760px;font-size:13px;line-height:1.45;color:var(--ink)}
+.trick-note{position:absolute;left:31px;top:159px;width:770px;font-size:11.8px;line-height:1.35;color:var(--gray);font-style:italic}
+.trick-chip{position:absolute;right:24px;top:40px;height:31px;padding:0 15px;background:#fff;color:var(--amber);font-size:10.5px;letter-spacing:.05em;box-shadow:0 4px 12px rgba(192,58,58,.12);border:1px solid #f0d2d2}
+.trick-code{position:absolute;right:22px;top:82px;width:315px;background:#0b2434;border-radius:8px;padding:7px 9px;color:#d9e9f1;box-shadow:0 8px 18px rgba(11,34,57,.13)}
+.trick-code .tcl{font:600 8px var(--mono);letter-spacing:.1em;color:#5f8499;margin-bottom:3px}
+.trick-code code{display:block;font:10px/1.45 var(--mono);white-space:nowrap;color:#dcebf2}
+.trick-code code b{color:#ffcb6b;font-weight:600}.trick-code code i{color:#a5e075;font-style:normal}
+
+/* ================= S5 objectives ================= */
+.s5-lab{position:absolute;left:72px;top:133px;font:700 11.5px var(--sans);letter-spacing:.19em;color:var(--teal)}
+.obj{position:absolute;left:72px;width:580px;height:92px;display:grid;grid-template-columns:46px 1fr;gap:18px;align-items:start}
+.obj .obadge{width:44px;height:44px;border-radius:50%;background:var(--teall);color:var(--teald);display:grid;place-items:center;font:600 16px var(--semi);position:relative;z-index:2;transition:.3s}
+.obj::before{content:"";position:absolute;left:21px;top:46px;width:2px;height:66px;background:linear-gradient(180deg,rgba(14,159,159,.38),rgba(14,159,159,.08))}
+.obj:last-of-type::before,#s5 .obj[data-at="4"]::before{display:none}
+.obj h3{margin:0;font:600 17px/1.25 var(--semi);color:var(--navy)}
+.obj p{margin:4px 0 0;font-size:13px;line-height:1.4;color:var(--gray);max-width:500px}
+.scope{position:absolute;left:676px;width:532px;height:188px;border-radius:11px;padding:15px 21px 13px 26px;overflow:hidden}
+.scope.in{top:133px;background:var(--greenbg);border:1px solid #cfe8d9}
+.scope.out{top:340px;background:var(--redbg);border:1px solid #f0d2d2}
+.scope h4{margin:0 0 8px;font:700 11px var(--sans);letter-spacing:.17em}
+.scope.in h4{color:var(--green)}.scope.out h4{color:var(--red)}
+.scope ul{display:flex;flex-direction:column;gap:5px;font-size:12.1px;line-height:1.34}
+.scope li{padding-left:19px}
+.scope li::before{font-size:11px;top:.15em;left:1px}
+.scope.in li::before{content:"✓";color:var(--green);background:none;font-weight:700}
+.scope.out li::before{content:"✕";color:var(--red);background:none;font-weight:700;width:auto;height:auto}
+.scope .stagnote{position:absolute;right:14px;top:13px;font:600 9px var(--mono);letter-spacing:.06em;color:rgba(46,139,95,.75)}
+.scope.out .stagnote{color:rgba(192,58,58,.7)}
+.s5-bound{position:absolute;left:72px;top:585px;width:1136px;font-size:12px;font-style:italic;color:var(--gray)}
+.s5-bound b{color:var(--teald);font-style:normal;font-weight:600}
+
+/* ================= S6 requirements ================= */
+.reqcol{position:absolute;top:182px;width:365px;height:326px;background:var(--card);border:1px solid var(--line);border-radius:11px;overflow:hidden;padding:22px 20px 14px 24px}
+.reqcol .top{position:absolute;left:0;right:0;top:0;height:6px;background:var(--teal)}
+.reqcol.sw .top{background:var(--navy2)}.reqcol.tc .top{background:var(--teald)}
+.reqhead{display:flex;align-items:center;gap:13px;margin-bottom:13px}
+.reqbadge{width:44px;height:40px;border-radius:9px;display:grid;place-items:center;color:#fff;font:700 13px var(--sans);background:var(--teal);flex:none;box-shadow:0 5px 12px rgba(14,159,159,.24)}
+.reqcol.sw .reqbadge{background:var(--navy2);box-shadow:0 5px 12px rgba(19,58,86,.24)}
+.reqcol.tc .reqbadge{background:var(--teald);box-shadow:0 5px 12px rgba(10,111,115,.24);font-family:var(--mono);font-size:12px}
+.reqhead h3{margin:0;font:600 16.5px/1.15 var(--semi);color:var(--navy)}
+.reqhead small{display:block;margin-top:2px;font-size:10px;color:var(--mid)}
+.reqcol ul{gap:7px;font-size:12.3px}
+.reqcol li{padding-left:19px;line-height:1.32}
+.reqcol li::before{left:3px;top:.48em;width:6px;height:6px;background:var(--teal)}
+.reqcol.sw li::before{background:var(--navy2)}.reqcol.tc li::before{background:var(--teald)}
+.reqcol.on li{animation:liIn .4s both}
+.reqcol.on li:nth-child(2){animation-delay:.06s}.reqcol.on li:nth-child(3){animation-delay:.12s}.reqcol.on li:nth-child(4){animation-delay:.18s}
+.reqcol.on li:nth-child(5){animation-delay:.24s}.reqcol.on li:nth-child(6){animation-delay:.3s}
+@keyframes liIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.buildstrip{position:absolute;left:72px;top:533px;width:1136px;height:78px;border-radius:11px;overflow:hidden;
+  background:linear-gradient(100deg,#0b2239,#123a56 70%,#0d304a);display:flex;align-items:center;padding:0 23px;gap:20px;
+  box-shadow:0 12px 28px rgba(11,34,57,.22)}
+.buildstrip .blab{font:700 9.5px var(--sans);letter-spacing:.18em;color:#3ad6c7;writing-mode:vertical-rl;transform:rotate(180deg);height:44px}
+.buildterm{flex:1;background:rgba(3,13,22,.55);border:1px solid rgba(126,180,200,.18);border-radius:8px;height:46px;display:flex;align-items:center;padding:0 14px;gap:9px;
+  font:13px var(--mono);overflow:hidden;white-space:nowrap}
+.buildterm .prompt{color:#3ad6c7;font-weight:700;flex:none}
+.buildterm .cmd{color:#eaf5fa}
+.buildterm .cmd .fl{color:#ffcb6b}.buildterm .cmd .st{color:#a5e075}
+.cursor{display:inline-block;width:7px;height:16px;background:#3ad6c7;vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.buildstrip .bnote{font-size:11.5px;color:var(--sky);text-align:right;line-height:1.35;flex:none}
+.buildstrip .bnote b{display:block;color:#fff;font-weight:600;font-size:12px}
+.buildstrip .bnote code{font:10.5px var(--mono);color:#8fe9df}
+
+/* ================= S7 methodology ================= */
+.stagecard{position:absolute;top:187px;width:212px;height:244px;background:var(--card);border:1px solid var(--line);border-radius:11px;
+  padding:17px 16px 13px 17px;transition:border-color .3s,box-shadow .35s,transform .35s,background .3s;overflow:hidden}
+.stagecard .snum{font:600 22px/1 var(--semi);color:var(--teal);letter-spacing:.01em}
+.stagecard h3{margin:9px 0 0;font:600 17px/1.2 var(--semi);color:var(--navy)}
+.stagecard p{margin:8px 0 0;font-size:11.8px;line-height:1.42;color:var(--gray);min-height:65px}
+.stagecard .out{position:absolute;left:17px;right:14px;bottom:15px;padding-top:9px;border-top:1px dashed rgba(14,159,159,.28)}
+.stagecard .out small{display:block;font:700 8px var(--sans);letter-spacing:.16em;color:var(--teal);margin-bottom:3px}
+.stagecard .out b{display:block;font:600 11.2px/1.3 var(--sans);color:var(--ink)}
+.stagecard.cur{border-color:var(--teal);background:#fff;box-shadow:0 15px 32px rgba(10,111,115,.16),0 0 0 2px rgba(14,159,159,.13);transform:translateY(-4px)}
+.stagecard.cur .snum{color:var(--teald)}
+.stagecard .pulsebar{position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--teal),#59e0d2);transform:scaleX(0);transform-origin:left;transition:transform .45s}
+.stagecard.cur .pulsebar{transform:scaleX(1)}
+.connector{position:absolute;top:286px;width:22px;text-align:center;font:600 25px/1 var(--semi);color:var(--teal);opacity:.7;z-index:3}
+.team-panel{position:absolute;left:72px;top:460px;width:1136px;height:169px;background:var(--pale);border-radius:11px;border:1px solid #e3ebf0;padding:17px 26px 12px 28px}
+.team-panel .tlab{font:700 10.5px var(--sans);letter-spacing:.18em;color:var(--teal);margin-bottom:9px}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.team-grid .ti{display:flex;gap:11px;align-items:flex-start}
+.team-grid .ticon{width:31px;height:31px;border-radius:9px;background:#fff;border:1px solid #d8e6ec;display:grid;place-items:center;color:var(--teald);flex:none;font:700 13px var(--mono)}
+.team-grid h4{margin:1px 0 4px;font:600 14.5px/1.2 var(--semi);color:var(--navy)}
+.team-grid p{margin:0;font-size:11.8px;line-height:1.42;color:var(--gray)}
+
+/* ================= S8 design ================= */
+.arch-wrap{position:absolute;left:62px;top:140px;width:704px;height:452px}
+.arch-img{position:absolute;left:0;top:0;width:704px;height:auto;display:block;border-radius:12px;filter:drop-shadow(0 10px 22px rgba(11,34,57,.07))}
+.arch-overlay{position:absolute;inset:0;pointer-events:none}
+.hot{position:absolute;border-radius:11px;border:2px solid transparent;opacity:0;transition:opacity .35s,border-color .35s,box-shadow .35s;pointer-events:none}
+.hot.show{opacity:1;border-color:rgba(14,159,159,.75);box-shadow:0 0 0 4px rgba(14,159,159,.12),0 0 22px rgba(14,159,159,.22)}
+.hot.user{left:39.4%;top:4%;width:21.6%;height:10.8%}
+.hot.iface{left:7.2%;top:18.5%;width:85.6%;height:18.6%}
+.hot.mods{left:6.8%;top:49.2%;width:86.5%;height:15.6%}
+.hot.data{left:3.4%;top:75.4%;width:61.8%;height:19.8%}
+.hot.file{left:68.6%;top:75.4%;width:27.2%;height:19.8%}
+.tracer{position:absolute;width:8px;height:8px;border-radius:50%;background:#19b3ae;box-shadow:0 0 0 4px rgba(25,179,174,.2),0 0 12px rgba(25,179,174,.75);z-index:4;opacity:0;transition:opacity .3s}
+.tracer.on{opacity:1}
+.tracer.t1{left:calc(50% - 4px);top:13.6%;animation:tr1 2.4s ease-in-out infinite}
+.tracer.t2{left:calc(50% - 4px);top:36.6%;animation:tr2 2.4s ease-in-out infinite .3s}
+.tracer.t3{left:calc(50% - 4px);top:64.7%;animation:tr3 2.4s ease-in-out infinite .6s}
+.tracer.t4{left:65.6%;top:85%;animation:tr4 2.4s ease-in-out infinite .2s;background:#e8a93a;box-shadow:0 0 0 4px rgba(232,169,58,.2),0 0 12px rgba(232,169,58,.7)}
+@keyframes tr1{0%{transform:translateY(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(27px);opacity:0}}
+@keyframes tr2{0%{transform:translateY(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(57px);opacity:0}}
+@keyframes tr3{0%{transform:translateY(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(49px);opacity:0}}
+@keyframes tr4{0%{transform:translateX(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(26px);opacity:0}}
+.arch-cap{position:absolute;left:72px;top:597px;width:690px;font-size:11.5px;line-height:1.35;font-style:italic;color:var(--mid)}
+.dcard{position:absolute;left:795px;width:413px;height:102px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 15px 9px 17px;overflow:hidden}
+.dcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--teal);border-radius:10px 0 0 10px}
+.dcard .dtag{font:700 8.8px var(--sans);letter-spacing:.16em;color:var(--teal)}
+.dcard h3{margin:3px 0 3px;font:600 13.4px/1.2 var(--semi);color:var(--navy)}
+.dcard h3.mono{font:600 12px var(--mono)}
+.dcard p{margin:0;font-size:11.2px;line-height:1.35;color:var(--gray)}
+.dkey{position:absolute;left:795px;top:498px;width:413px;height:157px;border-radius:11px;background:linear-gradient(135deg,#0b2239,#123a56);padding:13px 18px 11px;color:#fff;overflow:hidden;box-shadow:0 14px 28px rgba(11,34,57,.22)}
+.dkey .kl{font:700 8.8px var(--sans);letter-spacing:.17em;color:#3ad6c7;margin-bottom:8px}
+.dkey .krow{display:flex;align-items:center;gap:9px;font:12.5px/1.2 var(--mono);color:#eaf5fa;margin-top:6px}
+.dkey .krow .idx{display:inline-flex;align-items:center;justify-content:center;min-width:48px;height:22px;border-radius:5px;background:rgba(47,198,183,.18);border:1px solid rgba(47,198,183,.4);color:#8ff0e6;font-weight:700}
+.dkey .krow .arr{color:#f0bd6a}
+.dkey .kcode{margin-top:10px;padding-top:8px;border-top:1px solid rgba(126,180,200,.16);font:10.2px/1.5 var(--mono);color:#9fc0d2;white-space:nowrap}
+.dkey .kcode b{color:#ffcb6b;font-weight:600}
+.dkey .kcode i{color:#5f8499;font-style:italic}
+
+/* ================= S9 features ================= */
+.features{position:absolute;left:72px;top:182px;width:1136px;display:grid;grid-template-columns:repeat(3,1fr);gap:19px 26px}
+.feat{height:172px;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:17px 19px 12px 21px;position:relative;overflow:hidden;cursor:pointer;appearance:none;font-family:inherit;color:inherit;
+  transition:border-color .3s,box-shadow .35s,transform .35s,background .3s;text-align:left}
+.feat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--teal);transform:scaleY(0);transform-origin:top;transition:transform .3s}
+.feat .fhead{display:flex;align-items:center;gap:12px}
+.feat .fbadge{width:38px;height:38px;border-radius:10px;background:var(--teall);color:var(--teald);display:grid;place-items:center;font:600 12px var(--semi);flex:none;transition:.3s}
+.feat h3{margin:0;font:600 15.2px/1.2 var(--semi);color:var(--navy)}
+.feat p{margin:11px 0 0;font-size:12px;line-height:1.43;color:var(--gray);min-height:50px}
+.feat .fcode-tag{display:inline-block;font:600 10px var(--mono);color:var(--teald);background:rgba(14,159,159,.08);border-radius:5px;padding:2px 6px;margin-top:5px}
+.feat.cur,.feat:hover{border-color:var(--teal);background:#fff;box-shadow:0 12px 26px rgba(10,111,115,.13);transform:translateY(-2px)}
+.feat.cur::before{transform:scaleY(1)}
+.feat.cur .fbadge{background:var(--teal);color:#fff}
+.codebar{position:absolute;left:72px;top:577px;width:1136px;height:62px;border-radius:10px;background:linear-gradient(100deg,#0b2239,#102f49);overflow:hidden;box-shadow:0 12px 26px rgba(11,34,57,.2)}
+.codebar .cbstrip{position:absolute;inset:0}
+.cscene{position:absolute;inset:0;display:flex;align-items:center;gap:13px;padding:0 18px;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .35s;pointer-events:none}
+.cscene.show{opacity:1;transform:none}
+.cscene .csk{font:700 8.5px var(--mono);letter-spacing:.12em;color:#4fd5c7;text-transform:uppercase;border:1px solid rgba(79,213,199,.35);border-radius:4px;padding:2px 5px;white-space:nowrap;flex:none}
+.cscene code{font:11.6px/1.35 var(--mono);color:#e8f3f8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.cscene code .k{color:#82aaff}.cscene code .s{color:#a5e075}.cscene code .n{color:#ff9e64}.cscene code .c{color:#6c90a4;font-style:italic}.cscene code .f{color:#ffcb6b}.cscene code .t{color:#7dcfff}
+.cscene .csl{font:600 9.5px var(--mono);color:#86a8ba;white-space:nowrap;flex:none;border-left:1px solid rgba(126,180,200,.2);padding-left:12px}
+.cscene.intro code{color:#9fc0d2;font-style:italic}
+.cdots{position:absolute;right:14px;bottom:5px;display:flex;gap:4px;z-index:3}
+.cdots i{width:16px;height:2px;border-radius:2px;background:rgba(126,180,200,.25);transition:.25s}
+.cdots i.on{background:#3ad6c7}
+
+/* ================= S10 risk engine ================= */
+.samplebar{position:absolute;left:72px;top:162px;width:1136px;height:52px;border-radius:10px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 12px 0 15px}
+.samplebar .sbl{font:700 8.8px var(--sans);letter-spacing:.16em;color:var(--teal);white-space:nowrap}
+.presets{display:flex;gap:5px;flex:none}
+.preset{font:600 10.2px var(--sans);color:var(--gray);background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 9px;cursor:pointer;white-space:nowrap;transition:.18s}
+.preset:hover{border-color:var(--teal);color:var(--teald)}
+.preset.cur{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 4px 10px rgba(11,34,57,.18)}
+.smid{flex:1;min-width:0;border-left:1px solid var(--line);padding-left:12px}
+.smid .surl{font:600 10.8px/1.3 var(--mono);color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.smid .sreason{display:block;font:10.2px/1.25 var(--mono);color:var(--red);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;opacity:0;transition:opacity .3s}
+#s10[data-step="8"] .smid .sreason{opacity:1}
+.sres{display:flex;align-items:center;gap:8px;flex:none}
+.sres .slab{font:700 8.2px var(--mono);letter-spacing:.12em;color:var(--mid)}
+.sres .sval{font:600 23px/1 var(--semi);color:var(--amber);min-width:23px;text-align:center}
+.sres .cat{font-size:10px;padding:4px 9px;min-width:75px;justify-content:center}
+.rulesrow{position:absolute;left:72px;top:222px;width:1136px;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:136px}
+.rulecard{height:136px;padding-bottom:23px}
+.rulecard .rstat{letter-spacing:.06em}
+.codefull{position:absolute;left:72px;top:368px;width:1136px;height:290px}
+.codefull pre.code{font-size:10.8px;line-height:1.44;padding:5px 0}
+.codefull .cl .no{width:42px}
+.codefull .cl{padding-right:10px}
+.s10tip{position:absolute;left:72px;top:660px;font-size:10.5px;color:var(--mid);font-style:italic}
+
+/* ================= searching & sorting records ================= */
+.recbar{position:absolute;left:72px;top:166px;width:604px;height:54px;border-radius:10px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;gap:11px;padding:0 13px;overflow:hidden}
+.recbar .rbl{font:700 8.8px var(--sans);letter-spacing:.16em;color:var(--teal);white-space:nowrap}
+.recbar .rquery{flex:1;min-width:0;font:600 11.3px var(--mono);color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recbar .rquery .lit{color:var(--teald)}
+.recbar .rstate{flex:none;font:700 8.6px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mid);border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 9px;white-space:nowrap;transition:.25s}
+#sSearch[data-step="3"] .rstate,#sSort[data-step="3"] .rstate{color:var(--green);background:var(--greenbg);border-color:#cfe8d9}
+.reccard{position:absolute;left:72px;top:232px;width:604px;height:208px;background:#fff;border:1px solid var(--line);border-radius:11px;overflow:hidden;box-shadow:0 8px 22px rgba(11,34,57,.05)}
+.rechead{height:29px;display:grid;grid-template-columns:26px 204px 46px 96px 1fr;align-items:center;padding:0 10px;background:var(--navy);color:#dbeaf3;font:700 7.8px var(--sans);letter-spacing:.07em;text-transform:uppercase}
+.rechead span{padding-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rechead span:nth-child(3),.rechead span:nth-child(4){text-align:center;padding-left:0}
+.recrows{position:relative;padding:5px 10px 0}
+.recrow{display:grid;grid-template-columns:26px 204px 46px 96px 1fr;align-items:center;height:38px;border-radius:6px;margin-bottom:3px;background:var(--card);border:1px solid transparent;font-size:11px;transition:background .3s,border-color .3s,box-shadow .3s,opacity .3s}
+.recrow>span{padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.recrow .r-ix{font:700 10px var(--mono);color:var(--mid);text-align:center;padding:0}
+.recrow .r-url{font:600 9.8px var(--mono);color:var(--ink)}
+.recrow .r-score{font:700 11.5px var(--mono);text-align:center;padding:0}
+.recrow .r-cat{text-align:center;padding:0}
+.recrow .r-cat b{display:inline-block;font:700 8.4px var(--sans);border-radius:99px;padding:2px 7px;letter-spacing:.02em}
+.recrow .r-why{font:10px var(--mono);color:var(--gray)}
+.recrow.r-safe .r-score{color:var(--green)}.recrow.r-safe .r-cat b{color:var(--green);background:var(--greenbg)}
+.recrow.r-susp .r-score{color:var(--amber)}.recrow.r-susp .r-cat b{color:#9a6209;background:var(--amberbg)}
+.recrow.r-phish .r-score{color:var(--red)}.recrow.r-phish .r-cat b{color:var(--red);background:var(--redbg)}
+.recrow.scan{background:#fffaf0;border-color:rgba(232,169,58,.42)}
+.recrow.miss{opacity:.48}
+.recrow.miss .r-url{text-decoration:line-through;text-decoration-color:rgba(138,153,168,.65)}
+.recrow.found{background:var(--teall);border-color:var(--teal);box-shadow:0 0 0 2px rgba(14,159,159,.14)}
+.recrow.swapped{background:#f1fbfa;border-color:rgba(14,159,159,.43);animation:recSwap .55s ease}
+@keyframes recSwap{0%{background:rgba(14,159,159,.24);box-shadow:0 0 0 2px rgba(14,159,159,.2)}100%{background:#f1fbfa;box-shadow:none}}
+.recrow.saved{border-color:rgba(46,139,95,.4)}
+.recrow.saved .r-ix{color:var(--green)}
+.rectrace{position:absolute;left:72px;top:450px;width:604px;height:190px;border-radius:11px;background:linear-gradient(160deg,#0b2239,#102f49);color:#dcecf4;padding:13px 17px 12px;overflow:hidden;box-shadow:0 12px 26px rgba(11,34,57,.18)}
+.rectrace .rt-lab{display:flex;justify-content:space-between;align-items:center;font:700 8.6px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#4fd5c7;margin-bottom:8px}
+.rectrace .rt-lab span{font:600 9px var(--mono);letter-spacing:.03em;color:#86a8ba;text-transform:none}
+.rectrace .rt-line{font:11.2px/1.55 var(--mono);color:#d7e9f2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rectrace .rt-line.dim{color:#8fb0c2}
+.rectrace .rt-line b{color:#ffcb6b;font-weight:600}
+.rectrace .rt-line .g{color:#67d9a1}.rectrace .rt-line .r{color:#f39a9a}
+.rectrace .rt-note{font-size:10.6px;line-height:1.4;color:#9fc0d2;margin-top:6px;font-style:italic;white-space:normal}
+.rectrace .rt-out{margin-top:4px;padding-top:7px;border-top:1px dashed rgba(126,180,200,.22)}
+.rec-code{position:absolute;left:696px;top:166px;width:512px;height:342px}
+.rec-code pre.code{font-size:11px;line-height:1.62;padding:9px 0}
+.rec-code .cl{padding-right:8px}
+.rec-code .cl .no{width:31px}
+.rectip{position:absolute;left:696px;top:518px;width:512px;height:122px;border-radius:10px;background:var(--card);border:1px solid var(--line);padding:10px 14px 9px;overflow:hidden}
+.rectip .tip-l{font:700 8.8px var(--sans);letter-spacing:.16em;color:var(--teal);margin-bottom:5px}
+.rectip ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.rectip li{position:relative;padding-left:13px;font-size:10.8px;line-height:1.33;color:var(--gray)}
+.rectip li::before{content:"";position:absolute;left:0;top:.46em;width:5px;height:5px;border-radius:50%;background:var(--teal)}
+.rectip b{color:var(--navy);font-weight:600}
+.rectip code{font:600 9.8px var(--mono);color:var(--teald)}
+.rec-code-a,.rec-code-b{position:absolute;left:696px;width:512px;height:232px}
+.rec-code-a{top:166px}.rec-code-b{top:408px}
+.rec-code-a pre.code,.rec-code-b pre.code{font-size:10.6px;line-height:1.5;padding:7px 0}
+.rec-code-a .cl,.rec-code-b .cl{padding:0 8px 0 9px;gap:8px}
+.rec-code-a .cl .no,.rec-code-b .cl .no{width:30px}
+
+/* ================= storage: saveRecords() + loadRecords() ================= */
+.storebar{position:absolute;left:72px;top:166px;width:604px;height:50px;border-radius:10px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;gap:11px;padding:0 13px;overflow:hidden}
+.storebar .rbl{font:700 8.8px var(--sans);letter-spacing:.16em;color:var(--teal);white-space:nowrap}
+.storebar .rfile{font:600 11.6px var(--mono);color:var(--navy);white-space:nowrap}
+.storebar .rdesc{font-size:10px;color:var(--gray);white-space:nowrap}
+.storebar .rcount{margin-left:auto;font:600 9.4px var(--mono);color:var(--mid);white-space:nowrap}
+.storebar .rcount b{color:var(--navy);font-weight:700}
+.storebar .rstate{flex:none;font:700 8.6px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mid);border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 9px;white-space:nowrap;transition:.25s}
+#sStorage[data-step="1"] .rstate{color:var(--teald);background:var(--teall);border-color:rgba(14,159,159,.38)}
+#sStorage[data-step="2"] .rstate,#sStorage[data-step="3"] .rstate{color:var(--green);background:var(--greenbg);border-color:#cfe8d9}
+#sStorage[data-step="4"] .rstate{color:var(--amber);background:var(--amberbg);border-color:#f1ddb3}
+.filecard{position:absolute;left:72px;top:224px;width:604px;height:186px;background:#fff;border:1px solid var(--line);border-radius:11px;overflow:hidden;box-shadow:0 8px 22px rgba(11,34,57,.05);transition:border-color .3s,box-shadow .3s}
+.filehead,.fileline{display:grid;grid-template-columns:24px minmax(0,1.05fr) 12px 52px 12px 104px 12px minmax(0,1fr);align-items:center}
+.filehead{height:29px;padding:0 11px;background:var(--navy);color:#dbeaf3;font:700 7.8px var(--sans);letter-spacing:.055em;text-transform:uppercase}
+.filehead span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.filehead .fh-sep{text-align:center;color:#3d6b82;transition:color .25s,text-shadow .25s}
+.filehead .fh-score,.filehead .fh-cat{text-align:center}
+.filerows{position:relative;padding:6px 11px 0}
+.fileline{height:28px;border-radius:6px;font:9.2px var(--mono);color:var(--ink);transition:background .3s,box-shadow .3s,opacity .3s}
+.fileline>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.fileline .fl-ix{font:700 8.8px var(--mono);color:var(--mid);text-align:center}
+.fileline .fl-url{font-weight:600;color:var(--ink);padding-right:4px}
+.fileline .fl-sep{color:rgba(14,159,159,.55);text-align:center;font-weight:700;transition:color .25s,text-shadow .25s}
+.fileline .fl-score{font-weight:700;text-align:center}
+.fileline .fl-cat{text-align:center}
+.fileline .fl-cat b{display:inline-block;font:700 8px var(--sans);border-radius:99px;padding:1.5px 7px;letter-spacing:.02em}
+.fileline .fl-why{color:var(--gray);padding-left:4px}
+.fileline.r-safe .fl-score{color:var(--green)}.fileline.r-safe .fl-cat b{color:var(--green);background:var(--greenbg)}
+.fileline.r-susp .fl-score{color:var(--amber)}.fileline.r-susp .fl-cat b{color:#9a6209;background:var(--amberbg)}
+.fileline.r-phish .fl-score{color:var(--red)}.fileline.r-phish .fl-cat b{color:var(--red);background:var(--redbg)}
+.fileline.saved{background:#eef9f1}
+.fileline.saved .fl-ix{color:var(--green)}
+.fileline.scan{background:#f1fbfa}
+#sStorage[data-step="3"] .fileline.scan{animation:fileScan 1.35s both}
+#sStorage[data-step="3"] .fileline.scan:nth-child(2){animation-delay:.13s}
+#sStorage[data-step="3"] .fileline.scan:nth-child(3){animation-delay:.26s}
+#sStorage[data-step="3"] .fileline.scan:nth-child(4){animation-delay:.39s}
+@keyframes fileScan{0%{background:rgba(14,159,159,.26);box-shadow:inset 3px 0 0 #0e9f9f}70%{background:rgba(14,159,159,.12)}100%{background:#f1fbfa;box-shadow:inset 3px 0 0 transparent}}
+.fileline.kept{background:#f3faf5}
+.fileline.kept .fl-ix{color:var(--green)}
+.fileline.bad{opacity:0;visibility:hidden;background:var(--redbg);box-shadow:inset 3px 0 0 var(--red);transition:opacity .35s ease,visibility .35s}
+#sStorage[data-step="4"] .fileline.bad{opacity:1;visibility:visible}
+.fileline.bad .fl-url{color:var(--red);text-decoration:line-through;text-decoration-color:rgba(192,58,58,.5)}
+.fileline.bad .fl-score{color:var(--red)}
+.fileline.bad .fl-sep{color:rgba(192,58,58,.45)}
+.fileline.bad .fl-cat b{color:var(--red);background:rgba(192,58,58,.09)}
+.fileline.bad .fl-why{color:#9b5454}
+#sStorage[data-step="1"] .filecard{border-color:rgba(14,159,159,.45);box-shadow:0 0 0 2px rgba(14,159,159,.14),0 10px 26px rgba(11,34,57,.08)}
+#sStorage[data-step="1"] .filehead span:not(.fh-sep){color:#fff}
+#sStorage[data-step="1"] .filehead .fh-sep,#sStorage[data-step="1"] .fileline .fl-sep{color:#3ad6c7;text-shadow:0 0 9px rgba(47,198,183,.55)}
+.storetrace{top:422px;height:218px}
+#sStorage .rec-code-a{height:174px}
+#sStorage .rec-code-b{top:344px;height:312px}
+#sStorage .rec-code-a pre.code,#sStorage .rec-code-b pre.code{font-size:10.4px;line-height:1.45;padding:6px 0}
+#sStorage .rec-code-a .cl,#sStorage .rec-code-b .cl{padding:0 8px 0 9px;gap:8px;min-height:0}
+#sStorage .rec-code-a .cl .no,#sStorage .rec-code-b .cl .no{width:44px}
+/* ================= S12 demonstration ================= */
+.demo-lede{position:absolute;left:72px;top:132px;width:1100px;font-size:13.2px;color:var(--gray)}
+.shot{position:absolute;display:block;border-radius:7px;box-shadow:0 10px 24px rgba(11,34,57,.16),0 0 0 1px rgba(11,34,57,.08);background:#0d0d0d}
+.shot-wrap{position:absolute;border-radius:9px}
+.shot-wrap .scanline{position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#3ad6c7,transparent);opacity:0;pointer-events:none;z-index:3}
+.shot-wrap.on .scanline{animation:scan 1.1s ease 1}
+@keyframes scan{0%{top:2%;opacity:.9}100%{top:97%;opacity:0}}
+.demo-cap{position:absolute;font-size:11.6px;line-height:1.38;color:var(--gray);font-style:italic}
+.demo-cap b{font-style:normal;color:var(--teald);font-weight:600;font-family:var(--mono);font-size:10.3px;background:var(--teall);border-radius:4px;padding:1px 5px;margin-left:4px;white-space:nowrap}
+.demo-chips{position:absolute;left:72px;top:622px;display:flex;gap:13px}
+.demo-chips .chip{height:38px;padding:0 20px;font-size:11px;letter-spacing:.03em}
+.demo-chips .c-red{background:var(--redbg);color:var(--red)}.demo-chips .c-green{background:var(--greenbg);color:var(--green)}.demo-chips .c-teal{background:var(--teall);color:var(--teald)}
+
+/* ================= S14 testing ================= */
+.kpis{position:absolute;left:72px;top:137px;width:1136px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi{height:102px;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:13px 19px;overflow:hidden;position:relative}
+.kpi::after{content:"";position:absolute;right:-18px;bottom:-24px;width:80px;height:80px;border-radius:50%;background:rgba(14,159,159,.07)}
+.kpi b{display:block;font:600 35px/1.05 var(--semi);color:var(--teald);letter-spacing:-.015em}
+.kpi > span{display:block;margin-top:3px;font-size:12.3px;color:var(--gray)}
+.test-table{position:absolute;left:72px;top:266px;width:728px}
+.tt-row{display:grid;grid-template-columns:436px 102px 190px;align-items:center;height:39px;border-radius:8px;margin-bottom:2px;overflow:hidden}
+.tt-row.th{background:var(--navy);color:#fff;font:700 11px var(--sans);letter-spacing:.03em;margin-bottom:4px}
+.tt-row.th>div:nth-child(1){padding-left:14px}
+.tt-row.th>div:nth-child(2),.tt-row.th>div:nth-child(3){text-align:center}
+.tt-row .turl{font:11.2px var(--mono);color:var(--ink);padding-left:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tt-row .tsc{text-align:center;font:700 12px var(--mono);color:var(--ink)}
+.tt-row .tcat{text-align:center}
+.tt-row .tcat b{display:inline-block;min-width:98px;padding:4px 10px;border-radius:99px;font:700 10.2px var(--sans)}
+.tt-row.r0{background:#fff;border:1px solid var(--line)}
+.tt-row.r1{background:var(--card);border:1px solid var(--line)}
+.tt-row.safe .tcat b{color:var(--green);background:var(--greenbg)}
+.tt-row.safe .tsc{color:var(--green)}
+.tt-row.susp .tcat b{color:#9a6209;background:var(--amberbg)}
+.tt-row.susp .tsc{color:var(--amber)}
+.tt-row.phish .tcat b{color:var(--red);background:var(--redbg)}
+.tt-row.phish .tsc{color:var(--red)}
+.verified{position:absolute;left:826px;top:266px;width:382px;height:200px;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:13px 17px 11px}
+.verified h4{margin:0 0 9px;font:700 10px var(--sans);letter-spacing:.16em;color:var(--teal)}
+.verified ul{gap:5px}
+.verified li{font-size:11.1px;line-height:1.32;padding-left:20px}
+.verified.on li{animation:liIn .4s both}
+.verified.on li:nth-child(2){animation-delay:.06s}.verified.on li:nth-child(3){animation-delay:.12s}
+.verified.on li:nth-child(4){animation-delay:.18s}.verified.on li:nth-child(5){animation-delay:.24s}
+.limits{position:absolute;left:72px;top:506px;width:1136px;height:98px;background:var(--amberbg);border:1px solid #f0dfbe;border-radius:11px;padding:12px 21px 10px 25px;overflow:hidden}
+.limits::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--amber);border-radius:11px 0 0 11px}
+.limits h4{margin:0 0 5px;font:700 10px var(--sans);letter-spacing:.16em;color:var(--amber)}
+.limits p{margin:0;font-size:12.3px;line-height:1.45;color:var(--ink)}
+.test-foot{position:absolute;left:72px;top:624px;width:1136px;font-size:12.2px;font-style:italic;color:var(--teald)}
+
+/* ================= S15 conclusion ================= */
+.concl-lab{position:absolute;left:72px;top:132px;font:700 11.5px var(--sans);letter-spacing:.19em;color:var(--teal)}
+.concl-list{position:absolute;left:72px;top:170px;width:588px;display:flex;flex-direction:column;gap:17px;font-size:16px}
+.concl-list li{padding-left:25px;line-height:1.48}
+.concl-badge{position:absolute;left:72px;top:537px;width:389px;height:56px;border-radius:99px;background:var(--greenbg);border:1px solid #cfe8d9;display:flex;align-items:center;justify-content:center;gap:8px;
+  font:700 12.3px var(--sans);letter-spacing:.11em;color:var(--green);overflow:hidden}
+.concl-badge::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);transform:translateX(-120%);animation:sheen 3.4s ease-in-out infinite}
+@keyframes sheen{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.future{position:absolute;left:681px;top:134px;width:527px;height:480px;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:18px 20px 12px 24px;overflow:hidden;box-shadow:0 12px 30px rgba(11,34,57,.07)}
+.future .ftop{position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,var(--teal),#3ad6c7)}
+.future .flab{font:700 10.5px var(--sans);letter-spacing:.18em;color:var(--teal);margin:4px 0 12px}
+.fitem{display:grid;grid-template-columns:34px 1fr;gap:13px;align-items:start;height:94px;padding-top:3px}
+.fitem .fnum{width:28px;height:28px;border-radius:50%;background:var(--teall);color:var(--teald);display:grid;place-items:center;font:600 11px var(--semi)}
+.fitem h3{margin:2px 0 4px;font:600 15px/1.2 var(--semi);color:var(--navy)}
+.fitem p{margin:0;font-size:12px;line-height:1.44;color:var(--gray);max-width:400px}
+.future.on .fitem{animation:liIn .45s both}
+.future.on .fitem:nth-of-type(2){animation-delay:.08s}.future.on .fitem:nth-of-type(3){animation-delay:.16s}.future.on .fitem:nth-of-type(4){animation-delay:.24s}
+
+/* misc */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media (max-width:900px){#hint{display:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="deck">
+<!-- 01 · COVER -->
+<section class="slide dark cover" id="s1" data-steps="0" data-title="PhishingGuard" data-section="Cover">
+  <div class="edgebar"></div>
+  <svg class="hexdeco" style="left:792px;top:38px;width:566px;height:644px" viewBox="0 0 566 644" aria-hidden="true">
+    <polygon class="hx" points="141,6 425,6 558,322 425,638 141,638 8,322"/>
+    <polygon class="hx2" points="156,42 410,42 524,322 410,602 156,602 42,322"/>
+  </svg>
+  <div class="cover-copy">
+    <div class="uni">AIR UNIVERSITY</div>
+    <div class="campus">Aerospace &amp; Aviation Campus Kamra</div>
+    <div class="rule"></div>
+    <div class="kicker">SEMESTER PROJECT PRESENTATION</div>
+    <h1>PhishingGuard</h1>
+    <div class="sub">A Menu-Driven C++ Program for URL Risk Analysis</div>
+    <div class="tag">Seven transparent rules &nbsp;·&nbsp; one risk score &nbsp;·&nbsp; a clear, explainable decision</div>
+    <div class="by">PRESENTED BY</div>
+    <div class="names">Saad Ahmad (Leader)<i>·</i>Saadullah Malik<i>·</i>Soban Ali<i>·</i>M. Ali<i>·</i>M. Umar</div>
+    <div class="hair"></div>
+    <div class="meta">Department of Computer Science &nbsp;·&nbsp; BS Cyber Security &nbsp;·&nbsp; Course: Programming Fundamentals Lab (PF-Lab)<br>
+    1st Semester / Fall 2026 &nbsp;·&nbsp; Submission: 13 December 2026 &nbsp;·&nbsp; Instructor: Ms. Aneeba Shahid</div>
+  </div>
+  <div class="cover-art">
+    <div class="fcode a">u.rfind('@') + 3</div>
+    <div class="fcode b">score += 3; // L42</div>
+    <div class="orbit"></div>
+    <div class="tile"><img src="assets/logo.png" alt="PhishingGuard shield logo"></div>
+    <div class="fcode c">classify(score)</div>
+    <div class="fcode d">recordCount++; // L142</div>
+    <div class="fcode e">if (score &lt;= 5) return "Suspicious";</div>
+  </div>
+  <div class="cover-chips">
+    <span class="chip" style="background:#e6f5f5;color:#0a6f73">C++17</span>
+    <span class="chip" style="background:#fdf3df;color:#b9760c">7 RULES</span>
+  </div>
+  <div class="cover-cap">A teaching tool that shows<br>why a link is dangerous.</div>
+  <div class="notes">Good morning. We are presenting PhishingGuard, a menu-driven C++ program that analyses a URL and explains whether it is safe, suspicious, or phishing. Our team of five built the complete program using only the C++ standard library.</div>
+</section>
+
+<!-- 02 · INTRODUCTION -->
+<section class="slide content" id="s3" data-steps="6" data-title="A link is often the only warning" data-section="01 · Introduction">
+  <div class="s-top"></div>
+  <header class="shead">
+    <div class="eyebrow">01 · Introduction</div>
+    <h1>A link is often the only warning</h1>
+  </header>
+  <img class="slogo" src="assets/logo.png" alt="">
+  <div class="abs s3-lead" data-at="1">PhishingGuard reads the clues inside a URL and turns them into a decision a user can understand.</div>
+  <ul class="bullets abs s3-bullets">
+    <li data-at="2"><b>Phishing starts with a link</b> that looks almost right: a trusted brand, a familiar login page, a sense of urgency.</li>
+    <li data-at="3"><b>Most warnings are black boxes.</b> Users are told a link is dangerous but not why, so they cannot learn from it.</li>
+    <li data-at="4"><b>A transparent check is teachable.</b> Seven visible rules produce a score, a category, and a list of reasons.</li>
+  </ul>
+  <div class="abs s3-quote" data-at="6">“The URL is often the first — and only — warning a user receives.”</div>
+
+  <aside class="abs analyzer" data-at="1">
+    <div class="an-head"><b>URL RISK ANALYZER</b><i></i><i></i><i></i></div>
+    <div class="an-body">
+      <div class="an-lab">URL UNDER TEST</div>
+      <div class="urlbox" data-at="2"><span class="u-sch">http://</span><span class="u-fake">paypal.com</span><span class="u-at">@</span><span class="u-host">evil-site.com</span></div>
+      <div class="hostread" data-at="2">Host actually opened: <b>evil-site.com</b></div>
+      <div class="an-score" data-at="3">
+        <div class="an-num"><div class="an-lab" style="margin-bottom:0">RISK SCORE</div><span class="big count" data-count="4">0</span></div>
+        <span class="cat susp">Suspicious</span>
+        <div class="an-note">Not safe to open.<br>Verify the real host.</div>
+      </div>
+      <div class="an-rule"></div>
+      <div class="an-lab" style="margin-bottom:4px">WHY</div>
+      <div class="why-row" data-at="4"><b>+3</b><span>'@' hides the real destination (evil-site.com)</span></div>
+      <div class="why-row" data-at="5"><b>+1</b><span>plain HTTP instead of HTTPS</span></div>
+      <div class="an-red" data-at="6">The browser connects to evil-site.com — not to paypal.com.</div>
+      <div class="an-code">
+        <div class="minicode codebox" data-hl="||||1|2|1-2">
+          <div class="cl" data-n="1"><span class="no">42</span><span class="tx"><span class="k">if</span> (u.find(<span class="s">'@'</span>) != -1) { score += <span class="n">3</span>; reason += <span class="s">"@ symbol, "</span>; }</span></div>
+          <div class="cl" data-n="2"><span class="no">40</span><span class="tx"><span class="k">if</span> (u.find(<span class="s">"http://"</span>) == <span class="n">0</span>) { score += <span class="n">1</span>; reason += <span class="s">"HTTP, "</span>; }</span></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <footer class="sfoot"><span>PhishingGuard &nbsp;|&nbsp; Programming Fundamentals &nbsp;|&nbsp; Fall 2026</span><span>02 / 16</span></footer>
+  <div class="notes">A URL can contain several independent clues. Here the '@' symbol hides the real host, and plain HTTP adds another point. The program shows the score and each reason instead of a single unexplained warning. That transparency is the main idea of the project. On the right, the two lines of code are the exact rules that fire for this URL — lines 40 and 42 of calculateRisk().</div>
+</section>
+
+<!-- 03 · PROBLEM STATEMENT -->
+<section class="slide content" id="s4" data-steps="5" data-title="Deceptive links are hard to judge" data-section="02 · Problem statement">
+  <div class="s-top"></div>
+  <header class="shead">
+    <div class="eyebrow">02 · Problem statement</div>
+    <h1>Deceptive links are hard to judge</h1>
+    <p class="lede">The warning signs are present, but they are scattered, technical, and easy to miss under pressure.</p>
+  </header>
+  <img class="slogo" src="assets/logo.png" alt="">
+  <div class="pcards">
+    <article class="card pcard pop" data-at="1">
+      <div class="bar"></div>
+      <div class="pn">01</div>
+      <div class="picon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></svg></div>
+      <h3>Links deceive</h3>
+      <p>Brand names, urgent keywords, '@' tricks, punycode, and long hosts make a malicious URL look ordinary.</p>
+    </article>
+    <article class="card pcard pop" data-at="2">
+      <div class="bar"></div>
+      <div class="pn">02</div>
+      <div class="picon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+      <h3>Warnings are opaque</h3>
+      <p>Commercial filters usually return a verdict without explaining which feature triggered it.</p>
+    </article>
+    <article class="card pcard pop" data-at="3">
+      <div class="bar"></div>
+      <div class="pn">03</div>
+      <div class="picon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m16 15 2 2 4-4"/></svg></div>
+      <h3>Manual review does not scale</h3>
+      <p>Users will not inspect every character, especially on a phone, and rules of thumb vary.</p>
+    </article>
+  </div>
+  <div class="trick" data-at="4">
+    <div class="tbar"></div>
+    <div class="trick-lab">THE TRICK, IN ONE LINE</div>
+    <div class="trick-url"><span class="scheme">http://</span><span class="fake">paypal.com</span><span class="at">@</span><span class="host">evil-site.com</span></div>
+    <div class="trick-ann">
+      <div class="a1">looks like a trusted brand</div>
+      <div class="a2" data-at="5">the real host — where the browser goes</div>
+    </div>
+    <div class="trick-explain">The part before '@' looks like a brand. The part after it is the host the browser actually opens.</div>
+    <div class="trick-note" data-at="5">PhishingGuard exposes the trick rule by rule instead of hiding it behind a single warning.</div>
+    <div class="chip trick-chip" data-at="5">SCORE 4 &nbsp;·&nbsp; SUSPICIOUS</div>
+    <div class="trick-code" data-at="5">
+      <div class="tcl">calculateRisk() · L42 · CONDENSED</div>
+      <code><b>if</b> (u.find(<i>'@'</i>) != -1) {</code>
+      <code>&nbsp;&nbsp;score += <b>3</b>; reason += <i>"@ symbol, "</i>; }</code>
+    </div>
+  </div>
+  <footer class="sfoot"><span>PhishingGuard &nbsp;|&nbsp; Programming Fundamentals &nbsp;|&nbsp; Fall 2026</span><span>03 / 16</span></footer>
+  <div class="notes">The core problem is not that users are careless. It is that a URL is technical and the clues are independent. This example looks like PayPal, but the browser goes to evil-site.com. The program is designed to show that mismatch and the other signals behind it. The '@' check alone adds three points; plain HTTP adds one more, giving score 4 — Suspicious.</div>
+</section>
+
+<!-- 04 · OBJECTIVES & SCOPE -->
+<section class="slide content" id="s5" data-steps="6" data-title="Objectives and project scope" data-section="02 · Problem statement">
+  <div class="s-top"></div>
+  <header class="shead">
+    <div class="eyebrow">02 · Problem statement</div>
+    <h1>Objectives and project scope</h1>
+  </header>
+  <img class="slogo" src="assets/logo.png" alt="">
+  <div class="s5-lab">OBJECTIVES</div>
+  <div class="obj" style="top:170px" data-at="1">
+    <div class="obadge">1</div>
+    <div><h3>Make the analysis transparent</h3><p>Apply seven documented rules and show every matched reason.</p></div>
+  </div>
+  <div class="obj" style="top:279px" data-at="2">
+    <div class="obadge">2</div>
+    <div><h3>Produce a repeatable risk score</h3><p>Convert the matched rules into a numeric score and a category.</p></div>
+  </div>
+  <div class="obj" style="top:388px" data-at="3">
+    <div class="obadge">3</div>
+    <div><h3>Keep a usable record store</h3><p>Store up to 100 URLs and support display, search, sort, delete, and report.</p></div>
+  </div>
+  <div class="obj" style="top:496px" data-at="4">
+    <div class="obadge">4</div>
+    <div><h3>Demonstrate core C++ concepts</h3><p>Combine functions, arrays, strings, files, searching, and sorting in one program.</p></div>
+  </div>
+  <div class="scope in pop" data-at="5">
+    <span class="stagnote">MAX = 100 records</span>
+    <h4>IN SCOPE</h4>
+    <ul class="bullets">
+      <li>Single-user console application for http:// and https:// URLs</li>
+      <li>Seven rules, score, category, and reasons</li>
+      <li>100-record local store with search, sort, delete, and report</li>
+      <li>Clear accept/reject messages for invalid or duplicate URLs</li>
+    </ul>
+  </div>
+  <div class="scope out pop" data-at="5">
+    <span class="stagnote">outside the URL string</span>
+    <h4>OUT OF SCOPE</h4>
+    <ul class="bullets">
+      <li>Opening pages, certificates, DNS, or live reputation services</li>
+      <li>Machine learning, browser extension, GUI, or web interface</li>
+      <li>Multi-user accounts, database storage, or cloud sync</li>
+      <li>Automatic link blocking or browser integration</li>
+    </ul>
+  </div>
+  <div class="s5-bound" data-at="6">The boundary is deliberate: one small program, one clear problem, and a result that can be explained in class.</div>
+  <footer class="sfoot"><span>PhishingGuard &nbsp;|&nbsp; Programming Fundamentals &nbsp;|&nbsp; Fall 2026</span><span>04 / 16</span></footer>
+  <div class="notes">The objectives are intentionally measurable. The scope is a single-user console program; we are not claiming to replace a commercial security product. That focused scope is what made the project possible in one semester and what keeps the rule engine understandable.</div>
+</section>
+
+<!-- 05 · REQUIREMENTS & TOOLS -->
+<section class="slide content" id="s6" data-steps="4" data-title="Requirements and tools" data-section="03 · Requirements &amp; methodology">
+  <div class="s-top"></div>
+  <header class="shead">
+    <div class="eyebrow">03 · Requirements &amp; methodology</div>
+    <h1>Requirements and tools</h1>
+    <p class="lede">A modest setup: one laptop, a standard C++17 compiler, and no third-party libraries.</p>
+  </header>
+  <img class="slogo" src="assets/logo.png" alt="">
+  <div class="reqcol pop" style="left:72px" data-at="1">
+    <div class="top"></div>
+    <div class="reqhead"><div class="reqbadge">HW</div><div><h3>Hardware</h3><small>6 items</small></div></div>
+    <ul class="bullets">
+      <li>Laptop or desktop PC</li>
+      <li>1 GHz+ processor, 2 GB RAM</li>
+      <li>100 MB free disk space</li>
+      <li>Keyboard and console display</li>
+      <li>Console window at 80 × 25 or larger</li>
+      <li>No network connection required</li>
+    </ul>
+  </div>
+  <div class="reqcol sw pop" style="left:458px" data-at="2">
+    <div class="top"></div>
+    <div class="reqhead"><div class="reqbadge">SW</div><div><h3>Software</h3><small>6 items</small></div></div>
+    <ul class="bullets">
+      <li>Windows 10 or Windows 11 (64-bit)</li>
+      <li>GNU g++ 16.0.1 / MinGW-w64</li>
+      <li>Visual Studio Code</li>
+      <li>Command Prompt or PowerShell</li>
+      <li>Git (optional) for version control</li>
+      <li>Word and PowerPoint for documents</li>
+    </ul>
+  </div>
+  <div class="reqcol tc pop" style="left:844px" data-at="3">
+    <div class="top"></div>
+    <div class="reqhead"><div class="reqbadge">&lt;/&gt;</div><div><h3>Technologies</h3><small>6 items</small></div></div>
+    <ul class="bullets">
+      <li>C++17, standard library only</li>
+      <li>iostream, fstream, sstream, string</li>
+      <li>Functions and parallel arrays</li>
+      <li>Bubble sort and linear search</li>
+      <li>Input validation and exception handling</li>
+      <li>Pipe-delimited urls.txt file</li>
+    </ul>
+  </div>
+  <div class="buildstrip" data-at="4">
+    <span class="blab">BUILD</span>
+    <div class="buildterm"><span class="prompt">$</span><span class="cmd" id="s6cmd"></span><span class="cursor"></span></div>
+    <div class="bnote"><b>no external packages</b><code>#include &lt;iostream&gt;, &lt;fstream&gt;, &lt;sstream&gt;, &lt;string&gt;</code></div>
+  </div>
+  <footer class="sfoot"><span>PhishingGuard &nbsp;|&nbsp; Programming Fundamentals &nbsp;|&nbsp; Fall 2026</span><span>05 / 16</span></footer>
+  <div class="notes">The hardware requirements are deliberately low because the program is a console application. The only real dependency is a C++17 compiler. We used g++ and VS Code, and all data lives in a plain text file next to the executable. The build is one command, and every library used is part of the C++ standard.</div>
+</section>
+
+<!-- 06 · METHODOLOGY -->
+<section class="slide content" id="s7" data-steps="6" data-title="How the project was built" data-section="03 · Requirements &amp; methodology">
+  <div class="s-top"></div>
+  <header class="shead">
+    <div class="eyebrow">03 · Requirements &amp; methodology</div>
+    <h1>How the project was built</h1>
+    <p class="lede">Five stages, repeated as the program grew. Each function had one owner and a second reviewer.</p>
+  </header>
+  <img class="slogo" src="assets/logo.png" alt="">
+  <div class="stagecard pop" style="left:72px" data-at="1" data-stage="1">
+    <div class="snum">01</div><h3>Plan</h3>
+    <p>Choose the problem, the rules, and the console feature set.</p>
+    <div class="out"><small>OUTPUT</small><b>Rule list + feature list</b></div>
+    <div class="pulsebar"></div>
+  </div>
+  <div class="stagecard pop" style="left:302px" data-at="2" data-stage="2">
+    <div class="snum">02</div><h3>Design</h3>
+    <p>Define the arrays, function boundaries, score weights, and file format.</p>
+    <div class="out"><small>OUTPUT</small><b>Data schema + function map</b></div>
+    <div class="pulsebar"></div>
+  </div>
+  <div class="stagecard pop" style="left:533px" data-at="3" data-stage="3">
+    <div class="snum">03</div><h3>Build</h3>
+    <p>Implement one function at a time and integrate through shared arrays.</p>
+    <div class="out"><small>OUTPUT</small><b>Working C++ program</b></div>
+    <div class="pulsebar"></div>
+  </div>
+  <div class="stagecard pop" style="left:763px" data-at="4" data-stage="4">
+    <div class="snum">04</div><h3>Test</h3>
+    <p>Run normal, boundary, and invalid inputs; compare expected and actual output.</p>
+    <div class="out"><small>OUTPUT</small><b>17-case test log</b></div>
+    <div class="pulsebar"></div>
+  </div>
+  <div class="stagecard pop" style="left:994px" data-at="5" data-stage="5">
+    <div class="snum">05</div><h3>Document</h3>
+    <p>Record the design, tests, screenshots, and division of work.</p>
+    <div class="out"><small>OUTPUT</small><b>Report + presentation</b></div>
+    <div class="pulsebar"></div>
+  </div>
+  <div class="connector" style="left:285px">›</div>
+  <div class="connector" style="left:515px">›</div>
+  <div class="connector" style="left:746px">›</div>
+  <div class="connector" style="left:976px">›</div>
+  <div class="team-panel" data-at="6">
+    <div class="tlab">TEAM WORKING MODEL</div>
+    <div class="team-grid">
+      <div class="ti"><div class="ticon">01</div><div><h4>Ownership</h4><p>Each member implemented and tested a named set of functions.</p></div></div>
+      <div class="ti"><div class="ticon">02</div><div><h4>Integration</h4><p>The group merged through the shared arrays and a single file format.</p></div></div>
+      <div class="ti"><div class="ticon">03</div><div><h4>Verification</h4><p>A second member reviewed every function and the assembled program.</p></div></div>
+    </div>
+  </div>
+  <footer class="sfoot"><span>PhishingGuard &nbsp;|&nbsp; Programming Fundamentals &nbsp;|&nbsp; Fall 2026</span><span>06 / 16</span></footer>
+  <div class="notes">We used an incremental and modular approach. The program started with the data arrays and the menu, then each feature was added and tested. Because every feature touches the same four arrays, integration was the main risk; the team reviewed each other's functions to catch mismatches early.</div>
+</section>
+
+<!-- 07 · SYSTEM DESIGN -->
+<section class="slide content" id="s8" data-steps="5" data-title="Small layers, one shared store" data-section="04 · System design">
+  <div class="s-top"></div>
+  <header class="shead">
+    <div class="eyebrow">04 · System design</div>
+    <h1>Small layers, one shared store</h1>
+  </header>
+  <img class="slogo" src="assets/logo.png" alt="">
+  <div class="arch-wrap" data-at="1">
+    <img class="arch-img" src="assets/architecture.png" alt="Layered architecture: console interface, six feature modules, four parallel arrays and urls.txt">
+    <div class="arch-overlay">
+      <div class="hot user" data-hot="1"></div>
+      <div class="hot iface" data-hot="2"></div>
+      <div class="hot mods" data-hot="3"></div>
+      <div class="hot data" data-hot="4"></div>
+      <div class="hot file" data-hot="4"></div>
+      <span class="tracer t1"></span><span class="tracer t2"></span><span class="tracer t3"></span><span class="tracer t4"></span>
+    </div>
+  </div>
+  <div class="arch-cap" data-at="1">Figure: layered architecture — console interface, six feature modules, four parallel arrays, and urls.txt</div>
+
+  <article class="dcard pop" style="top:140px" data-at="2">
+    <div class="dtag">INTERFACE</div>
+    <h3 class="mono">main()</h3>
+    <p>Numbered menu, input validation, and dispatch to one feature function.</p>
+  </article>
+  <article class="dcard pop" style="top:261px" data-at="3">
+    <div class="dtag">MODULES</div>
+    <h3>add · display · search · sort · delete · report</h3>
+    <p>Each feature reads or updates the same in-memory record store.</p>
+  </article>
+  <article class="dcard pop" style="top:382px" data-at="4">
+    <div class="dtag">DATA</div>
+    <h3 class="mono">In-memory store (MAX = 100)</h3>
+    <p>Four parallel arrays share index i; saveRecords() writes the file.</p>
+  </article>
+  <aside class="dkey pop" data-at="5">
+    <div class="kl">ONE INDEX, FOUR VALUES</div>
+    <div class="krow"><span class="idx">i = 0</span><span>urls[i]</span><span class="arr">→</span><span>scores[i]</span></div>
+    <div class="krow"><span class="idx">i = 0</span><span>classifications[i]</span><span class="arr">→</span><span>reasons[i]</span></div>
+    <div class="kcode"><i>// L7–L9</i> &nbsp;<b>const int</b> MAX = 100;<br><b>string</b> urls[MAX], classifications[MAX], reasons[MAX];</div>
+  </aside>
+  <footer class="sfoot"><span>PhishingGuard &nbsp;|&nbsp; Programming Fundamentals &nbsp;|&nbsp; Fall 2026</span><span>07 / 16</span></footer>
+  <div class="notes">The design has four layers. The interface is a menu in main. Six feature functions implement the operations. The data layer is four parallel arrays, and urls.txt provides persistence. Keeping the arrays parallel is simple but requires every operation to move all four values together, which is why swap and shift helpers matter. The pulsing dots trace one request from the console through a module into the shared store and out to urls.txt.</div>
+</section>
+
+<!-- 08 · WHAT THE PROGRAM CAN DO -->
+<section class="slide content" id="s9" data-steps="6" data-title="What the program can do" data-section="05 · Implementation &amp; demo">
+  <div class="s-top"></div>
+  <header class="shead">
+    <div class="eyebrow">05 · Implementation &amp; demo</div>
+    <h1>What the program can do</h1>
+    <p class="lede">Every feature is reachable from one numbered menu and built from small, testable functions. <b>Press → to inspect each feature beside its code.</b></p>
+  </header>
+  <img class="slogo" src="assets/logo.png" alt="">
+  <div class="features">
+    <button type="button" class="feat" data-k="1">
+      <div class="fhead"><div class="fbadge">01</div><h3>Add and validate</h3></div>
+      <p>Checks protocol, empty input, '|', duplicates, and the 100-record limit.</p>
+      <span class="fcode-tag">addURL()</span>
+    </button>
+    <button type="button" class="feat" data-k="2">
+      <div class="fhead"><div class="fbadge">02</div><h3>Seven-rule risk engine</h3></div>
+      <p>HTTP, '@', punycode, keywords, shorteners, length, and hyphens.</p>
+      <span class="fcode-tag">calculateRisk()</span>
+    </button>
+    <button type="button" class="feat" data-k="3">
+      <div class="fhead"><div class="fbadge">03</div><h3>Classify and explain</h3></div>
+      <p>Safe (0–2), Suspicious (3–5), Phishing (6+), with each reason recorded.</p>
+      <span class="fcode-tag">classify()</span>
+    </button>
+    <button type="button" class="feat" data-k="4">
+      <div class="fhead"><div class="fbadge">04</div><h3>Search, sort, delete</h3></div>
+      <p>Case-insensitive search, bubble sort by URL, and left-shift deletion.</p>
+      <span class="fcode-tag">searchURL() · sortRecords() · deleteURL()</span>
+    </button>
+    <button type="button" class="feat" data-k="5">
+      <div class="fhead"><div class="fbadge">05</div><h3>Persist to urls.txt</h3></div>
+      <p>Load at start-up; save after every add, delete, and sort.</p>
+      <span class="fcode-tag">saveRecords() · loadRecords()</span>
+    </button>
+    <button type="button" class="feat" data-k="6">
+      <div class="fhead"><div class="fbadge">06</div><h3>Summary report</h3></div>
+      <p>Counts records and totals for Safe, Suspicious, and Phishing.</p>
+      <span class="fcode-tag">report()</span>
+    </button>
+  </div>
+  <div class="codebar">
+    <div class="cbstrip">
+      <div class="cscene intro show" data-k="0"><span class="csk">Code bar</span><code>Press → to step through the six features — each card lights up with the actual chunk of C++ behind it.</code><span class="csl">PhishGuard.cpp</span></div>
+      <div class="cscene" data-k="1"><span class="csk">addURL()</span><code><span class="k">if</span> (url.empty()) { cout &lt;&lt; <span class="s">"URL cannot be empty!\n"</span>; <span class="k">return</span>; }</code><span class="csl">L105–109</span></div>
+      <div class="cscene" data-k="2"><span class="csk">calculateRisk()</span><code><span class="k">if</span> (u.find(<span class="s">'@'</span>) != -1) { score += <span class="n">3</span>; reason += <span class="s">"@ symbol, "</span>; }</code><span class="csl">L42</span></div>
+      <div class="cscene" data-k="3"><span class="csk">classify()</span><code><span class="k">if</span> (score &lt;= <span class="n">2</span>) <span class="k">return</span> <span class="s">"Safe"</span>; <span class="k">if</span> (score &lt;= <span class="n">5</span>) <span class="k">return</span> <span class="s">"Suspicious"</span>; <span class="k">return</span> <span class="s">"Phishing"</span>;</code><span class="csl">L86–88</span></div>
+      <div class="cscene" data-k="4"><span class="csk">deleteURL()</span><code><span class="k">for</span> (<span class="t">int</span> i = index; i &lt; recordCount - <span class="n">1</span>; i++) { urls[i] = urls[i + <span class="n">1</span>]; scores[i] = scores[i + <span class="n">1</span>]; }</code><span class="csl">L264–270</span></div>
+      <div class="cscene" data-k="5"><span class="csk">saveRecords()</span><code>file &lt;&lt; urls[i] &lt;&lt; <span class="s">"|"</span> &lt;&lt; scores[i] &lt;&lt; <span class="s">"|"</span> &lt;&lt; classifications[i] &lt;&lt; <span class="s">"|"</span> &lt;&lt; reasons[i] &lt;&lt; <span class="s">"\n"</span>;</code><span class="csl">L164–165</span></div>
+      <div class="cscene" data-k="6"><span class="csk">report()</span><code><span class="k">if</span> (classifications[i] == <span class="s">"Safe"</span>) safe++; <span class="k">else if</span> (classifications[i] == <span class="s">"Phishing"</span>) phishing++; <span class="k">else</span> suspicious++;</code><span class="csl">L325-327</span></div>
+    </div>
+    <div class="cdots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <footer class="sfoot"><span>PhishingGuard &nbsp;|&nbsp; Programming Fundamentals &nbsp;|&nbsp; Fall 2026</span><span>08 / 16</span></footer>
+  <div class="notes">These six cards are the complete feature set. The heart of the program is calculateRisk, which applies the rules and builds the reason string, and classify, which maps the score to a category. Persistence is deliberately simple: a pipe-delimited text file that is rewritten after each change. Each → highlights one feature and shows a real line of its code in the bottom strip; the four code deep dives follow on slides 09–12.</div>
+</section>
+
+<!-- 09 · CODE DEEP-DIVE 1: RISK ENGINE -->
+<section class="slide content" id="s10" data-steps="8" data-title="Inside calculateRisk(): seven rules, one score" data-section="05 · Implementation &amp; demo">
+  <div class="s-top"></div>
+  <header class="shead">
+    <div class="eyebrow">05 · Implementation &amp; demo <span class="cd">Code deep-dive 1</span></div>
+    <h1>Inside calculateRisk(): seven rules, one score</h1>
+    <p class="lede">Every rule adds points and appends its reason. The score is returned; the reason travels back through <span class="lightcode" style="font-size:13px">string &amp;reason</span>. Pick a sample, then press <b>→</b> to scan the rules.</p>
+  </header>
+  <img class="slogo" src="assets/logo.png" alt="">
+  <div class="samplebar">
+    <span class="sbl">SAMPLE</span>
+    <div class="presets" id="s10presets">
+      <button type="button" class="preset" data-key="google">Clean</button>
+      <button type="button" class="preset" data-key="http">HTTP only</button>
+      <button type="button" class="preset" data-key="at">'@' trick</button>
+      <button type="button" class="preset" data-key="puny">Punycode</button>
+      <button type="button" class="preset cur" data-key="long">Long demo</button>
+    </div>
+    <div class="smid"><span class="surl" id="s10url"></span><span class="sreason" id="s10reason"></span></div>
+    <div class="sres"><span class="slab">SCORE</span><span class="sval" id="s10score">0</span><span class="cat off" id="s10cat">—</span></div>
+  </div>
+  <div class="rulesrow">
+    <div class="rulecard" data-rule="http"><span class="rno">RULE 01</span><span class="rpts">+1</span><h4>Plain HTTP</h4><p>Starts with <b>http://</b> instead of HTTPS.</p><span class="rstat">waiting</span></div>
+    <div class="rulecard" data-rule="at"><span class="rno">RULE 02</span><span class="rpts">+3</span><h4>'@' in URL</h4><p>Hides the real host before the last '@'.</p><span class="rstat">waiting</span></div>
+    <div class="rulecard" data-rule="puny"><span class="rno">RULE 03</span><span class="rpts">+3</span><h4>Punycode host</h4><p>Hostname contains the <b>xn--</b> prefix.</p><span class="rstat">waiting</span></div>
+    <div class="rulecard" data-rule="kw"><span class="rno">RULE 04</span><span class="rpts">+1</span><h4>Suspicious keyword</h4><p>login, verify, password, or banking in the URL.</p><span class="rstat">waiting</span></div>
+    <div class="rulecard" data-rule="short"><span class="rno">RULE 05</span><span class="rpts">+3</span><h4>URL shortener</h4><p>Host is bit.ly, tinyurl.com, or t.co.</p><span class="rstat">waiting</span></div>
+    <div class="rulecard" data-rule="long"><span class="rno">RULE 06</span><span class="rpts">+1 / 50</span><h4>Long URL</h4><p>Over 100 chars: 1 point, +1 per extra 50.</p><span class="rstat">waiting</span></div>
+    <div class="rulecard" data-rule="hyph"><span class="rno">RULE 07</span><span class="rpts">+(n−1)</span><h4>Multiple hyphens</h4><p>2+ hyphens in host: count − 1 points.</p><span class="rstat">waiting</span></div>
+  </div>
+  <div class="codefull codewrap codebox" data-nums="26,29–31,33–35,37–38,40,42,44,45–47,48–49,51–55,57–62,64–68,70–75,77–78,80" data-hl="|5|6|7|8-9|10|11|12-13|14-15">
+    <div class="codehead"><span class="dots"><i></i><i></i><i></i></span><span class="fname">calculateRisk()</span><span class="lrange">L24–81 · <b>PhishGuard.cpp</b></span><span class="cbadge">condensed</span></div>
+    <pre class="code sm"></pre>
+    <script type="text/plain" class="src">
+int score = 0;  string u = lower(url);
+int start = u.find("://") + 3;  int end = u.find_first_of("/?#", start);  if (end == -1) end = u.length();
+string host = u.substr(start, end - start);  int atPosition = host.rfind('@');  if (atPosition != -1) host = host.substr(atPosition + 1);
+int portPosition = host.find(':');  if (portPosition != -1) host = host.substr(0, portPosition);
+if (u.find("http://") == 0) { score += 1; reason += "HTTP, "; }
+if (u.find('@') != -1) { score += 3; reason += "@ symbol, "; }
+if (host.find("xn--") != string::npos) { score += 3; reason += "Punycode, "; }
+if (u.find("login") != string::npos || u.find("verify") != string::npos ||
+    u.find("password") != string::npos || u.find("banking") != string::npos) { score += 1; reason += "Suspicious keyword, "; }
+if (host == "bit.ly" || host == "tinyurl.com" || host == "t.co") { score += 3; reason += "URL shortener, "; }
+if (url.length() > 100) { int lengthPoints = 1 + (url.length() - 100) / 50; score += lengthPoints; reason += "Long URL (" + to_string(lengthPoints) + " points), "; }
+int hyphenCount = 0;  for (int i = 0; i < host.length(); i++) if (host[i] == '-') hyphenCount++;
+if (hyphenCount >= 2) { int hyphenPoints = hyphenCount - 1; score += hyphenPoints; reason += "Multiple domain hyphens (" + to_string(hyphenCount) + "), "; }
+if (reason.empty()) reason = "No suspicious indicators";  else reason.erase(reason.length() - 2);
+return score;
+    </script>
+  </div>
+  <footer class="sfoot"><span>PhishingGuard &nbsp;|&nbsp; Programming Fundamentals &nbsp;|&nbsp; Fall 2026</span><span>09 / 16</span></footer>
+  <div class="notes">This is the heart of the program. calculateRisk lowercases the URL once, isolates the hostname, then applies seven independent rules. Each match adds points and appends a short reason. The default sample is the long, keyword-heavy URL from the demo: plain HTTP adds 1, a suspicious keyword adds 1, the 4 hyphens in the host add 3, and the long URL adds 1 — total 6, which classify() maps to Phishing. Step through with → to watch the score accumulate, and click a sample chip to test a different URL.</div>
+</section>
+
+<!-- 10 · CODE DEEP-DIVE 2: STORAGE (SAVE + LOAD) -->
+<section class="slide content" id="sStorage" data-steps="4" data-title="Storage: one line per record in urls.txt" data-section="05 · Implementation &amp; demo">
+  <div class="s-top"></div>
+  <header class="shead">
+    <div class="eyebrow">05 · Implementation &amp; demo <span class="cd">Code deep-dive 2</span></div>
+    <h1>Storage: one line per record in urls.txt</h1>
+    <p class="lede">After every change, <b>saveRecords()</b> rewrites the whole file; at start-up, <b>loadRecords()</b> reads it back. Each line is one record — four fields separated by a pipe. <b>Press → to follow a record out and back.</b></p>
+  </header>
+  <img class="slogo" src="assets/logo.png" alt="">
+  <div class="storebar">
+    <span class="rbl">FILE</span>
+    <span class="rfile">urls.txt</span>
+    <span class="rdesc">one record per line</span>
+    <span class="rcount">recordCount = <b>4</b></span>
+    <span class="rstate" id="storestate">on disk</span>
+  </div>
+  <div class="filecard">
+    <div class="filehead">
+      <span>line</span><span>urls[i]</span><span class="fh-sep">|</span><span class="fh-score">scores[i]</span><span class="fh-sep">|</span><span class="fh-cat">classifications[i]</span><span class="fh-sep">|</span><span>reasons[i]</span>
+    </div>
+    <div class="filerows" id="storerows"></div>
+  </div>
+  <div class="rectrace storetrace">
+    <div class="rt-lab">PERSISTENCE TRACE <span>four arrays ↔ urls.txt</span></div>
+    <div id="storetrace"></div>
+  </div>
+  <div class="rec-code-a codewrap codebox" data-nums="154,156-159,162,164,165,166,168" data-hl="|4-5|1-7||">
+    <div class="codehead"><span class="dots"><i></i><i></i><i></i></span><span class="fname">saveRecords()</span><span class="lrange">L152–169 · <b>write file</b></span><span class="cbadge">condensed</span></div>
+    <pre class="code"></pre>
+    <script type="text/plain" class="src">
+ofstream file("urls.txt");
+if (!file) { cout << "Error saving file!\n"; return; }
+for (int i = 0; i < recordCount; i++) {
+    file << urls[i] << "|" << scores[i] << "|"
+         << classifications[i] << "|" << reasons[i] << "\n";
+}
+file.close();
+    </script>
+  </div>
+  <div class="rec-code-b codewrap codebox" data-nums="174,175,177,179-180,182,182,182,182,184,186,187,189,191,192,193,194,196" data-hl="|||1-8|9-14">
+    <div class="codehead"><span class="dots"><i></i><i></i><i></i></span><span class="fname">loadRecords()</span><span class="lrange">L172–197 · <b>read file</b></span><span class="cbadge">condensed</span></div>
+    <pre class="code"></pre>
+    <script type="text/plain" class="src">
+ifstream file("urls.txt");
+string line;
+while (getline(file, line) && recordCount < MAX) {
+    stringstream ss(line);  string scoreText;
+    if (getline(ss, urls[recordCount], '|') &&
+        getline(ss, scoreText, '|') &&
+        getline(ss, classifications[recordCount], '|') &&
+        getline(ss, reasons[recordCount])) {
+        try {
+            scores[recordCount] = stoi(scoreText);
+            recordCount++;
+        } catch (...) {
+            cout << "Skipping invalid record in file.\n";
+        }
+    }
+}
+file.close();
+    </script>
+  </div>
+  <footer class="sfoot"><span>PhishingGuard &nbsp;|&nbsp; Programming Fundamentals &nbsp;|&nbsp; Fall 2026</span><span>10 / 16</span></footer>
+  <div class="notes">Storage is deliberately simple: one text file, one record per line, four fields separated by pipe characters. saveRecords() opens urls.txt with ofstream, which truncates the old contents, then writes urls[i], scores[i], classifications[i], and reasons[i] for every record and closes the file. It runs after every add, delete, and sort, so the file always mirrors memory. loadRecords() runs once in main() at start-up: it opens the same file with ifstream, reads line by line while recordCount &lt; MAX, wraps each line in a stringstream, and splits out the four fields with getline(..., '|'). The score arrives as text, so stoi() converts it inside a try block; recordCount only increments when that succeeds. At step 4 a corrupted line with score "abc" throws, catch(...) prints "Skipping invalid record in file.", and the loop moves on — four valid records are still loaded. Because gate 3 of addURL() rejects any URL containing '|', the delimiter can never appear inside a field.</div>
+</section>
+
+<!-- 11 · CODE DEEP-DIVE 3: SEARCHING RECORDS -->
+<section class="slide content" id="sSearch" data-steps="3" data-title="Searching records: linear search, one query" data-section="05 · Implementation &amp; demo">
+  <div class="s-top"></div>
+  <header class="shead">
+    <div class="eyebrow">05 · Implementation &amp; demo <span class="cd">Code deep-dive 3</span></div>
+    <h1>Searching records: linear search, one query</h1>
+    <p class="lede">Search walks the stored URLs from index 0 and stops at the first match. Both sides pass through <span class="lightcode" style="font-size:13px">lower()</span>, so case does not matter.</p>
+  </header>
+  <img class="slogo" src="assets/logo.png" alt="">
+  <div class="recbar">
+    <span class="rbl">SEARCH</span>
+    <span class="rquery"><span class="lit">"http://paypal.com@evil-site.com"</span></span>
+    <span class="rstate" id="searchstate">idle</span>
+  </div>
+  <div class="reccard">
+    <div class="rechead"><span>i</span><span>urls[i]</span><span>score</span><span>classification</span><span>reasons[i]</span></div>
+    <div class="recrows" id="searchrows"></div>
+  </div>
+  <div class="rectrace">
+    <div class="rt-lab">LINEAR SEARCH TRACE <span>i = 0 → recordCount − 1</span></div>
+    <div id="searchtrace"></div>
+  </div>
+  <div class="rec-code codewrap codebox" data-nums="297,298,299,304,306,308,310,311,312,313,314,316,317" data-hl="|4-5|5|5-9">
+    <div class="codehead"><span class="dots"><i></i><i></i><i></i></span><span class="fname">searchURL()</span><span class="lrange">L297–317 · <b>linear search</b></span><span class="cbadge">condensed</span></div>
+    <pre class="code"></pre>
+    <script type="text/plain" class="src">
+void searchURL()
+{
+    string search;  getline(cin, search);
+    for (int i = 0; i < recordCount; i++) {
+        if (lower(urls[i]) == lower(search)) {
+            cout << "\nURL found!" << "\nScore: " << scores[i];
+            cout << "\nClassification: " << classifications[i];
+            cout << "\nReasons: " << reasons[i] << "\n";
+            return;  // stop at the first match
+        }
+    }
+    cout << "URL not found!\n";
+}
+    </script>
+  </div>
+  <div class="rectip">
+    <div class="tip-l">WHY IT WORKS</div>
+    <ul>
+      <li><b>Case-insensitive:</b> both the stored URL and the query call <code>lower()</code> before comparing.</li>
+      <li><b>Stops early:</b> <code>return;</code> prints that index's score, classification, and reasons, then leaves the function.</li>
+      <li><b>Cost:</b> O(1) best case at index 0, O(n) worst case when every record is checked.</li>
+    </ul>
+  </div>
+  <footer class="sfoot"><span>PhishingGuard &nbsp;|&nbsp; Programming Fundamentals &nbsp;|&nbsp; Fall 2026</span><span>11 / 16</span></footer>
+  <div class="notes">searchURL() is a linear search across the parallel arrays. It reads a query, then walks i from 0 to recordCount - 1 and compares lower(urls[i]) with lower(search), so matching ignores case. Index 0 (Google) and index 1 (example.com) do not match. At index 2 the stored PayPal trick URL matches: the function prints URL found, score 4, classification Suspicious, and the recorded reasons "HTTP, @ symbol", then returns immediately so index 3 is never checked. If the loop finishes without a match it prints URL not found. Best case O(1), worst case O(n).</div>
+</section>
+
+<!-- 12 · CODE DEEP-DIVE 4: SORTING RECORDS -->
+<section class="slide content" id="sSort" data-steps="3" data-title="Sorting records: bubble sort moves whole rows" data-section="05 · Implementation &amp; demo">
+  <div class="s-top"></div>
+  <header class="shead">
+    <div class="eyebrow">05 · Implementation &amp; demo <span class="cd">Code deep-dive 4</span></div>
+    <h1>Sorting records: bubble sort moves whole rows</h1>
+    <p class="lede">Bubble sort compares neighboring lowercased URLs and swaps them into alphabetical order. Each swap moves all four arrays at the same index together.</p>
+  </header>
+  <img class="slogo" src="assets/logo.png" alt="">
+  <div class="recbar">
+    <span class="rbl">PASS i = 0</span>
+    <span class="rquery"><span class="lit">if (lower(urls[j]) &gt; lower(urls[j + 1])) swapRecords(j, j + 1);</span></span>
+    <span class="rstate" id="sortstate">unsorted</span>
+  </div>
+  <div class="reccard">
+    <div class="rechead"><span>i</span><span>urls[i]</span><span>score</span><span>classification</span><span>reasons[i]</span></div>
+    <div class="recrows" id="sortrows"></div>
+  </div>
+  <div class="rectrace">
+    <div class="rt-lab">BUBBLE-SORT PASS <span>j scans left → right</span></div>
+    <div id="sorttrace"></div>
+  </div>
+  <div class="rec-code-a codewrap codebox" data-nums="221,223,225,227,229,230,231,232,233,234,235" data-hl="|3-5|3-5|9-10">
+    <div class="codehead"><span class="dots"><i></i><i></i><i></i></span><span class="fname">sortRecords()</span><span class="lrange">L221–235 · <b>bubble sort</b></span><span class="cbadge">condensed</span></div>
+    <pre class="code"></pre>
+    <script type="text/plain" class="src">
+void sortRecords() {
+    for (int i = 0; i < recordCount - 1; i++) {
+        for (int j = 0; j < recordCount - i - 1; j++) {
+            if (lower(urls[j]) > lower(urls[j + 1])) {
+                swapRecords(j, j + 1);
+            }
+        }
+    }
+    saveRecords();
+    cout << "Records sorted successfully!\n";
+}
+    </script>
+  </div>
+  <div class="rec-code-b codewrap codebox" data-nums="200,201,204,208,210,212,213,214,216,218,219" data-hl="|3-10|3-10|">
+    <div class="codehead"><span class="dots"><i></i><i></i><i></i></span><span class="fname">swapRecords()</span><span class="lrange">L200–219 · <b>all four arrays</b></span><span class="cbadge">condensed</span></div>
+    <pre class="code"></pre>
+    <script type="text/plain" class="src">
+void swapRecords(int a, int b) {
+    string tempStr;  int tempScore;
+    tempStr = urls[a];  urls[a] = urls[b];  urls[b] = tempStr;
+    tempScore = scores[a];  scores[a] = scores[b];
+    scores[b] = tempScore;
+    tempStr = classifications[a];
+    classifications[a] = classifications[b];
+    classifications[b] = tempStr;
+    tempStr = reasons[a];  reasons[a] = reasons[b];
+    reasons[b] = tempStr;
+}
+    </script>
+  </div>
+  <footer class="sfoot"><span>PhishingGuard &nbsp;|&nbsp; Programming Fundamentals &nbsp;|&nbsp; Fall 2026</span><span>12 / 16</span></footer>
+  <div class="notes">sortRecords() is a bubble sort. The inner loop compares neighboring URLs with lower() and calls swapRecords(j, j + 1) whenever the left URL is alphabetically larger. In this pass, Google swaps with example.com, then Google's whole record swaps with paypal.com. The next comparison finds google before punycode, so no swap is needed and the pass ends with example, paypal, google, punycode. swapRecords is the important helper: it swaps urls, scores, classifications and reasons at the same two indices, so each URL keeps its own score, category and reasons. sortRecords then calls saveRecords() to rewrite urls.txt in the new order.</div>
+</section>
+
+<!-- 13 · PROJECT DEMONSTRATION -->
+<section class="slide content" id="s12" data-steps="4" data-title="Project demonstration" data-section="05 · Implementation &amp; demo">
+  <div class="s-top"></div>
+  <header class="shead">
+    <div class="eyebrow">05 · Implementation &amp; demo</div>
+    <h1>Project demonstration</h1>
+  </header>
+  <img class="slogo" src="assets/logo.png" alt="">
+  <div class="demo-lede">Actual output from <b>PhishGuard.exe</b>, compiled with g++ and run with the six-record demonstration set.</div>
+
+  <div class="shot-wrap" style="left:72px;top:170px;width:605px;height:179px" data-at="1">
+    <img class="shot" src="assets/demo_add.png" alt="Console output: adding the long keyword-heavy URL gives score 6, Phishing" style="left:0;top:0;width:605px">
+    <span class="scanline"></span>
+  </div>
+  <div class="demo-cap" style="left:72px;top:357px;width:605px" data-at="1">Adding a long, keyword-heavy URL: score 6 → Phishing, with four recorded reasons.<b>addURL() · L134–143</b></div>
+
+  <div class="shot-wrap" style="left:72px;top:402px;width:605px;height:164px" data-at="2">
+    <img class="shot" src="assets/demo_report.png" alt="Console output: report shows total URLs 6, Safe 2, Suspicious 2, Phishing 2" style="left:0;top:0;width:605px">
+    <span class="scanline"></span>
+  </div>
+  <div class="demo-cap" style="left:72px;top:574px;width:605px" data-at="2">report() summarises the store: 6 records — 2 Safe, 2 Suspicious, 2 Phishing.<b>report() · L323–334</b></div>
+
+  <div class="shot-wrap" style="left:715px;top:170px;width:494px;height:361px" data-at="3">
+    <img class="shot" src="assets/demo_display.png" alt="Console output: displayRecords lists stored records with score, classification and reasons" style="left:0;top:0;width:494px">
+    <span class="scanline"></span>
+  </div>
+  <div class="demo-cap" style="left:715px;top:548px;width:494px" data-at="3">displayRecords() lists stored records with their score, category, and reason.<b>L286–293</b></div>
+
+  <div class="demo-chips" data-at="4">
+    <span class="chip c-red" style="width:206px">SCORE 6 &nbsp;·&nbsp; PHISHING</span>
+    <span class="chip c-green" style="width:256px">17 / 17 TESTS PASSED</span>
+    <span class="chip c-teal" style="width:294px">SURVIVES RESTART</span>
+  </div>
+  <footer class="sfoot"><span>PhishingGuard &nbsp;|&nbsp; Programming Fundamentals &nbsp;|&nbsp; Fall 2026</span><span>13 / 16</span></footer>
+  <div class="notes">This is the working program, not a mock-up. The left screenshot adds a deliberately long URL that collects four signals and becomes Phishing. The report shows the class totals. On the right, displayRecords shows the stored records with their scores and reasons. The file is reloaded at start-up, so the data survives a restart.</div>
+</section>
+
+<!-- 14 · TESTING & RESULTS -->
+<section class="slide content" id="s14" data-steps="7" data-title="Tested against known cases" data-section="06 · Testing &amp; results">
+  <div class="s-top"></div>
+  <header class="shead">
+    <div class="eyebrow">06 · Testing &amp; results</div>
+    <h1>Tested against known cases</h1>
+  </header>
+  <img class="slogo" src="assets/logo.png" alt="">
+  <div class="kpis" data-at="1">
+    <div class="kpi"><b><span class="count" data-count="17">0</span></b><span>test cases</span></div>
+    <div class="kpi"><b><span class="count" data-count="17">0</span></b><span>passed</span></div>
+    <div class="kpi"><b><span class="count" data-count="100">0</span>%</b><span>pass rate</span></div>
+    <div class="kpi"><b><span class="count" data-count="6">0</span></b><span>sample URLs</span></div>
+  </div>
+  <div class="test-table">
+    <div class="tt-row th" data-at="2"><div>URL</div><div>Score</div><div>Category</div></div>
+    <div class="tt-row r0 safe" data-at="2"><div class="turl">https://www.google.com</div><div class="tsc">0</div><div class="tcat"><b>Safe</b></div></div>
+    <div class="tt-row r1 safe" data-at="3"><div class="turl">http://example.com</div><div class="tsc">1</div><div class="tcat"><b>Safe</b></div></div>
+    <div class="tt-row r0 susp" data-at="4"><div class="turl">http://paypal.com@evil-site.com</div><div class="tsc">4</div><div class="tcat"><b>Suspicious</b></div></div>
+    <div class="tt-row r1 phish" data-at="5"><div class="turl">https://xn--pypal-4ve.com/login</div><div class="tsc">6</div><div class="tcat"><b>Phishing</b></div></div>
+  </div>
+  <div class="verified" data-at="6">
+    <h4>WHAT WAS VERIFIED</h4>
+    <ul class="bullets">
+      <li>Scores matched the rules for every sample.</li>
+      <li>All three category thresholds behaved correctly.</li>
+      <li>Duplicates and the 100-record limit were rejected.</li>
+      <li>Records survived sort, delete, and restart.</li>
+      <li>All 17 cases matched the expected results.</li>
+    </ul>
+  </div>
+  <div class="limits" data-at="7">
+    <h4>LIMITATIONS</h4>
+    <p>The analysis is static and URL-only. It does not open the page, inspect certificates or DNS, query a reputation service, or detect Unicode homographs. It is a teaching demonstrator, not a production filter.</p>
+  </div>
+  <div class="test-foot" data-at="7">Expected and actual results matched for all 17 cases, including invalid input, duplicates, capacity, and persistence.</div>
+  <footer class="sfoot"><span>PhishingGuard &nbsp;|&nbsp; Programming Fundamentals &nbsp;|&nbsp; Fall 2026</span><span>14 / 16</span></footer>
+  <div class="notes">Testing covered the rule engine, the thresholds, the menu boundary cases, and persistence. Seventeen cases passed. The table shows one representative URL per category — scores 0 and 1 are Safe, 4 is Suspicious, and 6 is Phishing. The important limitation is that the program judges only the URL string; it does not visit the page or check certificates.</div>
+</section>
+
+<!-- 15 · CONCLUSION & FUTURE WORK -->
+<section class="slide content" id="s15" data-steps="6" data-title="Conclusion and future improvements" data-section="06 · Testing &amp; results">
+  <div class="s-top"></div>
+  <header class="shead">
+    <div class="eyebrow">06 · Testing &amp; results</div>
+    <h1>Conclusion and future improvements</h1>
+  </header>
+  <img class="slogo" src="assets/logo.png" alt="">
+  <div class="concl-lab" data-at="1">CONCLUSION</div>
+  <ul class="bullets concl-list">
+    <li data-at="1"><b>A complete, working C++ application</b> that turns a URL into a transparent risk decision.</li>
+    <li data-at="2"><b>Seven rules, one score, three categories,</b> and a recorded reason for every match.</li>
+    <li data-at="3"><b>A persistent local record store</b> with search, sort, delete, and summary reporting.</li>
+    <li data-at="4"><b>All 17 tests passed</b> and every objective in the proposal was met.</li>
+  </ul>
+  <div class="concl-badge" data-at="5">✓ &nbsp; ALL OBJECTIVES ACHIEVED</div>
+  <aside class="future pop" data-at="6">
+    <div class="ftop"></div>
+    <div class="flab">FUTURE IMPROVEMENTS</div>
+    <div class="fitem">
+      <div class="fnum">1</div>
+      <div><h3>Reputation APIs</h3><p>Check Google Safe Browsing, PhishTank, or VirusTotal alongside local rules — external evidence without losing the local explanations.</p></div>
+    </div>
+    <div class="fitem">
+      <div class="fnum">2</div>
+      <div><h3>Unicode awareness</h3><p>Detect homographs and mixed scripts, not just the <span class="lightcode" style="font-size:11px">xn--</span> prefix.</p></div>
+    </div>
+    <div class="fitem">
+      <div class="fnum">3</div>
+      <div><h3>A graphical front end</h3><p>Add a desktop or web interface with clickable history and colour-coded results.</p></div>
+    </div>
+    <div class="fitem">
+      <div class="fnum">4</div>
+      <div><h3>Safer storage</h3><p>Hash or encrypt records and support CSV/PDF export for awareness campaigns.</p></div>
+    </div>
+  </aside>
+  <footer class="sfoot"><span>PhishingGuard &nbsp;|&nbsp; Programming Fundamentals &nbsp;|&nbsp; Fall 2026</span><span>15 / 16</span></footer>
+  <div class="notes">The project met its objectives: a complete application, a transparent rule engine, persistent records, and a tested result. Every test case passed and the program is easy to demonstrate live. The most valuable next step would be a reputation API, because it adds real-world evidence without losing the local explanations. Unicode-aware checks and a simple graphical front end would make the tool easier to use outside the lab.</div>
+</section>
+
+<!-- 16 · THANK YOU -->
+<section class="slide dark thanks" id="s17" data-steps="0" data-title="Thank You — Questions &amp; Answers" data-section="Closing">
+  <div class="edgebar"></div>
+  <svg class="hexdeco" style="left:760px;top:0;width:566px;height:644px" viewBox="0 0 566 644" aria-hidden="true">
+    <polygon class="hx" points="141,6 425,6 558,322 425,638 141,638 8,322"/>
+    <polygon class="hx2" points="156,42 410,42 524,322 410,602 156,602 42,322"/>
+  </svg>
+  <div class="t-copy">
+    <div class="kicker">THANK YOU</div>
+    <h1>Thank You</h1>
+    <div class="qa">Questions &amp; Answers</div>
+    <div class="qsub">We would be glad to walk through the code, the rule weights, or any test case.</div>
+    <div class="rule"></div>
+    <div class="lab">PHISHINGGUARD &nbsp;·&nbsp; TEAM</div>
+    <div class="names">Saad Ahmad (Leader)<i>·</i>Saadullah Malik<i>·</i>Soban Ali<i>·</i>M. Ali<i>·</i>M. Umar</div>
+    <div class="meta">BS Cyber Security &nbsp;·&nbsp; Programming Fundamentals (PF) &nbsp;|&nbsp; 1st Semester / Fall 2026 &nbsp;·&nbsp; 13 December 2026<br>Department of Computer Science &nbsp;·&nbsp; Air University, Aerospace &amp; Aviation Campus Kamra</div>
+    <div class="topics">
+      <span>calculateRisk() · L24–81</span><span>classify() · L86–88</span><span>addURL() · L134–143</span><span>searchURL() · L297–317</span><span>sortRecords() · L221–235</span><span>swapRecords() · L200–219</span><span>deleteURL() · L262–272</span><span>saveRecords() · L152–169</span><span>loadRecords() · L172–197</span>
+    </div>
+  </div>
+  <div class="thanks-art">
+    <div class="fcode a">score += 3; // L42</div>
+    <div class="fcode b">if (score &gt;= 6) return "Phishing";</div>
+    <div class="tile"><img src="assets/logo.png" alt="PhishingGuard shield logo"></div>
+    <div class="fcode c">recordCount--; // L271</div>
+    <div class="fcode d">saveRecords(); // L143</div>
+    <div class="fcode e">swapRecords(j, j + 1); // L228</div>
+    <div class="thanks-cap"><b>PhishingGuard</b><span>A Menu-Driven C++ Program</span></div>
+  </div>
+  <div class="notes">Thank you. We are happy to take questions about the rule design, the file format, the test cases, or the division of work. The four code slides (risk engine, storage, searching, and sorting) stay available if you would like to walk through a specific function.</div>
+</section>
+
+<!-- /SLIDES -->
+  </div>
+</div>
+<div id="bar"><i></i></div>
+<div id="hud">
+  <div id="brand"><img src="assets/logo.png" alt=""> PhishingGuard <span>·</span> Project Presentation</div>
+  <div id="hint"><kbd>→</kbd> build / next · <kbd>←</kbd> back · <kbd>N</kbd> speaker notes · <kbd>O</kbd> overview · <kbd>F</kbd> full screen</div>
+  <div id="nav">
+    <span id="stepno">Build <b>0 / 0</b></span>
+    <button class="hbtn" id="notesbtn" aria-label="Toggle speaker notes" title="Speaker notes (N)">Notes</button>
+    <button class="hbtn" id="ovbtn" aria-label="Open slide overview" title="Overview (O)">Overview</button>
+    <button class="hbtn" id="fsbtn" aria-label="Toggle full screen" title="Full screen (F)">⛶</button>
+    <button id="prev" aria-label="Previous slide or step" title="Back (←)">←</button>
+    <span id="pageno">01 / 16</span>
+    <button id="next" aria-label="Next slide or step" title="Next (→)">→</button>
+  </div>
+</div>
+<aside id="notes" aria-live="polite">
+  <div class="nk" id="notesk">SPEAKER NOTES</div>
+  <h4 id="notest">—</h4>
+  <div class="nb" id="notesb"></div>
+  <div class="nfoot"><span><kbd>N</kbd> or <kbd>Esc</kbd> to close</span><span id="notesstep"></span></div>
+</aside>
+<div id="overview" aria-hidden="true">
+  <header>
+    <div><h3>Slide overview</h3><p>Jump to any slide — click a card or press <kbd>Esc</kbd> to close.</p></div>
+    <button class="ovclose" id="ovclose">Close (Esc)</button>
+  </header>
+  <div id="ovgrid"></div>
+</div>
+<div id="toast"></div>
+<noscript><p style="color:#fff;padding:24px">This presentation needs JavaScript enabled.</p></noscript>
+<script>
+(() => {
+'use strict';
+/* ============================================================
+   PhishingGuard — project presentation engine
+   ============================================================ */
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const pad2 = n => String(n).padStart(2, '0');
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const asciiLower = s => String(s).replace(/[A-Z]/g, c => String.fromCharCode(c.charCodeAt(0) + 32));
+const STILL = new URLSearchParams(location.search).get('still') === '1' ||
+  (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+if (STILL) document.body.classList.add('still');
+
+/* ---------- condensed C++ highlighter ---------- */
+const CTRL = new Set(['if','else','for','while','do','return','using','namespace','const','break','continue','switch','case','default','new','delete','true','false','nullptr']);
+const TYPES = new Set(['int','string','void','bool','char','long','double','float','unsigned','size_t','ofstream','ifstream','fstream','stringstream']);
+
+function paintInline(line){
+  let out = '', last = 0, m;
+  const re = /("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(\/\/.*$)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)/g;
+  while ((m = re.exec(line))){
+    if (m.index > last) out += esc(line.slice(last, m.index));
+    const tok = m[0];
+    if (m[1]) out += '<span class="s">' + esc(tok) + '</span>';
+    else if (m[2]) out += '<span class="c">' + esc(tok) + '</span>';
+    else if (m[3]) out += '<span class="n">' + esc(tok) + '</span>';
+    else {
+      if (CTRL.has(tok)) out += '<span class="k">' + esc(tok) + '</span>';
+      else if (TYPES.has(tok)) out += '<span class="t">' + esc(tok) + '</span>';
+      else if (/^\s*\(/.test(line.slice(re.lastIndex))) out += '<span class="f">' + esc(tok) + '</span>';
+      else out += esc(tok);
+    }
+    last = re.lastIndex;
+  }
+  if (last < line.length) out += esc(line.slice(last));
+  return out;
+}
+function paint(text){
+  return String(text).split('\n').map(line => {
+    const inc = /^(\s*)(#\s*include)(\s*)(<[^>]*>|"[^"]*")/.exec(line);
+    if (inc){
+      return inc[1] + '<span class="p">' + esc(inc[2]) + '</span>' + inc[3] +
+        '<span class="s">' + esc(inc[4]) + '</span>' + paintInline(line.slice(inc[0].length));
+    }
+    return paintInline(line);
+  }).join('\n');
+}
+
+function buildCodeBoxes(){
+  $$('script.src').forEach(script => {
+    const host = script.closest('.codebox') || script.closest('.codewrap') || script.parentElement;
+    const pre = host && host.querySelector('pre.code');
+    if (!pre) return;
+    const raw = script.textContent.replace(/^\r?\n/, '').replace(/\s+$/, '');
+    const lines = raw.split(/\r?\n/);
+    const nums = host.dataset.nums ? host.dataset.nums.split(',').map(s => s.trim()) : null;
+    pre.innerHTML = lines.map((line, i) => {
+      const no = nums && nums[i] != null ? nums[i] : String(i + 1);
+      return '<div class="cl" data-n="' + (i + 1) + '"><span class="no">' + esc(no) +
+        '</span><span class="tx">' + paint(line) + '</span></div>';
+    }).join('');
+    pre.dataset.lines = String(lines.length);
+  });
+}
+
+function lineHL(slide, n){
+  $$('.codebox[data-hl]', slide).forEach(box => {
+    const parts = box.dataset.hl.split('|');
+    const spec = parts[Math.min(n, parts.length - 1)] || '';
+    const on = new Set();
+    spec.split(',').forEach(tok => {
+      tok = tok.trim();
+      if (!tok) return;
+      const m = /^(\d+)\s*[–\-]\s*(\d+)$/.exec(tok);
+      if (m){ for (let i = +m[1]; i <= +m[2]; i++) on.add(i); }
+      else if (/^\d+$/.test(tok)) on.add(+tok);
+    });
+    box.classList.toggle('focus', on.size > 0);
+    $$('.cl', box).forEach(cl => cl.classList.toggle('hl', on.has(+cl.dataset.n)));
+  });
+}
+
+/* ---------- number animation ---------- */
+function countTo(el, from, to, dur, instant){
+  const tok = (el._ct = (el._ct || 0) + 1);
+  if (instant || STILL || dur <= 0){ el.textContent = String(to); return; }
+  const t0 = performance.now();
+  const tick = t => {
+    if (el._ct !== tok) return;
+    const p = Math.min(1, (t - t0) / dur);
+    const e = 1 - Math.pow(1 - p, 3);
+    el.textContent = String(Math.round(from + (to - from) * e));
+    if (p < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+/* ============================================================
+   URL risk model — mirrors calculateRisk() + classify()
+   ============================================================ */
+const SAMPLES = {
+  google: 'https://www.google.com',
+  http:   'http://example.com',
+  at:     'http://paypal.com@evil-site.com',
+  puny:   'https://xn--pypal-4ve.com/login',
+  long:   'http://secure-login-verify-account-update.example.com/account/confirm/identity/verification/secure/banking/login/session/update/required'
+};
+const KEYS = ['login', 'verify', 'password', 'banking'];
+
+function analyzeURL(raw){
+  const url = String(raw == null ? '' : raw);
+  const u = asciiLower(url);
+  const start = u.indexOf('://') + 3;            // -1 + 3 behaves like C++ npos + 3
+  let end = -1;
+  for (const ch of ['/', '?', '#']){
+    const p = u.indexOf(ch, start);
+    if (p !== -1 && (end === -1 || p < end)) end = p;
+  }
+  if (end === -1) end = u.length;
+  let host = u.slice(start, end);
+  const atPos = host.lastIndexOf('@');
+  if (atPos !== -1) host = host.slice(atPos + 1);
+  const portPos = host.indexOf(':');
+  if (portPos !== -1) host = host.slice(0, portPos);
+
+  const rules = [];
+  let score = 0;
+  let hit, pts;
+  // 01 · plain HTTP
+  hit = u.indexOf('http://') === 0; pts = hit ? 1 : 0;
+  rules.push({ key:'http', hit, points:pts, base:'+1', line:'L40', reason:'HTTP' }); score += pts;
+  // 02 · '@' in URL
+  hit = u.indexOf('@') !== -1; pts = hit ? 3 : 0;
+  rules.push({ key:'at', hit, points:pts, base:'+3', line:'L42', reason:"@ symbol" }); score += pts;
+  // 03 · punycode
+  hit = host.indexOf('xn--') !== -1; pts = hit ? 3 : 0;
+  rules.push({ key:'puny', hit, points:pts, base:'+3', line:'L44', reason:'Punycode' }); score += pts;
+  // 04 · suspicious keyword
+  hit = KEYS.some(k => u.indexOf(k) !== -1); pts = hit ? 1 : 0;
+  rules.push({ key:'kw', hit, points:pts, base:'+1', line:'L45–49', reason:'Suspicious keyword' }); score += pts;
+  // 05 · URL shortener
+  hit = host === 'bit.ly' || host === 'tinyurl.com' || host === 't.co'; pts = hit ? 3 : 0;
+  rules.push({ key:'short', hit, points:pts, base:'+3', line:'L51–55', reason:'URL shortener' }); score += pts;
+  // 06 · long URL
+  const len = url.length;
+  const longPts = len > 100 ? 1 + Math.floor((len - 100) / 50) : 0;
+  rules.push({ key:'long', hit:longPts > 0, points:longPts, base:'+1/50', line:'L57–62', reason:'Long URL (' + longPts + ' points)' }); score += longPts;
+  // 07 · multiple hyphens in host
+  let hyphenCount = 0;
+  for (let i = 0; i < host.length; i++) if (host[i] === '-') hyphenCount++;
+  const hyphPts = hyphenCount >= 2 ? hyphenCount - 1 : 0;
+  rules.push({ key:'hyph', hit:hyphPts > 0, points:hyphPts, base:'+(n−1)', line:'L64–75', reason:'Multiple domain hyphens (' + hyphenCount + ')' }); score += hyphPts;
+
+  const hitRules = rules.filter(r => r.hit);
+  const reason = hitRules.length ? hitRules.map(r => r.reason).join(', ') : 'No suspicious indicators';
+  const category = score <= 2 ? 'Safe' : (score <= 5 ? 'Suspicious' : 'Phishing');
+  return { url, u, host, start, end, atPos, portPos, hyphenCount, len, rules, hitRules, hits:hitRules.length, score, reason, category };
+}
+const CAT_COLOR = { Safe:'#2e8b5f', Suspicious:'#b9760c', Phishing:'#c03a3a' };
+const CAT_CLASS = { Safe:'safe', Suspicious:'susp', Phishing:'phish' };
+
+/* ============================================================
+   deck state
+   ============================================================ */
+const slides = $$('.slide');
+const N = slides.length;
+const NOTES = slides.map(s => { const n = s.querySelector('.notes'); return n ? n.textContent.replace(/\s+/g, ' ').trim() : ''; });
+const TITLES = slides.map((s, i) => s.dataset.title || ('Slide ' + (i + 1)));
+const SECTIONS = slides.map(s => s.dataset.section || '');
+const BADGES = { s10:'CODE', sStorage:'CODE', sSearch:'CODE', sSort:'CODE' };
+let cur = 0, step = 0;
+
+const maxOf = s => +s.dataset.steps || 0;
+const curSlide = () => slides[cur];
+
+/* ---------- S10 · calculateRisk() demo ---------- */
+let s10key = 'long';
+function renderS10(n){
+  const sampleUrl = SAMPLES[s10key];
+  const res = analyzeURL(sampleUrl);
+  $$('#s10presets .preset').forEach(b => b.classList.toggle('cur', b.dataset.key === s10key));
+  $('#s10url').textContent = sampleUrl;
+  $('#s10reason').textContent = res.reason;
+  const upto = n >= 8 ? 7 : Math.min(n, 7);
+  let run = 0;
+  res.rules.forEach((r, i) => {
+    const stepFor = i + 1;
+    const visible = n >= stepFor || n >= 8;
+    const card = $('#s10 .rulecard[data-rule="' + r.key + '"]');
+    if (stepFor <= upto) run += r.points;
+    if (!card) return;
+    card.classList.toggle('hit', r.hit && visible);
+    card.classList.toggle('cur', n === stepFor);
+    const st = card.querySelector('.rstat');
+    if (st){
+      if (!visible) st.textContent = 'waiting';
+      else if (r.hit) st.textContent = '+' + r.points + (r.points === 1 ? ' pt' : ' pts');
+      else st.textContent = 'no match';
+    }
+  });
+  const scoreEl = $('#s10score');
+  scoreEl.textContent = String(run);
+  const cat = $('#s10cat');
+  if (n >= 8){
+    cat.className = 'cat ' + CAT_CLASS[res.category];
+    cat.textContent = res.category;
+    scoreEl.style.color = CAT_COLOR[res.category];
+  } else {
+    cat.className = 'cat off';
+    cat.textContent = '—';
+    scoreEl.style.color = '';
+  }
+}
+
+/* ---------- records demo: shared data (storage · searching · sorting) ---------- */
+const mkRec = url => { const r = analyzeURL(url); return { url, score:r.score, cat:r.category, reasons:r.reason }; };
+const BASE_RECS = [SAMPLES.google, SAMPLES.http, SAMPLES.at, SAMPLES.puny].map(mkRec);
+const recClassOf = rec => rec.cat === 'Safe' ? 'r-safe' : rec.cat === 'Suspicious' ? 'r-susp' : 'r-phish';
+
+function makeRecRow(rec, idx){
+  const row = document.createElement('div');
+  row.className = 'recrow ' + recClassOf(rec);
+  row.dataset.url = rec.url;
+  row.innerHTML = '<span class="r-ix"></span><span class="r-url"></span><span class="r-score"></span><span class="r-cat"><b></b></span><span class="r-why"></span>';
+  row.children[0].textContent = String(idx);
+  row.children[1].textContent = rec.url;
+  row.children[2].textContent = String(rec.score);
+  row.children[3].firstChild.textContent = rec.cat;
+  row.children[4].textContent = rec.reasons;
+  return row;
+}
+
+/* ---------- storage demo: saveRecords() + loadRecords() ---------- */
+function makeFileRow(rec, lineNo, bad){
+  const row = document.createElement('div');
+  row.className = 'fileline ' + recClassOf(rec) + (bad ? ' bad' : '');
+  row.innerHTML = '<span class="fl-ix"></span><span class="fl-url"></span><span class="fl-sep">|</span><span class="fl-score"></span><span class="fl-sep">|</span><span class="fl-cat"><b></b></span><span class="fl-sep">|</span><span class="fl-why"></span>';
+  row.children[0].textContent = String(lineNo);
+  row.children[1].textContent = rec.url;
+  row.children[3].textContent = String(rec.score);
+  row.children[5].firstChild.textContent = rec.cat;
+  row.children[7].textContent = rec.reasons;
+  return row;
+}
+const STORE_STATES = ['on disk', '4 lines', 'saved', 'loaded', '1 skipped'];
+const STORE_TRACE = [
+  '<div class="rt-line dim">Press → to follow a record from the arrays into <b>urls.txt</b> and back.</div>' +
+  '<div class="rt-note">Four parallel arrays live in memory; urls.txt keeps the same data between runs.</div>',
+  '<div class="rt-line"><b>One line = one record</b> &nbsp;·&nbsp; four fields, three <span class="g">|</span> separators</div>' +
+  '<div class="rt-line dim">urls[i] | scores[i] | classifications[i] | reasons[i]</div>' +
+  '<div class="rt-note">addURL() rejects any URL that contains a pipe, so splitting a line on \'|\' can never cut a URL in half.</div>',
+  '<div class="rt-line"><b>saveRecords()</b> &nbsp;<span class="g">▸</span>&nbsp; ofstream file("urls.txt");</div>' +
+  '<div class="rt-line dim">truncate → write every i = 0 … recordCount − 1 → close()</div>' +
+  '<div class="rt-out"><div class="rt-line"><span class="g">4 lines written ✓</span> &nbsp;urls.txt rewritten after every add, delete, and sort</div></div>',
+  '<div class="rt-line"><b>loadRecords()</b> &nbsp;<span class="g">▸</span>&nbsp; ifstream file("urls.txt");</div>' +
+  '<div class="rt-line dim">while (getline(file, line) &amp;&amp; recordCount &lt; MAX)</div>' +
+  '<div class="rt-line dim">stringstream ss(line) → getline(..., \'|\') ×3 + reasons → stoi(scoreText)</div>' +
+  '<div class="rt-out"><div class="rt-line"><span class="g">4 records loaded ✓</span> &nbsp;recordCount++ once for each valid line</div></div>',
+  '<div class="rt-line"><b>line 5</b> &nbsp;stoi("abc") <span class="r">throws</span> &nbsp;→&nbsp; caught by catch (...)</div>' +
+  '<div class="rt-line dim">cout &lt;&lt; "Skipping invalid record in file.\\n"; &nbsp;→&nbsp; recordCount is not incremented</div>' +
+  '<div class="rt-note">The loop moves on to the next line: the four valid records stay loaded and the malformed line is ignored.</div>'
+];
+function renderStorage(n){
+  const rowsEl = $('#storerows');
+  rowsEl.innerHTML = '';
+  BASE_RECS.forEach((rec, i) => {
+    const row = makeFileRow(rec, i + 1);
+    if (n === 2) row.classList.add('saved');
+    if (n === 3) row.classList.add('scan');
+    if (n === 4) row.classList.add('kept');
+    rowsEl.appendChild(row);
+  });
+  rowsEl.appendChild(makeFileRow({ url:'https://broken.test', score:'abc', cat:'Safe', reasons:'No suspicious indicators' }, 5, true));
+  $('#storestate').textContent = STORE_STATES[Math.max(0, Math.min(4, n))];
+  $('#storetrace').innerHTML = STORE_TRACE[Math.max(0, Math.min(4, n))];
+}
+
+const SEARCH_TRACE = [
+  '<div class="rt-line dim">Press → to compare index 0, then 1, then 2…</div>' +
+  '<div class="rt-note">The loop starts at i = 0 and checks one stored URL per build step.</div>',
+  '<div class="rt-line"><b>i = 0</b> &nbsp;lower(urls[0]) <span class="r">≠</span> lower(search)</div>' +
+  '<div class="rt-line dim">https://www.google.com &nbsp;→&nbsp; no match, continue</div>' +
+  '<div class="rt-note">Index 0 is skipped and the loop increments i.</div>',
+  '<div class="rt-line"><b>i = 1</b> &nbsp;lower(urls[1]) <span class="r">≠</span> lower(search)</div>' +
+  '<div class="rt-line dim">http://example.com &nbsp;→&nbsp; no match, continue</div>' +
+  '<div class="rt-note">Index 2 is next — still searching.</div>',
+  '<div class="rt-line"><b>i = 2</b> &nbsp;lower(urls[2]) <span class="g">==</span> lower(search) &nbsp;→&nbsp; match</div>' +
+  '<div class="rt-out">' +
+    '<div class="rt-line"><span class="g">URL found!</span></div>' +
+    '<div class="rt-line">Score: <b>' + BASE_RECS[2].score + '</b> &nbsp;·&nbsp; Classification: <span class="g">' + BASE_RECS[2].cat + '</span> &nbsp;·&nbsp; Reasons: ' + esc(BASE_RECS[2].reasons) + '</div>' +
+    '<div class="rt-note">return; stops the loop — index 3 (punycode) is never inspected.</div>' +
+  '</div>'
+];
+function renderSearch(n){
+  const rowsEl = $('#searchrows');
+  rowsEl.innerHTML = '';
+  BASE_RECS.forEach((rec, i) => {
+    const row = makeRecRow(rec, i);
+    if (n === 1 && i === 0) row.classList.add('scan');
+    if (n === 2){
+      if (i === 0) row.classList.add('miss');
+      if (i === 1) row.classList.add('scan');
+    }
+    if (n >= 3){
+      if (i < 2) row.classList.add('miss');
+      if (i === 2) row.classList.add('found');
+    }
+    rowsEl.appendChild(row);
+  });
+  const st = $('#searchstate');
+  st.textContent = n === 0 ? 'idle' : n === 1 ? 'i = 0 · miss' : n === 2 ? 'i = 1 · miss' : 'i = 2 · found';
+  $('#searchtrace').innerHTML = SEARCH_TRACE[Math.max(0, Math.min(3, n))];
+}
+
+/* ---------- sorting records demo ---------- */
+const SORT_STEP1 = [BASE_RECS[1], BASE_RECS[0], BASE_RECS[2], BASE_RECS[3]];
+const SORT_STEP2 = [BASE_RECS[1], BASE_RECS[2], BASE_RECS[0], BASE_RECS[3]];
+const SORT_TRACE = [
+  '<div class="rt-line dim">Press → to run the first bubble-sort pass.</div>' +
+  '<div class="rt-note">Adjacent URLs are compared with lower(); a swap moves all four fields at once.</div>',
+  '<div class="rt-line"><b>j = 0</b> &nbsp;lower(urls[0]) <span class="r">&gt;</span> lower(urls[1]) &nbsp;→&nbsp; swap(0, 1)</div>' +
+  '<div class="rt-line dim">google &nbsp;⇄&nbsp; example.com &nbsp;·&nbsp; urls, scores, classifications, reasons all swap</div>' +
+  '<div class="rt-note">example.com moves to index 0; Google\'s whole record moves to index 1.</div>',
+  '<div class="rt-line"><b>j = 1</b> &nbsp;lower(urls[1]) <span class="r">&gt;</span> lower(urls[2]) &nbsp;→&nbsp; swap(1, 2)</div>' +
+  '<div class="rt-line dim">google &nbsp;⇄&nbsp; paypal.com@evil-site.com &nbsp;·&nbsp; all four arrays swap</div>' +
+  '<div class="rt-note">paypal.com@evil-site.com moves to index 1; Google\'s whole record moves to index 2.</div>',
+  '<div class="rt-line"><b>j = 2</b> &nbsp;lower(urls[2]) <span class="g">&lt;</span> lower(urls[3]) &nbsp;→&nbsp; no swap; pass complete</div>' +
+  '<div class="rt-out">' +
+    '<div class="rt-line"><span class="g">Sorted ✓</span> &nbsp;example.com → paypal.com@evil-site.com → google → punycode</div>' +
+    '<div class="rt-line"><b>saveRecords();</b> &nbsp;urls.txt rewritten with the sorted order</div>' +
+  '</div>'
+];
+function renderSort(n, opts = {}){
+  const rowsEl = $('#sortrows');
+  const recs = n === 0 ? BASE_RECS : n === 1 ? SORT_STEP1 : SORT_STEP2;
+  const oldTop = {};
+  if (opts.swap) $$('.recrow', rowsEl).forEach(r => { oldTop[r.dataset.url] = r.offsetTop; });
+  rowsEl.innerHTML = '';
+  recs.forEach((rec, i) => {
+    const row = makeRecRow(rec, i);
+    if (n === 1 && (rec.url === SAMPLES.google || rec.url === SAMPLES.http)) row.classList.add('swapped');
+    if (n === 2 && (rec.url === SAMPLES.google || rec.url === SAMPLES.at)) row.classList.add('swapped');
+    if (n === 3) row.classList.add('saved');
+    rowsEl.appendChild(row);
+  });
+  if (opts.swap){
+    $$('.recrow', rowsEl).forEach(r => {
+      const o = oldTop[r.dataset.url];
+      if (o == null) return;
+      const dy = o - r.offsetTop;
+      if (Math.abs(dy) > 1 && r.animate){
+        r.animate([{ transform:'translateY(' + dy + 'px)' }, { transform:'none' }],
+          { duration:520, easing:'cubic-bezier(.2,.8,.2,1)' });
+      }
+    });
+  }
+  const st = $('#sortstate');
+  st.textContent = n === 0 ? 'unsorted' : n === 1 ? 'swap(0, 1)' : n === 2 ? 'swap(1, 2)' : 'sorted · saved';
+  $('#sorttrace').innerHTML = SORT_TRACE[Math.max(0, Math.min(3, n))];
+}
+
+/* ---------- S6 · build command typewriter ---------- */
+const S6CMD = 'g++ -std=c++17 -O2 PhishGuard.cpp -o PhishGuard.exe';
+let twTimer = null, twState = 0;
+function resetTypewriter(){
+  if (twTimer){ clearInterval(twTimer); twTimer = null; }
+  twState = 0;
+  const el = $('#s6cmd');
+  if (el) el.textContent = '';
+}
+function startTypewriter(){
+  const el = $('#s6cmd');
+  if (!el || twState !== 0) return;
+  twState = 1;
+  if (STILL){ el.textContent = S6CMD; twState = 2; return; }
+  let i = 0;
+  el.textContent = '';
+  twTimer = setInterval(() => {
+    i++;
+    el.textContent = S6CMD.slice(0, i);
+    if (i >= S6CMD.length){ clearInterval(twTimer); twTimer = null; twState = 2; }
+  }, 20);
+}
+
+/* ============================================================
+   step / slide engine
+   ============================================================ */
+function syncCounts(sl, n){
+  $$('.count[data-count]', sl).forEach(el => {
+    const gate = el.closest('[data-at]');
+    const at = gate ? +gate.dataset.at : 0;
+    if (n >= at){
+      if (el.dataset.done !== '1'){
+        el.dataset.done = '1';
+        countTo(el, 0, +el.dataset.count, 900, false);
+      }
+    } else {
+      el.dataset.done = '';
+      countTo(el, 0, 0, 0, true);
+    }
+  });
+}
+function applyFX(sl, n, prevStep, opts){
+  const id = sl.id;
+  if (id === 's6'){
+    if (n >= 4) startTypewriter(); else resetTypewriter();
+  } else if (id === 's7'){
+    $$('.stagecard', sl).forEach(c => c.classList.toggle('cur', +c.dataset.stage === n));
+  } else if (id === 's8'){
+    $$('.hot', sl).forEach(h => h.classList.toggle('show', n >= +h.dataset.hot));
+    $$('.tracer', sl).forEach(t => t.classList.toggle('on', n >= 2));
+  } else if (id === 's9'){
+    $$('.feat', sl).forEach(f => {
+      const on = +f.dataset.k === n;
+      f.classList.toggle('cur', on);
+      f.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $$('.cscene', sl).forEach(sc => sc.classList.toggle('show', +sc.dataset.k === n));
+    $$('.cdots i', sl).forEach((dot, i) => dot.classList.toggle('on', i < n));
+  } else if (id === 's10'){
+    renderS10(n);
+  } else if (id === 'sStorage'){
+    renderStorage(n);
+  } else if (id === 'sSearch'){
+    renderSearch(n);
+  } else if (id === 'sSort'){
+    renderSort(n, { swap: !STILL && ((n === 1 && prevStep === 0) || (n === 2 && prevStep === 1)) });
+  }
+}
+function leaveSlide(sl){
+  if (sl && sl.id === 's6') resetTypewriter();
+}
+
+function updateHUD(){
+  const sl = slides[cur], max = maxOf(sl);
+  $('#pageno').textContent = pad2(cur + 1) + ' / ' + pad2(N);
+  $('#stepno').innerHTML = max > 0 ? ('Build <b>' + step + ' / ' + max + '</b>') : 'Build <b>0 / 0</b>';
+  const p = (cur + (max > 0 ? step / max : 1)) / N;
+  $('#bar i').style.transform = 'scaleX(' + p.toFixed(4) + ')';
+  $('#next').title = step < max ? 'Next build step (→)' : 'Next slide (→)';
+}
+function syncHash(){
+  const h = '#' + (cur + 1) + '.' + step;
+  if (location.hash === h) return;
+  try { history.replaceState(null, '', h); } catch (err) { /* ignore */ }
+}
+function updateNotes(force){
+  const open = $('#notes').classList.contains('open');
+  if (!open && !force) return;
+  const sl = slides[cur], max = maxOf(sl);
+  $('#notesk').textContent = 'SPEAKER NOTES' + (SECTIONS[cur] ? ' · ' + SECTIONS[cur] : '');
+  $('#notest').textContent = pad2(cur + 1) + ' · ' + TITLES[cur];
+  $('#notesb').textContent = NOTES[cur] || 'No notes for this slide.';
+  $('#notesb').scrollTop = 0;
+  $('#notesstep').textContent = max > 0 ? ('Step ' + step + ' / ' + max) : 'Single view';
+}
+function updateOverviewCur(){
+  $$('#ovgrid .ovcard').forEach((c, i) => c.classList.toggle('cur', i === cur));
+}
+
+function applyStep(n, prevStep, opts = {}){
+  step = n;
+  const sl = slides[cur];
+  sl.dataset.step = String(n);
+  $$('[data-at]', sl).forEach(el => el.classList.toggle('on', n >= +el.dataset.at));
+  syncCounts(sl, n);
+  lineHL(sl, n);
+  applyFX(sl, n, prevStep, opts);
+  updateHUD();
+  updateNotes();
+  updateOverviewCur();
+  syncHash();
+}
+function setStep(n){
+  const sl = slides[cur], max = maxOf(sl);
+  n = Math.max(0, Math.min(max, +n || 0));
+  applyStep(n, step);
+}
+function go(i, startStep){
+  i = Math.max(0, Math.min(N - 1, +i || 0));
+  if (slides[cur]) leaveSlide(slides[cur]);
+  cur = i;
+  slides.forEach((s, k) => {
+    s.classList.toggle('active', k === i);
+    s.setAttribute('aria-hidden', k === i ? 'false' : 'true');
+  });
+  const sl = slides[cur], max = maxOf(sl);
+  let target;
+  if (startStep === 'end') target = max;
+  else target = Math.max(0, Math.min(max, +startStep || 0));
+  applyStep(target, -1, { entering:true });
+}
+function next(){
+  const max = maxOf(slides[cur]);
+  if (step < max) setStep(step + 1);
+  else if (cur < N - 1) go(cur + 1, 0);
+  else showToast('End of presentation — press Home to restart.');
+}
+function prev(){
+  if (step > 0) setStep(step - 1);
+  else if (cur > 0) go(cur - 1, 'end');
+  else showToast('Already at the first slide.');
+}
+function readHash(){
+  const m = /^#(\d+)(?:\.(\d+))?$/.exec(location.hash);
+  if (!m) return null;
+  return {
+    slide: Math.min(N, Math.max(1, parseInt(m[1], 10))) - 1,
+    step: m[2] != null ? Math.max(0, parseInt(m[2], 10)) : 0
+  };
+}
+
+/* ---------- notes / overview / toast / fullscreen ---------- */
+let toastTimer = null;
+function showToast(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
+}
+function setNotes(open){
+  const panel = $('#notes'), btn = $('#notesbtn');
+  panel.classList.toggle('open', open);
+  btn.classList.toggle('on', open);
+  btn.setAttribute('aria-pressed', open ? 'true' : 'false');
+  if (open) updateNotes(true);
+}
+function closeNotes(){ setNotes(false); }
+function buildOverview(){
+  const grid = $('#ovgrid');
+  grid.innerHTML = '';
+  slides.forEach((s, i) => {
+    const max = maxOf(s);
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'ovcard'; b.dataset.i = String(i);
+    const badge = BADGES[s.id];
+    b.innerHTML = '<span class="on"></span><div class="ot"></div><div class="os"></div>' + (badge ? '<span class="ob"></span>' : '');
+    b.querySelector('.on').textContent = pad2(i + 1) + ' · ' + (max > 0 ? max + ' build steps' : 'single view');
+    b.querySelector('.ot').textContent = TITLES[i];
+    b.querySelector('.os').textContent = SECTIONS[i] || '';
+    if (badge) b.querySelector('.ob').textContent = badge;
+    b.addEventListener('click', () => {
+      closeOverview();
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      go(i, 0);
+    });
+    grid.appendChild(b);
+  });
+  updateOverviewCur();
+}
+function setOverview(open){
+  const ov = $('#overview'), btn = $('#ovbtn');
+  ov.classList.toggle('open', open);
+  ov.setAttribute('aria-hidden', open ? 'false' : 'true');
+  btn.classList.toggle('on', open);
+  btn.setAttribute('aria-pressed', open ? 'true' : 'false');
+  if (open){
+    updateOverviewCur();
+    const curCard = $('#ovgrid .ovcard.cur') || $('#ovclose');
+    if (curCard) curCard.focus({ preventScroll:true });
+  } else if (document.activeElement && document.activeElement.blur) {
+    document.activeElement.blur();
+  }
+}
+function closeOverview(){ setOverview(false); }
+
+function toggleFS(){
+  const el = document.documentElement;
+  if (!document.fullscreenElement){
+    if (el.requestFullscreen){
+      const pr = el.requestFullscreen();
+      if (pr && pr.catch) pr.catch(() => showToast('Full screen is not available here.'));
+    } else showToast('Full screen is not supported by this browser.');
+  } else if (document.exitFullscreen){
+    const pr = document.exitFullscreen();
+    if (pr && pr.catch) pr.catch(() => {});
+  }
+}
+
+/* ---------- fit artboard ---------- */
+const stageEl = $('#stage'), deckEl = $('#deck');
+function fit(){
+  const w = stageEl.clientWidth, h = stageEl.clientHeight;
+  if (!w || !h) return;
+  const s = Math.min(w / 1280, h / 720);
+  deckEl.style.transform = 'translate(-50%,-50%) scale(' + s.toFixed(5) + ')';
+}
+
+/* ---------- wiring ---------- */
+function init(){
+  buildCodeBoxes();
+  buildOverview();
+  fit();
+
+  // S9 feature cards
+  $$('.feat').forEach(b => b.addEventListener('click', () => {
+    const k = +b.dataset.k;
+    b.blur();
+    if (curSlide().id === 's9') setStep(k);
+  }));
+
+  // S10 presets
+  $$('#s10presets .preset').forEach(b => b.addEventListener('click', () => {
+    s10key = b.dataset.key;
+    b.blur();
+    if (curSlide().id !== 's10') return;
+    if (step === 0) setStep(8);
+    else renderS10(step);
+  }));
+
+  // HUD
+  // HUD
+  $('#prev').addEventListener('click', e => { e.currentTarget.blur(); prev(); });
+  $('#next').addEventListener('click', e => { e.currentTarget.blur(); next(); });
+  $('#notesbtn').addEventListener('click', e => {
+    e.currentTarget.blur();
+    setNotes(!$('#notes').classList.contains('open'));
+  });
+  $('#ovbtn').addEventListener('click', e => {
+    e.currentTarget.blur();
+    setOverview(!$('#overview').classList.contains('open'));
+  });
+  $('#ovclose').addEventListener('click', () => closeOverview());
+  $('#fsbtn').addEventListener('click', e => { e.currentTarget.blur(); toggleFS(); });
+  $('#overview').addEventListener('click', e => { if (e.target === $('#overview')) closeOverview(); });
+  $$('#notes .nfoot kbd').forEach(k => k.addEventListener('click', closeNotes));
+
+  // keyboard
+  document.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = e.target;
+    const tag = t && t.tagName ? t.tagName : '';
+    const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || !!(t && t.isContentEditable);
+    const key = e.key;
+    if (typing){
+      if (key === 'Escape'){ t.blur(); e.preventDefault(); }
+      return;
+    }
+    const ovOpen = $('#overview').classList.contains('open');
+    if (key === 'Escape'){
+      if (ovOpen){ closeOverview(); e.preventDefault(); }
+      else if ($('#notes').classList.contains('open')){ closeNotes(); e.preventDefault(); }
+      else if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      return;
+    }
+    const isBtn = tag === 'BUTTON' || !!(t && t.closest && t.closest('button'));
+    if (isBtn && (key === ' ' || key === 'Enter')) return;
+    if (ovOpen){
+      if (key === 'o' || key === 'O'){ e.preventDefault(); closeOverview(); }
+      return;
+    }
+    switch (key){
+      case 'ArrowRight': case 'PageDown': e.preventDefault(); next(); break;
+      case 'ArrowLeft': case 'PageUp': e.preventDefault(); prev(); break;
+      case ' ': case 'Enter': e.preventDefault(); next(); break;
+      case 'Home': e.preventDefault(); go(0, 0); break;
+      case 'End': e.preventDefault(); go(N - 1, 0); break;
+      case 'f': case 'F': e.preventDefault(); toggleFS(); break;
+      case 'n': case 'N': e.preventDefault(); setNotes(!$('#notes').classList.contains('open')); break;
+      case 'o': case 'O': e.preventDefault(); setOverview(!ovOpen); break;
+      default: break;
+    }
+  });
+
+  window.addEventListener('resize', fit);
+  document.addEventListener('fullscreenchange', () => {
+    const on = !!document.fullscreenElement;
+    $('#fsbtn').classList.toggle('on', on);
+    $('#fsbtn').title = (on ? 'Exit full screen' : 'Full screen') + ' (F)';
+    fit();
+    setTimeout(fit, 80);
+  });
+  window.addEventListener('hashchange', () => {
+    const p = readHash();
+    if (!p) return;
+    if (p.slide === cur){ if (p.step !== step) setStep(p.step); }
+    else go(p.slide, p.step);
+  });
+
+  const p = readHash();
+  go(p ? p.slide : 0, p ? p.step : 0);
+}
+init();
+})();
+</script>
+</body>
+</html>
