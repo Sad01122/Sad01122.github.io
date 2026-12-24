@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSINT Toolkit — Project Report (BSCYS-1 · ICT Lab)</title>
+<meta name="description" content="Six-page project report for the OSINT Toolkit: a browser-based IP reconnaissance and password breach checking web app built with HTML, CSS, JavaScript and public REST APIs.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="report.css">
+</head>
+<body>
+
+<!-- ============ Screen toolbar (hidden when printing) ============ -->
+<header class="toolbar">
+  <div class="tb-brand"><span class="tb-mark">OT</span> OSINT Toolkit — Project Report</div>
+  <span class="tb-chip">BSCYS-1 · ICT Lab</span>
+  <span class="tb-chip">6 pages · A4</span>
+  <span class="tb-spacer"></span>
+  <a class="tb-btn" href="slides.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+    Presentation Slides
+  </a>
+  <button class="tb-btn primary" data-print type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+    Print / Save as PDF
+  </button>
+</header>
+
+<main class="pages">
+
+<!-- ================================================================
+     PAGE 1 · COVER
+     ================================================================ -->
+<section class="page page-cover in" id="page-1">
+  <div class="cv-bg"></div>
+  <div class="cv-shade"></div>
+  <div class="cv-grid"></div>
+
+  <div class="cv-inner">
+    <div class="cv-top reveal">
+      <div class="cv-brand">
+        <span class="mk">OT</span>
+        <div><b>OSINT TOOLKIT</b><small>PROJECT REPORT · 2026</small></div>
+      </div>
+      <span class="cv-tag">BSCYS-1 · ICT LAB PROJECT</span>
+    </div>
+
+    <div class="cv-main">
+      <div class="cv-copy">
+        <p class="cv-eyebrow reveal" style="--d:.08s">PROJECT REPORT</p>
+        <h1 class="cv-title reveal" style="--d:.16s">OSINT<span>Toolkit</span></h1>
+        <p class="cv-sub reveal" style="--d:.26s">A browser-based Open-Source Intelligence toolkit for <strong>IP reconnaissance</strong> and <strong>password breach checking</strong> — built with HTML, CSS, JavaScript and public REST APIs.</p>
+        <div class="cv-pills reveal" style="--d:.36s">
+          <span class="cv-pill"><i></i>3 HTML Pages</span>
+          <span class="cv-pill"><i></i>2 Live REST APIs</span>
+          <span class="cv-pill"><i></i>0 Servers Needed</span>
+          <span class="cv-pill"><i></i>Privacy by Design</span>
+        </div>
+        <div class="cv-modules reveal" style="--d:.46s">
+          <div class="cv-mod"><span class="num">01</span><div><b>IP Reconnaissance</b><span>Geolocation · ISP · ASN via ipwho.is</span></div></div>
+          <div class="cv-mod"><span class="num">02</span><div><b>Password Breach Check</b><span>SHA-1 + k-Anonymity via HIBP</span></div></div>
+        </div>
+      </div>
+
+      <div class="cv-visual reveal pop" style="--d:.2s">
+        <svg viewBox="0 0 400 400" aria-hidden="true">
+          <defs>
+            <radialGradient id="gGlobe" cx="38%" cy="30%" r="78%">
+              <stop offset="0%" stop-color="#7dd3fc"/><stop offset="45%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#0c2d57"/>
+            </radialGradient>
+            <linearGradient id="gSweep" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity=".6"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="gRing" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#818cf8"/>
+            </linearGradient>
+            <radialGradient id="gGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity=".36"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+            </radialGradient>
+            <clipPath id="cGlobe"><circle cx="200" cy="200" r="112"/></clipPath>
+            <filter id="fGlow" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <circle cx="200" cy="200" r="186" fill="url(#gGlow)"/>
+          <g class="spin-slow" fill="none" stroke="rgba(125,211,252,.4)" stroke-width="1.2">
+            <circle cx="200" cy="200" r="186" stroke-dasharray="3 10"/>
+            <circle cx="386" cy="200" r="5" fill="#38bdf8" stroke="none"/>
+            <circle cx="14" cy="200" r="3" fill="#818cf8" stroke="none"/>
+          </g>
+          <g class="spin-rev" fill="none" stroke="rgba(129,140,248,.34)" stroke-width="1">
+            <circle cx="200" cy="200" r="158" stroke-dasharray="2 12"/>
+            <circle cx="200" cy="42" r="4.5" fill="#a5b4fc" stroke="none"/>
+          </g>
+
+          <circle cx="200" cy="200" r="112" fill="url(#gGlobe)"/>
+          <g clip-path="url(#cGlobe)" fill="none" stroke="rgba(224,242,254,.3)" stroke-width="1">
+            <ellipse cx="200" cy="200" rx="112" ry="38"/>
+            <ellipse cx="200" cy="200" rx="112" ry="76"/>
+            <ellipse cx="200" cy="200" rx="42" ry="112"/>
+            <ellipse cx="200" cy="200" rx="82" ry="112"/>
+            <line x1="88" y1="200" x2="312" y2="200"/>
+          </g>
+          <g clip-path="url(#cGlobe)">
+            <path class="sweep" d="M200 200 L200 88 A112 112 0 0 1 297 143 Z" fill="url(#gSweep)"/>
+          </g>
+          <circle cx="200" cy="200" r="112" fill="none" stroke="rgba(186,230,253,.6)" stroke-width="1.5"/>
+
+          <g fill="none" stroke="#7dd3fc" stroke-width="1.1" opacity=".75">
+            <path d="M126 188 Q180 130 243 170"/><path d="M162 152 Q200 190 258 222"/>
+            <path d="M148 236 Q180 270 214 262"/><path d="M196 128 Q230 150 243 170"/>
+          </g>
+          <g fill="#e0f2fe">
+            <circle cx="162" cy="152" r="3.2"/><circle cx="243" cy="170" r="2.6"/><circle cx="148" cy="236" r="2.6"/>
+            <circle cx="214" cy="262" r="3.4"/><circle cx="258" cy="222" r="2.4"/><circle cx="196" cy="128" r="2.2"/><circle cx="126" cy="188" r="2.2"/>
+          </g>
+          <g fill="#38bdf8">
+            <circle cx="162" cy="152" r="7" opacity=".25" class="blink"/><circle cx="214" cy="262" r="7" opacity=".25" class="blink"/>
+          </g>
+
+          <g class="bob">
+            <g transform="translate(292 104) rotate(42)">
+              <rect x="-8" y="48" width="16" height="68" rx="8" fill="#0f253f" stroke="#38bdf8" stroke-width="3"/>
+              <rect x="-4" y="56" width="8" height="20" rx="4" fill="#38bdf8" opacity=".6"/>
+              <circle cx="0" cy="0" r="48" fill="rgba(8,20,38,.42)" stroke="url(#gRing)" stroke-width="11"/>
+              <circle cx="0" cy="0" r="35" fill="none" stroke="rgba(186,230,253,.38)" stroke-width="2.5" stroke-dasharray="6 7"/>
+              <path d="M-28 -18 A34 34 0 0 1 -6 -33" fill="none" stroke="#e0f2fe" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+              <circle cx="12" cy="10" r="4.5" fill="#fbbf24" filter="url(#fGlow)"/>
+            </g>
+          </g>
+          <g stroke="rgba(125,211,252,.5)" stroke-width="1.4" stroke-linecap="round">
+            <path d="M34 26 h14 M41 19 v14"/><path d="M352 356 h14 M359 349 v14"/><path d="M356 30 h10 M361 25 v10"/>
+          </g>
+        </svg>
+        <span class="cv-float f1"><i></i>IP → Location · ISP · ASN</span>
+        <span class="cv-float f2"><i></i>SHA-1 hash → only 5 chars sent</span>
+        <span class="cv-float f3"><i></i><code>fetch("https://ipwho.is/8.8.8.8")</code></span>
+      </div>
+    </div>
+
+    <div class="cv-team reveal" style="--d:.3s">
+      <div>
+        <div class="cv-lab">PRESENTED BY — GROUP</div>
+        <div class="member-lead">
+          <span class="av">SA</span>
+          <b>Saad Ahmad</b>
+          <span class="role"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg>Group Leader</span>
+        </div>
+        <div class="members">
+          <div class="member"><span class="av">SA</span><div><b>Soban Ali</b><small>Group Member</small></div></div>
+          <div class="member"><span class="av">SM</span><div><b>Saadullah Malik</b><small>Group Member</small></div></div>
+          <div class="member"><span class="av">MU</span><div><b>M. Umar</b><small>Group Member</small></div></div>
+          <div class="member"><span class="av">MA</span><div><b>M. Ali</b><small>Group Member</small></div></div>
+        </div>
+      </div>
+      <div class="cv-meta">
+        <div class="row"><span class="k">Course</span><span class="v">ICT Lab Project <small>Information &amp; Communication Technology</small></span></div>
+        <div class="row"><span class="k">Program</span><span class="v">BS Cyber Security — BSCYS-1</span></div>
+        <div class="row"><span class="k">Instructor</span><span class="v"><span contenteditable="true" spellcheck="false" data-ph="Course Instructor">Course Instructor</span></span></div>
+        <div class="row"><span class="k">Date</span><span class="v">23 December 2026</span></div>
+      </div>
+    </div>
+
+    <div class="cv-foot">
+      <span>Department of Cyber Security · <b>BSCYS-1</b></span>
+      <span>HTML · CSS · JavaScript · Public REST APIs</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     PAGE 2 · INTRODUCTION
+     ================================================================ -->
+<section class="page" id="page-2">
+  <header class="pg-head">
+    <div class="hl"><span class="pg-logo">OT</span> OSINT Toolkit <span class="sep">/</span> Project Report</div>
+    <div class="right">01 · Introduction</div>
+  </header>
+
+  <div class="pg-body">
+    <div class="abstract reveal">
+      <div class="label">Abstract<small>Project summary</small></div>
+      <p>This report documents the design, implementation and testing of the <strong>OSINT Toolkit</strong> — a lightweight, client-side web application built for the ICT Lab project. The toolkit provides two practical open-source intelligence utilities: an <strong>IP reconnaissance lookup</strong> powered by the public ipwho.is API, and a <strong>password breach checker</strong> powered by the Have I Been Pwned <em>Pwned Passwords</em> API. The site uses semantic HTML5, one shared CSS stylesheet and vanilla JavaScript (ES6+). Password checking is performed with the Web Crypto API (SHA-1) and the <strong>k-Anonymity</strong> model, so the plaintext password never leaves the user's browser. Testing confirmed correct results for valid, invalid and edge-case inputs, including a known-breached password and a unique strong password. The project shows how modern browser APIs and public REST services can be combined to deliver useful security tools without any backend infrastructure.</p>
+    </div>
+
+    <div class="intro-grid">
+      <div class="stack">
+        <h2 class="sec"><span class="no">01</span> Introduction <small>&amp; objectives</small></h2>
+        <div class="subhead">1.1 &nbsp;What is OSINT?</div>
+        <p class="lead"><strong>Open-Source Intelligence (OSINT)</strong> is the practice of collecting and analysing information from publicly available sources — IP registration records, DNS data, websites and publicly leaked breach corpora. Because so much of this data is exposed through open web services, useful intelligence can be gathered directly inside a web browser.</p>
+        <p>The <strong>OSINT Toolkit</strong> turns that idea into a small, practical application. Three HTML pages share one stylesheet and one JavaScript file: a home page, an IP Scan page and a Password Breach page. Each tool collects a single input, sends a carefully limited request to a public API, and renders the response as readable results. The project applies core web technologies — <strong>HTML</strong> for structure, <strong>CSS</strong> for presentation and <strong>JavaScript</strong> for behaviour — to a real cybersecurity use case.</p>
+        <div class="who-box">
+          <div class="big">2<span>/3</span></div>
+          <p><b>Two tools, three pages, one toolkit.</b> A landing page routes the visitor to an IP reconnaissance form or a privacy-preserving password breach checker — all served from static files with no server of our own.</p>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="subhead">1.2 &nbsp;Problem statement</div>
+        <ul class="problem-list">
+          <li>
+            <span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+            <div><b>IP lookups are scattered and cluttered</b><span>Finding who owns an IP address usually means jumping between command-line tools and ad-heavy websites.</span></div>
+          </li>
+          <li>
+            <span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+            <div><b>Password checkers can be untrustworthy</b><span>Typing a real password into an unknown server is risky. A safe checker must never receive the plaintext password.</span></div>
+          </li>
+          <li>
+            <span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></span>
+            <div><b>Web concepts feel abstract until built</b><span>HTML, CSS, async JavaScript and REST APIs are easier to understand when they are combined into a working tool.</span></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="subhead">1.3 &nbsp;Objectives</div>
+      <div class="obj-grid">
+        <div class="obj"><span class="n">1</span><p><b>Design a multi-page UI</b>Build three consistent pages using semantic HTML5 and one shared CSS file.</p></div>
+        <div class="obj"><span class="n">2</span><p><b>Apply modern JavaScript</b>Use ES6+ features: async/await, Fetch API, template literals and DOM updates.</p></div>
+        <div class="obj"><span class="n">3</span><p><b>Perform IP reconnaissance</b>Look up geographic location, ISP and ASN for any public IP address via ipwho.is.</p></div>
+        <div class="obj"><span class="n">4</span><p><b>Check breaches privately</b>Hash passwords locally with SHA-1 and query the HIBP range API using k-Anonymity.</p></div>
+        <div class="obj"><span class="n">5</span><p><b>Test and document</b>Verify valid, invalid and empty inputs, then record the architecture and results.</p></div>
+      </div>
+    </div>
+
+    <div class="cols a42 reveal">
+      <div>
+        <div class="subhead">1.4 &nbsp;Scope of the project</div>
+        <div class="scope">
+          <div class="scope-box in">
+            <h4><i>✓</i>In scope</h4>
+            <ul>
+              <li>3 static HTML pages</li>
+              <li>2 live public REST APIs</li>
+              <li>One IP or one password per lookup</li>
+              <li>Local SHA-1 + k-Anonymity</li>
+              <li>Dark UI for desktop browsers</li>
+            </ul>
+          </div>
+          <div class="scope-box out">
+            <h4><i>✕</i>Out of scope</h4>
+            <ul>
+              <li>Accounts, server or database</li>
+              <li>Port / vulnerability scanning</li>
+              <li>Saved lookup history</li>
+              <li>Bulk / batch lookups</li>
+              <li>Paid API tiers</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="subhead">1.5 &nbsp;Tools &amp; technologies</div>
+        <div class="chips" style="margin-bottom:2.4mm">
+          <span class="chip dark"><i></i>HTML5</span>
+          <span class="chip dark"><i></i>CSS3</span>
+          <span class="chip dark"><i></i>JavaScript (ES6+)</span>
+          <span class="chip"><i></i>Fetch API</span>
+          <span class="chip"><i></i>Web Crypto API</span>
+          <span class="chip"><i></i>ipwho.is API</span>
+          <span class="chip"><i></i>HIBP Pwned Passwords</span>
+          <span class="chip"><i></i>Chrome DevTools</span>
+        </div>
+        <div class="stat-strip">
+          <div class="stat"><b>3</b><span>HTML pages</span></div>
+          <div class="stat"><b>5</b><span>source files</span></div>
+          <div class="stat"><b>2</b><span>live APIs</span></div>
+          <div class="stat"><b>0</b><span>backend servers</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="pg-foot">
+    <span>BS Cyber Security (BSCYS-1) · ICT Lab Project · 2026</span>
+    <span>Page <b class="pnum"></b> of 6</span>
+  </footer>
+</section>
+
+<!-- ================================================================
+     PAGE 3 · ARCHITECTURE
+     ================================================================ -->
+<section class="page" id="page-3">
+  <header class="pg-head">
+    <div class="hl"><span class="pg-logo">OT</span> OSINT Toolkit <span class="sep">/</span> Project Report</div>
+    <div class="right">02 · System Design</div>
+  </header>
+
+  <div class="pg-body">
+    <h2 class="sec reveal"><span class="no">02</span> System Architecture <small>&amp; project structure</small></h2>
+    <p class="lead reveal" style="margin-bottom:0">The toolkit follows a simplified, <strong>client-heavy three-tier architecture</strong>. The presentation and application logic run entirely in the user's browser, while the data tier is provided by two third-party REST APIs. Because no server of our own exists, the site is portable, free to host and stores nothing about its users.</p>
+
+    <div class="arch-wrap reveal">
+      <svg viewBox="0 0 1000 384" role="img" aria-label="Architecture diagram: three HTML pages share style.css and script.js in the browser; script.js calls the ipwho.is and HIBP APIs over HTTPS and renders results into the DOM.">
+        <defs>
+          <marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0284c7"/></marker>
+          <marker id="arG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#059669"/></marker>
+          <marker id="arO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d97706"/></marker>
+          <marker id="arP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7c3aed"/></marker>
+          <linearGradient id="archBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0f9ff"/><stop offset="1" stop-color="#f5f3ff"/></linearGradient>
+          <pattern id="archDots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="#cbd5e1" opacity=".55"/></pattern>
+        </defs>
+        <rect x="0" y="0" width="1000" height="384" rx="14" fill="url(#archBg)"/>
+        <rect x="0" y="0" width="1000" height="384" rx="14" fill="url(#archDots)" opacity=".55"/>
+
+        <g font-family="'Segoe UI',system-ui,Arial,sans-serif">
+          <!-- ============ CLIENT PANEL ============ -->
+          <rect x="8" y="8" width="300" height="368" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+          <path d="M8 24 Q8 8 24 8 H292 Q308 8 308 24 V38 H8 Z" fill="#e2e8f0"/>
+          <circle cx="24" cy="23" r="3.4" fill="#f87171"/><circle cx="35" cy="23" r="3.4" fill="#fbbf24"/><circle cx="46" cy="23" r="3.4" fill="#34d399"/>
+          <text x="62" y="27" font-size="10.2" font-weight="700" letter-spacing="1.4" fill="#475569">CLIENT · WEB BROWSER</text>
+          <text x="296" y="27" font-size="9" font-weight="700" fill="#64748b" text-anchor="end">LOCAL</text>
+
+          <!-- page cards -->
+          <g>
+            <rect x="22" y="48" width="272" height="36" rx="9" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+            <rect x="32" y="56" width="21" height="20" rx="5" fill="#0284c7"/><text x="42.5" y="70" font-size="7.4" font-weight="800" fill="#ffffff" text-anchor="middle">HTML</text>
+            <text x="61" y="64" font-size="12.6" font-weight="700" fill="#0f172a">index.html</text>
+            <text x="61" y="77" font-size="9.6" fill="#64748b">Home · welcome card + links</text>
+            <text x="286" y="70.5" font-size="8.6" fill="#94a3b8" text-anchor="end">36 lines</text>
+          </g>
+          <g>
+            <rect x="22" y="91" width="272" height="36" rx="9" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+            <rect x="32" y="99" width="21" height="20" rx="5" fill="#2563eb"/><text x="42.5" y="113" font-size="7.4" font-weight="800" fill="#ffffff" text-anchor="middle">HTML</text>
+            <text x="61" y="107" font-size="12.6" font-weight="700" fill="#0f172a">ip.html</text>
+            <text x="61" y="120" font-size="9.6" fill="#64748b">IP Scan · #ipInput → #ipResult</text>
+            <text x="286" y="113.5" font-size="8.6" fill="#94a3b8" text-anchor="end">34 lines</text>
+          </g>
+          <g>
+            <rect x="22" y="134" width="272" height="36" rx="9" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+            <rect x="32" y="142" width="21" height="20" rx="5" fill="#7c3aed"/><text x="42.5" y="156" font-size="7.4" font-weight="800" fill="#ffffff" text-anchor="middle">HTML</text>
+            <text x="61" y="150" font-size="12.6" font-weight="700" fill="#0f172a">password.html</text>
+            <text x="61" y="163" font-size="9.6" fill="#64748b">Breach check · #passInput → #passResult</text>
+            <text x="286" y="156.5" font-size="8.6" fill="#94a3b8" text-anchor="end">34 lines</text>
+          </g>
+
+          <text x="22" y="187" font-size="8.2" font-weight="800" letter-spacing="1.3" fill="#94a3b8">SHARED ASSETS</text>
+          <rect x="22" y="193" width="130" height="56" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.2"/>
+          <text x="34" y="213" font-size="12.4" font-weight="700" fill="#5b21b6" font-family="Consolas,monospace">style.css</text>
+          <text x="34" y="228" font-size="9.4" fill="#6d28d9">Theme &amp; layout</text>
+          <text x="34" y="241" font-size="8.6" fill="#8b5cf6">127 lines · shared</text>
+
+          <rect x="162" y="193" width="132" height="56" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
+          <text x="174" y="213" font-size="12.4" font-weight="700" fill="#7dd3fc" font-family="Consolas,monospace">script.js</text>
+          <text x="174" y="227" font-size="8.6" fill="#cbd5e1" font-family="Consolas,monospace">checkIP()</text>
+          <text x="174" y="239" font-size="8.6" fill="#cbd5e1" font-family="Consolas,monospace">checkPassword()</text>
+
+          <rect x="22" y="258" width="272" height="48" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+          <text x="34" y="278" font-size="11.4" font-weight="700" fill="#0f172a">DOM · result boxes</text>
+          <text x="34" y="293" font-size="9.3" fill="#64748b">Result written with resultBox.innerHTML</text>
+
+          <rect x="22" y="316" width="272" height="48" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+          <circle cx="39" cy="336" r="9" fill="#059669"/><path d="M34.5 336 l3.2 3.2 l6 -6.4" stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="54" y="340" font-size="11" font-weight="800" letter-spacing=".6" fill="#047857">NO BACKEND · NO DATABASE</text>
+          <text x="34" y="355" font-size="9.2" fill="#059669">Static files only — nothing is stored or tracked</text>
+
+          <!-- ============ RIGHT API PANELS ============ -->
+          <rect x="692" y="42" width="300" height="124" rx="14" fill="#eff6ff" stroke="#7dd3fc" stroke-width="1.5"/>
+          <circle cx="714" cy="66" r="5.5" fill="#0284c7"/>
+          <text x="727" y="70.5" font-size="14" font-weight="800" fill="#0c4a6e">ipwho.is REST API</text>
+          <text x="712" y="88" font-size="10" fill="#0369a1">IP geolocation · ISP · ASN</text>
+          <rect x="712" y="97" width="92" height="22" rx="11" fill="#0284c7"/><text x="758" y="111.8" font-size="9.6" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Consolas,monospace">GET /{ip}</text>
+          <rect x="811" y="97" width="52" height="22" rx="11" fill="#dbeafe"/><text x="837" y="111.8" font-size="9.2" font-weight="800" fill="#1e40af" text-anchor="middle" font-family="Consolas,monospace">JSON</text>
+          <text x="712" y="137" font-size="9" fill="#475569" font-family="Consolas,monospace">→ success, ip, city, country,</text>
+          <text x="712" y="151" font-size="9" fill="#475569" font-family="Consolas,monospace">   connection.isp, connection.asn</text>
+
+          <rect x="692" y="220" width="300" height="136" rx="14" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+          <circle cx="714" cy="244" r="5.5" fill="#7c3aed"/>
+          <text x="727" y="248.5" font-size="14" font-weight="800" fill="#4c1d95">HIBP Pwned Passwords</text>
+          <text x="712" y="266" font-size="10" fill="#6d28d9">Range API · k-Anonymity</text>
+          <rect x="712" y="275" width="158" height="22" rx="11" fill="#7c3aed"/><text x="791" y="289.8" font-size="9.6" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Consolas,monospace">GET /range/{prefix}</text>
+          <rect x="877" y="275" width="52" height="22" rx="11" fill="#ede9fe"/><text x="903" y="289.8" font-size="9.2" font-weight="800" fill="#5b21b6" text-anchor="middle" font-family="Consolas,monospace">TEXT</text>
+          <text x="712" y="316" font-size="9" fill="#475569" font-family="Consolas,monospace">→ 1,978 lines of SUFFIX:COUNT</text>
+          <text x="712" y="331" font-size="9" fill="#6d28d9" font-weight="700">Only the first 5 hash characters are sent</text>
+          <text x="712" y="345" font-size="9" fill="#7c3aed">Password &amp; full hash never leave the browser</text>
+
+          <!-- ============ FLOW 1 · IP ============ -->
+          <text x="500" y="28" font-size="9" font-weight="800" letter-spacing="1.6" fill="#94a3b8" text-anchor="middle">THIRD-PARTY APIS · HTTPS / REST</text>
+          <path d="M312 92 H686" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arB)"/>
+          <text x="500" y="82" font-size="10.4" font-weight="700" fill="#0369a1" text-anchor="middle" font-family="Consolas,monospace">GET https://ipwho.is/{ip}</text>
+          <circle r="4.6" fill="#0284c7"><animateMotion dur="2.6s" repeatCount="indefinite" path="M312 92 H684"/></circle>
+          <path d="M688 130 H318" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arG)"/>
+          <text x="500" y="148" font-size="9.4" fill="#047857" font-weight="600" text-anchor="middle" font-family="Consolas,monospace">JSON · ip · city · country · isp · asn</text>
+          <circle r="4.6" fill="#059669"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" path="M688 130 H320"/></circle>
+
+          <!-- HTTPS chip -->
+          <rect x="428" y="170" width="144" height="30" rx="15" fill="#0f172a"/>
+          <rect x="444" y="180" width="10" height="8" rx="1.6" fill="none" stroke="#38bdf8" stroke-width="1.6"/><path d="M446.5 180 v-2.4 a2.5 2.5 0 0 1 5 0 V180" fill="none" stroke="#38bdf8" stroke-width="1.6"/>
+          <text x="462" y="189.5" font-size="9.8" font-weight="700" fill="#e2e8f0" letter-spacing=".6">HTTPS · TLS ENCRYPTED</text>
+
+          <!-- ============ FLOW 2 · PASSWORD ============ -->
+          <path d="M312 266 H686" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arO)"/>
+          <text x="500" y="256" font-size="9.8" font-weight="700" fill="#b45309" text-anchor="middle" font-family="Consolas,monospace">GET …/range/5BAA6 · prefix only (5 chars)</text>
+          <circle r="4.6" fill="#d97706"><animateMotion dur="2.6s" begin=".4s" repeatCount="indefinite" path="M312 266 H684"/></circle>
+          <path d="M688 304 H318" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arP)"/>
+          <text x="500" y="322" font-size="9.4" fill="#5b21b6" font-weight="600" text-anchor="middle" font-family="Consolas,monospace">1,978 candidate suffixes → compare locally</text>
+          <circle r="4.6" fill="#7c3aed"><animateMotion dur="2.6s" begin="1.7s" repeatCount="indefinite" path="M688 304 H320"/></circle>
+
+          <text x="500" y="368" font-size="8.8" fill="#94a3b8" text-anchor="middle">The browser is the only client — APIs are read-only, key-free public endpoints.</text>
+        </g>
+      </svg>
+      <div class="arch-legend">
+        <span><i style="background:#0284c7"></i>IP Scan request → response</span>
+        <span><i style="background:#d97706"></i>Password hash-prefix request</span>
+        <span><i style="background:#7c3aed"></i>HIBP suffix list response</span>
+        <span><i style="background:#059669"></i>Data rendered into the page</span>
+      </div>
+    </div>
+
+    <div class="cols a45 reveal">
+      <div>
+        <div class="subhead">2.2 &nbsp;Project files &amp; responsibilities</div>
+        <table class="tbl files-tbl">
+          <thead><tr><th>File</th><th>Type</th><th class="c">Lines</th><th>Responsibility</th></tr></thead>
+          <tbody>
+            <tr><td>index.html</td><td>HTML</td><td class="c">36</td><td>Landing page: welcome card and links to both tools.</td></tr>
+            <tr><td>ip.html</td><td>HTML</td><td class="c">34</td><td>IP Scan form (<code class="mono">#ipInput</code>) with result box.</td></tr>
+            <tr><td>password.html</td><td>HTML</td><td class="c">34</td><td>Breach form (<code class="mono">#passInput</code>) with result box.</td></tr>
+            <tr><td>style.css</td><td>CSS</td><td class="c">127</td><td>Shared theme: background, navbar, cards, inputs, buttons.</td></tr>
+            <tr><td>script.js</td><td>JS</td><td class="c">64</td><td><code class="mono">checkIP()</code> + <code class="mono">checkPassword()</code> logic.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="stack">
+        <div class="subhead">2.3 &nbsp;Why a client-side design?</div>
+        <div class="css-grid">
+          <div class="css-card"><h5><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></i>Private by design</h5><p>Passwords are hashed on the device; only a 5-character hash prefix is transmitted.</p></div>
+          <div class="css-card"><h5><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></i>Zero hosting cost</h5><p>Five static files run from any web host, USB stick or local folder.</p></div>
+          <div class="css-card"><h5><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 7h16M4 12h16M4 17h10"/></svg></i>Simple to maintain</h5><p>One stylesheet and one script are shared by all three pages.</p></div>
+          <div class="css-card"><h5><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>Always current</h5><p>Data is fetched live from the APIs, so no local copy can become stale.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="subhead">2.4 &nbsp;Request lifecycle - from a button click to a rendered result</div>
+      <div class="lifecycle">
+        <div class="step"><span class="sn">1</span><b>Trigger</b><span>A click calls <code>checkIP()</code> or <code>checkPassword()</code> via <code>onclick</code>.</span></div>
+        <div class="step"><span class="sn">2</span><b>Read &amp; status</b><span>The input value is read and the result box shows a loading message.</span></div>
+        <div class="step"><span class="sn">3</span><b>Request</b><span><code>fetch()</code> sends an HTTPS GET request to the API endpoint.</span></div>
+        <div class="step"><span class="sn">4</span><b>Response</b><span>The API answers with JSON (ipwho.is) or plain text (HIBP).</span></div>
+        <div class="step"><span class="sn">5</span><b>Process</b><span>JavaScript checks <code>data.success</code>, or compares hash suffixes.</span></div>
+        <div class="step"><span class="sn">6</span><b>Render</b><span>The result is written into the DOM using <code>innerHTML</code>.</span></div>
+      </div>
+    </div>
+
+    <div class="callout green reveal">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+      <p><b>Security highlight — privacy by architecture.</b> The password tool never sends what the user typed. The password is hashed in the browser with SHA-1, the 40-character hash is split into a <strong>5-character prefix</strong> and a <strong>35-character suffix</strong>, and only the prefix is sent to <code class="inl">api.pwnedpasswords.com/range/{prefix}</code>. The matching suffix is confirmed locally, so the API cannot tell which password was checked.</p>
+    </div>
+  </div>
+
+  <footer class="pg-foot">
+    <span>BS Cyber Security (BSCYS-1) · ICT Lab Project · 2026</span>
+    <span>Page <b class="pnum"></b> of 6</span>
+  </footer>
+</section>
+
+<!-- ================================================================
+     PAGE 4 · HTML + CSS
+     ================================================================ -->
+<section class="page" id="page-4">
+  <header class="pg-head">
+    <div class="hl"><span class="pg-logo">OT</span> OSINT Toolkit <span class="sep">/</span> Project Report</div>
+    <div class="right">03 · Implementation — Front-end</div>
+  </header>
+
+  <div class="pg-body">
+    <h2 class="sec reveal" style="margin-bottom:0"><span class="no">03</span> Implementation <small>— front-end (HTML &amp; CSS)</small></h2>
+    <div class="cols a55">
+      <div class="stack">
+        <div class="subhead">3.1 &nbsp;One skeleton, three pages <span class="tag">HTML5</span></div>
+        <p style="font-size:8.4pt;margin-bottom:0">Every page shares the same skeleton: a <code class="inl">&lt;nav class="navbar"&gt;</code> banner (links left, logo right), a <code class="inl">&lt;main class="container"&gt;</code> holding one <code class="inl">&lt;section class="card"&gt;</code>, and a footer. Only the inside of the card changes — the home card holds links, while the tool pages hold a form.</p>
+        <div class="shot-annot reveal">
+          <img src="assets/shots/home.jpg" alt="Screenshot of the OSINT Toolkit home page with numbered annotation pins">
+          <span class="pin p1">1</span><span class="pin p2">2</span><span class="pin p3">3</span><span class="pin p4">4</span><span class="pin p5">5</span>
+        </div>
+        <div class="shot-legend">
+          <span><i>1</i>Shared navbar</span><span><i>2</i>Logo (.logo)</span><span><i>3</i>Hero card (.card)</span><span><i>4</i>Links styled as buttons</span><span><i>5</i>Footer credit</span>
+        </div>
+      </div>
+
+      <div class="stack" style="gap:1.7mm">
+        <div class="subhead" style="margin-top:0">Shared navbar <span class="tag" style="margin-left:auto">index.html · 12–19</span></div>
+        <div class="code-wrap reveal">
+          <div class="code-cap"><span><span class="dots"><i></i><i></i><i></i></span><span class="file">index.html</span></span><span class="meta">lines 12–19</span></div>
+          <div class="code"><div class="cl" data-line="12"><span class="ln">12</span><span class="ct"><span class="tok-punc">&lt;</span><span class="tok-tag">nav</span> <span class="tok-attr">class</span><span class="tok-punc">=</span><span class="tok-str">"navbar"</span><span class="tok-punc">&gt;</span></span></div>
+<div class="cl" data-line="13"><span class="ln">13</span><span class="ct">  <span class="tok-punc">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-punc">=</span><span class="tok-str">"nav-links"</span><span class="tok-punc">&gt;</span></span></div>
+<div class="cl" data-line="14"><span class="ln">14</span><span class="ct">    <span class="tok-punc">&lt;</span><span class="tok-tag">a</span> <span class="tok-attr">href</span><span class="tok-punc">=</span><span class="tok-str">"index.html"</span><span class="tok-punc">&gt;</span>Home<span class="tok-punc">&lt;/</span><span class="tok-tag">a</span><span class="tok-punc">&gt;</span></span></div>
+<div class="cl" data-line="15"><span class="ln">15</span><span class="ct">    <span class="tok-punc">&lt;</span><span class="tok-tag">a</span> <span class="tok-attr">href</span><span class="tok-punc">=</span><span class="tok-str">"ip.html"</span><span class="tok-punc">&gt;</span>IP Scan<span class="tok-punc">&lt;/</span><span class="tok-tag">a</span><span class="tok-punc">&gt;</span></span></div>
+<div class="cl" data-line="16"><span class="ln">16</span><span class="ct">    <span class="tok-punc">&lt;</span><span class="tok-tag">a</span> <span class="tok-attr">href</span><span class="tok-punc">=</span><span class="tok-str">"password.html"</span><span class="tok-punc">&gt;</span>Password Breach<span class="tok-punc">&lt;/</span><span class="tok-tag">a</span><span class="tok-punc">&gt;</span></span></div>
+<div class="cl" data-line="17"><span class="ln">17</span><span class="ct">  <span class="tok-punc">&lt;/</span><span class="tok-tag">div</span><span class="tok-punc">&gt;</span></span></div>
+<div class="cl" data-line="18"><span class="ln">18</span><span class="ct">  <span class="tok-punc">&lt;</span><span class="tok-tag">span</span> <span class="tok-attr">class</span><span class="tok-punc">=</span><span class="tok-str">"logo"</span><span class="tok-punc">&gt;</span>OSINT Toolkit<span class="tok-punc">&lt;/</span><span class="tok-tag">span</span><span class="tok-punc">&gt;</span></span></div>
+<div class="cl" data-line="19"><span class="ln">19</span><span class="ct"><span class="tok-punc">&lt;/</span><span class="tok-tag">nav</span><span class="tok-punc">&gt;</span></span></div></div>
+        </div>
+        <div class="subhead" style="margin-top:1mm">Home card <span class="tag" style="margin-left:auto">index.html · 21–31</span></div>
+        <div class="code-wrap reveal">
+          <div class="code-cap"><span><span class="dots"><i></i><i></i><i></i></span><span class="file">index.html</span></span><span class="meta">lines 21–31</span></div>
+          <div class="code"><div class="cl" data-line="21"><span class="ln">21</span><span class="ct">  <span class="tok-punc">&lt;</span><span class="tok-tag">main</span> <span class="tok-attr">class</span><span class="tok-punc">=</span><span class="tok-str">"container"</span><span class="tok-punc">&gt;</span></span></div>
+<div class="cl" data-line="22"><span class="ln">22</span><span class="ct">    <span class="tok-punc">&lt;</span><span class="tok-tag">section</span> <span class="tok-attr">class</span><span class="tok-punc">=</span><span class="tok-str">"card home-card"</span><span class="tok-punc">&gt;</span></span></div>
+<div class="cl" data-line="23"><span class="ln">23</span><span class="ct">      <span class="tok-punc">&lt;</span><span class="tok-tag">h1</span><span class="tok-punc">&gt;</span>Welcome to OSINT Toolkit<span class="tok-punc">&lt;/</span><span class="tok-tag">h1</span><span class="tok-punc">&gt;</span></span></div>
+<div class="cl" data-line="24"><span class="ln">24</span><span class="ct">      <span class="tok-punc">&lt;</span><span class="tok-tag">p</span><span class="tok-punc">&gt;</span>A simple Web project using HTML, CSS, JavaScript and public REST APIs.<span class="tok-punc">&lt;/</span><span class="tok-tag">p</span><span class="tok-punc">&gt;</span></span></div>
+<div class="cl" data-line="25"><span class="ln">25</span><span class="ct"></span></div>
+<div class="cl" data-line="26"><span class="ln">26</span><span class="ct">      <span class="tok-punc">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-punc">=</span><span class="tok-str">"btn-group"</span><span class="tok-punc">&gt;</span></span></div>
+<div class="cl" data-line="27"><span class="ln">27</span><span class="ct">        <span class="tok-punc">&lt;</span><span class="tok-tag">a</span> <span class="tok-attr">href</span><span class="tok-punc">=</span><span class="tok-str">"ip.html"</span> <span class="tok-attr">class</span><span class="tok-punc">=</span><span class="tok-str">"btn-link"</span><span class="tok-punc">&gt;</span>Open IP Scan<span class="tok-punc">&lt;/</span><span class="tok-tag">a</span><span class="tok-punc">&gt;</span></span></div>
+<div class="cl" data-line="28"><span class="ln">28</span><span class="ct">        <span class="tok-punc">&lt;</span><span class="tok-tag">a</span> <span class="tok-attr">href</span><span class="tok-punc">=</span><span class="tok-str">"password.html"</span> <span class="tok-attr">class</span><span class="tok-punc">=</span><span class="tok-str">"btn-link"</span><span class="tok-punc">&gt;</span>Open Password Breach<span class="tok-punc">&lt;/</span><span class="tok-tag">a</span><span class="tok-punc">&gt;</span></span></div>
+<div class="cl" data-line="29"><span class="ln">29</span><span class="ct">      <span class="tok-punc">&lt;/</span><span class="tok-tag">div</span><span class="tok-punc">&gt;</span></span></div>
+<div class="cl" data-line="30"><span class="ln">30</span><span class="ct">    <span class="tok-punc">&lt;/</span><span class="tok-tag">section</span><span class="tok-punc">&gt;</span></span></div>
+<div class="cl" data-line="31"><span class="ln">31</span><span class="ct">  <span class="tok-punc">&lt;/</span><span class="tok-tag">main</span><span class="tok-punc">&gt;</span></span></div></div>
+        </div>
+        <p style="font-size:7.6pt;color:#475569;margin:.8mm 0 0;line-height:1.42"><b style="color:#0f172a">How JavaScript hooks in:</b> the tool pages add an <code class="inl">id</code> to the input and result box, wire the button with <code class="inl">onclick="checkIP()"</code> or <code class="inl">onclick="checkPassword()"</code>, and load <code class="inl">&lt;script src="script.js"&gt;&lt;/script&gt;</code> at the end of <code class="inl">&lt;body&gt;</code> so the DOM exists before the script runs.</p>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="subhead">3.2 &nbsp;One stylesheet, three pages <span class="tag">style.css · 127 lines</span></div>
+      <div class="cols a42" style="gap:4.4mm">
+        <div class="stack" style="gap:2mm">
+          <div class="code-wrap reveal">
+            <div class="code-cap"><span><span class="dots"><i></i><i></i><i></i></span><span class="file">style.css</span></span><span class="meta">body · lines 1–15</span></div>
+            <div class="code sm"><div class="cl" data-line="1"><span class="ln">1</span><span class="ct"><span class="tok-sel">body </span><span class="tok-punc">{</span></span></div>
+<div class="cl" data-line="2"><span class="ln">2</span><span class="ct">  <span class="tok-attr">font-family</span><span class="tok-punc">: </span>Arial, sans-serif;</span></div>
+<div class="cl" data-line="3"><span class="ln">3</span><span class="ct">  <span class="tok-attr">background-color</span><span class="tok-punc">: </span><span class="tok-hex">#0f172a</span>;</span></div>
+<div class="cl" data-line="4"><span class="ln">4</span><span class="ct">  <span class="tok-attr">color</span><span class="tok-punc">: </span><span class="tok-hex">#f8fafc</span>;</span></div>
+<div class="cl" data-line="5"><span class="ln">5</span><span class="ct">  <span class="tok-attr">margin</span><span class="tok-punc">: </span><span class="tok-num">0</span>;</span></div>
+<div class="cl" data-line="6"><span class="ln">6</span><span class="ct">  <span class="tok-attr">padding</span><span class="tok-punc">: </span><span class="tok-num">0</span>;</span></div>
+<div class="cl" data-line="7"><span class="ln">7</span><span class="ct">  <span class="tok-attr">min-height</span><span class="tok-punc">: </span><span class="tok-num">100vh</span>;</span></div>
+<div class="cl" data-line="8"><span class="ln">8</span><span class="ct">  <span class="tok-attr">display</span><span class="tok-punc">: </span>flex;</span></div>
+<div class="cl" data-line="9"><span class="ln">9</span><span class="ct">  <span class="tok-attr">flex-direction</span><span class="tok-punc">: </span>column;</span></div>
+<div class="cl" data-line="10"><span class="ln">10</span><span class="ct"></span></div>
+<div class="cl" data-line="11"><span class="ln">11</span><span class="ct"></span></div>
+<div class="cl" data-line="12"><span class="ln">12</span><span class="ct"><span class="tok-attr">background</span><span class="tok-punc">: </span><span class="tok-fn">linear-gradient</span>(<span class="tok-fn">rgba</span>(<span class="tok-num">15</span>, <span class="tok-num">23</span>, <span class="tok-num">42</span>, <span class="tok-num">0.85</span>), <span class="tok-fn">rgba</span>(<span class="tok-num">15</span>, <span class="tok-num">23</span>, <span class="tok-num">42</span>, <span class="tok-num">0.85</span>)),</span></div>
+<div class="cl" data-line="13"><span class="ln">13</span><span class="ct">              <span class="tok-fn">url</span>(<span class="tok-str">"https://www.penlink.com/wp-content/uploads/2025/07/OSINT-Best-Practices-.png"</span>) no-repeat center center fixed;</span></div>
+<div class="cl" data-line="14"><span class="ln">14</span><span class="ct">  <span class="tok-attr">background-size</span><span class="tok-punc">: </span>cover;</span></div>
+<div class="cl" data-line="15"><span class="ln">15</span><span class="ct">}</span></div></div>
+          </div>
+          <div class="code-wrap reveal">
+            <div class="code-cap"><span><span class="dots"><i></i><i></i><i></i></span><span class="file">style.css</span></span><span class="meta">.card · lines 54–61</span></div>
+            <div class="code sm"><div class="cl" data-line="54"><span class="ln">54</span><span class="ct"><span class="tok-sel">.card </span><span class="tok-punc">{</span></span></div>
+<div class="cl" data-line="55"><span class="ln">55</span><span class="ct">  <span class="tok-attr">background-color</span><span class="tok-punc">: </span><span class="tok-hex">#1e293b</span>;</span></div>
+<div class="cl" data-line="56"><span class="ln">56</span><span class="ct">  <span class="tok-attr">border</span><span class="tok-punc">: </span><span class="tok-num">1px</span> solid <span class="tok-hex">#334155</span>;</span></div>
+<div class="cl" data-line="57"><span class="ln">57</span><span class="ct">  <span class="tok-attr">border-radius</span><span class="tok-punc">: </span><span class="tok-num">10px</span>;</span></div>
+<div class="cl" data-line="58"><span class="ln">58</span><span class="ct">  <span class="tok-attr">padding</span><span class="tok-punc">: </span><span class="tok-num">25px</span>;</span></div>
+<div class="cl" data-line="59"><span class="ln">59</span><span class="ct">  <span class="tok-attr">width</span><span class="tok-punc">: </span><span class="tok-num">380px</span>;</span></div>
+<div class="cl" data-line="60"><span class="ln">60</span><span class="ct">  <span class="tok-attr">height</span><span class="tok-punc">: </span>fit-content;</span></div>
+<div class="cl" data-line="61"><span class="ln">61</span><span class="ct">}</span></div></div>
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="css-grid">
+            <div class="css-card"><h5><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 9 9 6 9-6"/></svg></i>Layered background</h5><p>Two backgrounds are stacked in one declaration: an <code>rgba(15,23,42,.85)</code> gradient over a fixed, cover-sized photo. Text stays readable on any image.</p></div>
+            <div class="css-card"><h5><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v18M5 8h14M5 16h14"/></svg></i>Sticky footer flex</h5><p><code>body</code> is a column flexbox of <code>min-height:100vh</code> and <code>.container</code> gets <code>flex:1</code>, pushing the footer to the bottom even on short pages.</p></div>
+            <div class="css-card"><h5><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></i>Shared components</h5><p>Classes such as <code>.card</code>, <code>.result-box</code> and the <code>button, .btn-link</code> rule group are written once and reused, so both tools look identical.</p></div>
+            <div class="css-card"><h5><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg></i>Hover feedback</h5><p><code>.nav-links a:hover</code> turns sky blue and buttons darken to <code>#0369a1</code>. <code>box-sizing:border-box</code> keeps link-buttons the same width as real buttons.</p></div>
+          </div>
+          <div>
+            <div class="subhead" style="margin-top:1.4mm">Colour palette taken directly from style.css</div>
+            <div class="palette">
+              <div class="swatch"><div class="c" style="background:#0f172a"></div><div class="t"><b>#0f172a</b><span>background</span></div></div>
+              <div class="swatch"><div class="c" style="background:#1e293b"></div><div class="t"><b>#1e293b</b><span>nav / card</span></div></div>
+              <div class="swatch"><div class="c" style="background:#334155"></div><div class="t"><b>#334155</b><span>borders</span></div></div>
+              <div class="swatch"><div class="c" style="background:#38bdf8"></div><div class="t"><b>#38bdf8</b><span>headings / logo</span></div></div>
+              <div class="swatch"><div class="c" style="background:#0284c7"></div><div class="t"><b>#0284c7</b><span>buttons</span></div></div>
+              <div class="swatch"><div class="c" style="background:#f8fafc"></div><div class="t"><b>#f8fafc</b><span>text</span></div></div>
+            </div>
+          </div>
+          <p style="font-size:7.6pt;color:#475569;margin:1mm 0 0;line-height:1.42"><b style="color:#0f172a">Buttons:</b> the rule <code class="inl">button, .btn-link { … }</code> (lines 80–93) gives real buttons and anchor links the same full-width, bold look, and <code class="inl">:hover</code> darkens them to <code class="inl">#0369a1</code> — no JavaScript needed.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="pg-foot">
+    <span>BS Cyber Security (BSCYS-1) · ICT Lab Project · 2026</span>
+    <span>Page <b class="pnum"></b> of 6</span>
+  </footer>
+</section>
+
+<!-- ================================================================
+     PAGE 5 · JAVASCRIPT
+     ================================================================ -->
+<section class="page" id="page-5">
+  <header class="pg-head">
+    <div class="hl"><span class="pg-logo">OT</span> OSINT Toolkit <span class="sep">/</span> Project Report</div>
+    <div class="right">04 · Implementation — JavaScript &amp; APIs</div>
+  </header>
+
+  <div class="pg-body">
+    <h2 class="sec reveal"><span class="no">04</span> JavaScript Logic <small>&amp; REST API integration</small></h2>
+    <p class="lead reveal" style="margin:-1.4mm 0 0">All behaviour lives in one 64-line file, <code class="inl">script.js</code>, which defines two <code class="inl">async</code> functions. Both follow the same pattern — read input, show a status, <code class="inl">await fetch()</code>, process the response, update the result box — but they handle data very differently.</p>
+
+    <!-- ============ PART A · IP ============ -->
+    <section class="part a reveal">
+      <div class="part-head">
+        <span class="part-badge">A</span>
+        <div><h3>IP Reconnaissance — <code>checkIP()</code></h3><p>Reads an IP address, queries ipwho.is and prints location, ISP and ASN.</p></div>
+        <span class="spacer"></span>
+        <span class="api-tag">GET https://ipwho.is/{ip}</span>
+      </div>
+      <div class="cols" style="grid-template-columns:1.06fr .94fr; gap:4mm">
+        <div class="code-wrap">
+          <div class="code-cap"><span><span class="dots"><i></i><i></i><i></i></span><span class="file">script.js</span></span><span class="meta">checkIP() · lines 4–23</span></div>
+          <div class="code sm"><div class="cl hl" data-line="4"><span class="ln">4</span><span class="ct"><span class="tok-kw">async</span> <span class="tok-kw">function</span> <span class="tok-fn">checkIP</span>() {</span></div>
+<div class="cl" data-line="5"><span class="ln">5</span><span class="ct">  <span class="tok-kw">const</span> ip = <span class="tok-bi">document</span>.<span class="tok-fn">getElementById</span>(<span class="tok-str">"ipInput"</span>).value.<span class="tok-fn">trim</span>();</span></div>
+<div class="cl" data-line="6"><span class="ln">6</span><span class="ct">  <span class="tok-kw">const</span> resultBox = <span class="tok-bi">document</span>.<span class="tok-fn">getElementById</span>(<span class="tok-str">"ipResult"</span>);</span></div>
+<div class="cl" data-line="7"><span class="ln">7</span><span class="ct">  resultBox.innerHTML = <span class="tok-str">"Scanning target..."</span>;</span></div>
+<div class="cl" data-line="8"><span class="ln">8</span><span class="ct"></span></div>
+<div class="cl hl" data-line="9"><span class="ln">9</span><span class="ct">  <span class="tok-kw">const</span> response = <span class="tok-kw">await</span> <span class="tok-bi">fetch</span>(<span class="tok-str">`</span><span class="tok-str">https://ipwho.is/</span><span class="tok-punc">${</span><span class="tok-var">ip</span><span class="tok-punc">}</span><span class="tok-str">`</span>);</span></div>
+<div class="cl hl" data-line="10"><span class="ln">10</span><span class="ct">  <span class="tok-kw">const</span> data = <span class="tok-kw">await</span> response.<span class="tok-fn">json</span>();</span></div>
+<div class="cl" data-line="11"><span class="ln">11</span><span class="ct"></span></div>
+<div class="cl hl" data-line="12"><span class="ln">12</span><span class="ct">  <span class="tok-kw">if</span> (!data.success) {</span></div>
+<div class="cl" data-line="13"><span class="ln">13</span><span class="ct">    resultBox.innerHTML = <span class="tok-str">"Invalid IP Address."</span>;</span></div>
+<div class="cl" data-line="14"><span class="ln">14</span><span class="ct">    <span class="tok-kw">return</span>;</span></div>
+<div class="cl" data-line="15"><span class="ln">15</span><span class="ct">  }</span></div>
+<div class="cl" data-line="16"><span class="ln">16</span><span class="ct"></span></div>
+<div class="cl" data-line="17"><span class="ln">17</span><span class="ct">  resultBox.innerHTML = <span class="tok-str">`</span></span></div>
+<div class="cl" data-line="18"><span class="ln">18</span><span class="ct"><span class="tok-str">    &lt;strong&gt;IP:&lt;/strong&gt; </span><span class="tok-punc">${</span><span class="tok-var">data.ip</span><span class="tok-punc">}</span> &lt;br&gt;</span></div>
+<div class="cl" data-line="19"><span class="ln">19</span><span class="ct"><span class="tok-str">    &lt;strong&gt;Location:&lt;/strong&gt; </span><span class="tok-punc">${</span><span class="tok-var">data.city</span><span class="tok-punc">}</span><span class="tok-str">, </span><span class="tok-punc">${</span><span class="tok-var">data.country</span><span class="tok-punc">}</span> &lt;br&gt;</span></div>
+<div class="cl" data-line="20"><span class="ln">20</span><span class="ct"><span class="tok-str">    &lt;strong&gt;ISP:&lt;/strong&gt; </span><span class="tok-punc">${</span><span class="tok-var">data.connection.isp</span><span class="tok-punc">}</span> &lt;br&gt;</span></div>
+<div class="cl" data-line="21"><span class="ln">21</span><span class="ct"><span class="tok-str">    &lt;strong&gt;ASN:&lt;/strong&gt; </span><span class="tok-punc">${</span><span class="tok-var">data.connection.asn</span><span class="tok-punc">}</span></span></div>
+<div class="cl" data-line="22"><span class="ln">22</span><span class="ct"><span class="tok-str">  </span><span class="tok-str">`</span>;</span></div>
+<div class="cl" data-line="23"><span class="ln">23</span><span class="ct">}</span></div></div>
+        </div>
+        <div class="stack" style="gap:1.8mm">
+          <div class="flow">
+            <span class="f">#ipInput</span><span class="fa">→</span>
+            <span class="f">.trim()</span><span class="fa">→</span>
+            <span class="f blue">await fetch(url)</span><span class="fa">→</span>
+            <span class="f blue">response.json()</span><span class="fa">→</span>
+            <span class="f amber">data.success ?</span><span class="fa">→</span>
+            <span class="f green">innerHTML</span>
+          </div>
+          <ul class="bullets">
+            <li><b>Blank input is allowed.</b> <code>https://ipwho.is/</code> then returns the visitor's own public IP (tested: <code>39.34.187.212 · Karachi, Pakistan</code>).</li>
+            <li><b>Error branch.</b> If <code>data.success</code> is false (invalid IP or API error) the function prints <em>"Invalid IP Address."</em> and returns early.</li>
+            <li><b>Template literal.</b> Lines 17–22 inject four fields into <code>#ipResult</code> as HTML — <code>&lt;strong&gt;</code> labels with values from the JSON.</li>
+          </ul>
+          <table class="tbl map-tbl">
+            <thead><tr><th>JSON field</th><th>Shown as</th><th>Sample (8.8.8.8)</th></tr></thead>
+            <tbody>
+              <tr><td>data.ip</td><td>IP</td><td>8.8.8.8</td></tr>
+              <tr><td>data.city, data.country</td><td>Location</td><td>San Jose, United States</td></tr>
+              <tr><td>data.connection.isp</td><td>ISP</td><td>Google LLC</td></tr>
+              <tr><td>data.connection.asn</td><td>ASN</td><td>15169</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PART B · PASSWORD ============ -->
+    <section class="part b reveal">
+      <div class="part-head">
+        <span class="part-badge">B</span>
+        <div><h3>Password Breach Checker — <code>checkPassword()</code></h3><p>Hashes locally · sends only a 5-char hash prefix · matches the suffix locally.</p></div>
+        <span class="spacer"></span>
+        <span class="api-tag">GET https://api.pwnedpasswords.com/range/{prefix}</span>
+      </div>
+
+      <div class="pipe">
+        <div class="pstep local"><span class="pn">1</span><b>Password</b><code>••••••••</code><small>Stays in the browser</small></div>
+        <div class="pjoin">→</div>
+        <div class="pstep local"><span class="pn">2</span><b>Encode</b><code>TextEncoder</code><small>UTF-8 bytes of the input</small></div>
+        <div class="pjoin">→</div>
+        <div class="pstep local"><span class="pn">3</span><b>SHA-1 (local)</b><code>crypto.subtle.digest</code><small><span class="hash-split"><span class="hs-pre">5BAA6</span><br><span class="hs-suf">1E4C9B93F3F0682250B6CF8331B7EE68FD8</span></span></small></div>
+        <div class="pjoin">→</div>
+        <div class="pstep net"><span class="pn">4</span><b>Send prefix</b><code>/range/5BAA6</code><small>5 chars sent, 35 kept</small></div>
+        <div class="pjoin">→</div>
+        <div class="pstep srv"><span class="pn">5</span><b>HIBP reply</b><code>1,978 suffixes</code><small>Lines of SUFFIX:COUNT</small></div>
+        <div class="pjoin">→</div>
+        <div class="pstep res"><span class="pn">6</span><b>Show result</b><code>52,373,976</code><small>Suffix matched → BREACHED</small></div>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-cap"><span><span class="dots"><i></i><i></i><i></i></span><span class="file">script.js</span></span><span class="meta">checkPassword() · lines 28–63 · full function</span></div>
+        <div class="code-cols">
+          <div class="code xs"><div class="cl" data-line="28"><span class="ln">28</span><span class="ct"><span class="tok-kw">async</span> <span class="tok-kw">function</span> <span class="tok-fn">checkPassword</span>() {</span></div>
+<div class="cl" data-line="29"><span class="ln">29</span><span class="ct">  <span class="tok-kw">const</span> password = <span class="tok-bi">document</span>.<span class="tok-fn">getElementById</span>(<span class="tok-str">"passInput"</span>).value;</span></div>
+<div class="cl" data-line="30"><span class="ln">30</span><span class="ct">  <span class="tok-kw">const</span> resultBox = <span class="tok-bi">document</span>.<span class="tok-fn">getElementById</span>(<span class="tok-str">"passResult"</span>);</span></div>
+<div class="cl" data-line="31"><span class="ln">31</span><span class="ct"></span></div>
+<div class="cl" data-line="32"><span class="ln">32</span><span class="ct">  <span class="tok-kw">if</span> (!password) {</span></div>
+<div class="cl" data-line="33"><span class="ln">33</span><span class="ct">    resultBox.innerHTML = <span class="tok-str">"Please enter a password first."</span>;</span></div>
+<div class="cl" data-line="34"><span class="ln">34</span><span class="ct">    <span class="tok-kw">return</span>;</span></div>
+<div class="cl" data-line="35"><span class="ln">35</span><span class="ct">  }</span></div>
+<div class="cl" data-line="36"><span class="ln">36</span><span class="ct"></span></div>
+<div class="cl" data-line="37"><span class="ln">37</span><span class="ct">  resultBox.innerHTML = <span class="tok-str">"Hashing &amp; checking database..."</span>;</span></div>
+<div class="cl" data-line="38"><span class="ln">38</span><span class="ct"></span></div>
+<div class="cl hl" data-line="39"><span class="ln">39</span><span class="ct">  <span class="tok-com">// 1. Convert full password to SHA-1 hash locally</span></span></div>
+<div class="cl hl" data-line="40"><span class="ln">40</span><span class="ct">  <span class="tok-kw">const</span> encoder = <span class="tok-kw">new</span> <span class="tok-bi">TextEncoder</span>();</span></div>
+<div class="cl hl" data-line="41"><span class="ln">41</span><span class="ct">  <span class="tok-kw">const</span> data = encoder.<span class="tok-fn">encode</span>(password);</span></div>
+<div class="cl hl" data-line="42"><span class="ln">42</span><span class="ct">  <span class="tok-kw">const</span> hashBuffer = <span class="tok-kw">await</span> <span class="tok-bi">crypto</span>.subtle.<span class="tok-fn">digest</span>(<span class="tok-str">"SHA-1"</span>, data);</span></div>
+<div class="cl hl" data-line="43"><span class="ln">43</span><span class="ct">  <span class="tok-kw">const</span> hashArray = <span class="tok-bi">Array</span>.<span class="tok-fn">from</span>(<span class="tok-kw">new</span> <span class="tok-bi">Uint8Array</span>(hashBuffer));</span></div>
+<div class="cl hl" data-line="44"><span class="ln">44</span><span class="ct">  <span class="tok-kw">const</span> fullHash = hashArray.<span class="tok-fn">map</span>(b =&gt; b.<span class="tok-fn">toString</span>(<span class="tok-num">16</span>).<span class="tok-fn">padStart</span>(<span class="tok-num">2</span>, <span class="tok-str">"0"</span>)).<span class="tok-fn">join</span>(<span class="tok-str">""</span>).<span class="tok-fn">toUpperCase</span>();</span></div>
+<div class="cl" data-line="45"><span class="ln">45</span><span class="ct"></span></div></div>
+          <div class="code xs"><div class="cl" data-line="46"><span class="ln">46</span><span class="ct">  <span class="tok-com">// 2. k-Anonymity: send ONLY the first 5 characters to the API</span></span></div>
+<div class="cl hl" data-line="47"><span class="ln">47</span><span class="ct">  <span class="tok-kw">const</span> prefix = fullHash.<span class="tok-fn">slice</span>(<span class="tok-num">0</span>, <span class="tok-num">5</span>);</span></div>
+<div class="cl hl" data-line="48"><span class="ln">48</span><span class="ct">  <span class="tok-kw">const</span> suffix = fullHash.<span class="tok-fn">slice</span>(<span class="tok-num">5</span>);</span></div>
+<div class="cl" data-line="49"><span class="ln">49</span><span class="ct"></span></div>
+<div class="cl hl" data-line="50"><span class="ln">50</span><span class="ct">  <span class="tok-kw">const</span> response = <span class="tok-kw">await</span> <span class="tok-bi">fetch</span>(<span class="tok-str">`</span><span class="tok-str">https://api.pwnedpasswords.com/range/</span><span class="tok-punc">${</span><span class="tok-var">prefix</span><span class="tok-punc">}</span><span class="tok-str">`</span>);</span></div>
+<div class="cl" data-line="51"><span class="ln">51</span><span class="ct">  <span class="tok-kw">const</span> text = <span class="tok-kw">await</span> response.<span class="tok-fn">text</span>();</span></div>
+<div class="cl" data-line="52"><span class="ln">52</span><span class="ct"></span></div>
+<div class="cl" data-line="53"><span class="ln">53</span><span class="ct">  <span class="tok-com">// 3. Find exact suffix match and display total breach count</span></span></div>
+<div class="cl" data-line="54"><span class="ln">54</span><span class="ct">  <span class="tok-kw">const</span> lines = text.<span class="tok-fn">split</span>(<span class="tok-str">"\n"</span>);</span></div>
+<div class="cl" data-line="55"><span class="ln">55</span><span class="ct">  <span class="tok-kw">for</span> (<span class="tok-kw">let</span> line <span class="tok-kw">of</span> lines) {</span></div>
+<div class="cl hl" data-line="56"><span class="ln">56</span><span class="ct">    <span class="tok-kw">const</span> [hashSuffix, count] = line.<span class="tok-fn">trim</span>().<span class="tok-fn">split</span>(<span class="tok-str">":"</span>);</span></div>
+<div class="cl hl" data-line="57"><span class="ln">57</span><span class="ct">    <span class="tok-kw">if</span> (hashSuffix === suffix) {</span></div>
+<div class="cl hl" data-line="58"><span class="ln">58</span><span class="ct">      resultBox.innerHTML = <span class="tok-str">`</span><span class="tok-str">&lt;strong&gt;BREACHED!&lt;/strong&gt; Found &lt;strong&gt;</span><span class="tok-punc">${</span><span class="tok-var">Number(count).toLocaleString()</span><span class="tok-punc">}</span><span class="tok-str">&lt;/strong&gt; times in data leaks.</span><span class="tok-str">`</span>;</span></div>
+<div class="cl" data-line="59"><span class="ln">59</span><span class="ct">      <span class="tok-kw">return</span>;</span></div>
+<div class="cl" data-line="60"><span class="ln">60</span><span class="ct">    }</span></div>
+<div class="cl" data-line="61"><span class="ln">61</span><span class="ct">  }</span></div>
+<div class="cl" data-line="62"><span class="ln">62</span><span class="ct"></span></div>
+<div class="cl" data-line="63"><span class="ln">63</span><span class="ct">  resultBox.innerHTML = <span class="tok-str">"&lt;strong&gt;SAFE:&lt;/strong&gt; Found &lt;strong&gt;0&lt;/strong&gt; times in data breaches."</span>;</span></div></div>
+        </div>
+      </div>
+
+      <div class="cols c2" style="margin-top:2.2mm;gap:4mm">
+        <ul class="bullets">
+          <li><b>Why SHA-1?</b> Pwned Passwords is indexed by SHA-1, so the client must build the same hash — a lookup key only.</li>
+          <li><b>Hash → hex.</b> <code>new Uint8Array(…)</code> gives 20 bytes; <code>padStart(2,"0")</code> writes two hex digits per byte → 40 chars.</li>
+        </ul>
+        <ul class="bullets">
+          <li><b>k-Anonymity split.</b> <code>slice(0,5)</code> is sent to HIBP; the other 35 characters stay in <code>suffix</code> and are matched locally.</li>
+          <li><b>Suffix match.</b> Each line splits on <code>":"</code>; when <code>hashSuffix === suffix</code> the count appears via <code>toLocaleString()</code>.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <footer class="pg-foot">
+    <span>BS Cyber Security (BSCYS-1) · ICT Lab Project · 2026</span>
+    <span>Page <b class="pnum"></b> of 6</span>
+  </footer>
+</section>
+
+<!-- ================================================================
+     PAGE 6 · RESULTS, TESTING, CONCLUSION
+     ================================================================ -->
+<section class="page" id="page-6">
+  <header class="pg-head">
+    <div class="hl"><span class="pg-logo">OT</span> OSINT Toolkit <span class="sep">/</span> Project Report</div>
+    <div class="right">05 · Results, Testing &amp; Conclusion</div>
+  </header>
+
+  <div class="pg-body">
+    <h2 class="sec reveal"><span class="no">05</span> Results, Testing <small>&amp; conclusion</small></h2>
+
+    <div>
+      <div class="subhead">5.1 &nbsp;Live results <span class="tag">real screenshots · 23 Dec 2026</span></div>
+      <div class="shots">
+        <div class="reveal">
+          <div class="shot-card">
+            <div class="browser"><i></i><i></i><i></i><span>ip.html — 8.8.8.8</span></div>
+            <img src="assets/shots/ip-card.jpg" alt="IP Scan result for 8.8.8.8 showing San Jose, United States, Google LLC and ASN 15169">
+          </div>
+          <div class="shot-cap"><span class="dot" style="background:#0284c7">A</span><div><b>IP Scan — valid IPv4</b><span>Location, ISP and ASN rendered from the JSON response.</span></div></div>
+        </div>
+        <div class="reveal" style="--d:.1s">
+          <div class="shot-card">
+            <div class="browser"><i></i><i></i><i></i><span>password.html — "password"</span></div>
+            <img src="assets/shots/pw-breached-card.jpg" alt="Password Breach Checker result: BREACHED! Found 52,373,976 times in data leaks.">
+          </div>
+          <div class="shot-cap"><span class="dot" style="background:#dc2626">B</span><div><b>Breach check — leaked password</b><span>The suffix matched and <code class="inl">toLocaleString()</code> formatted the count.</span></div></div>
+        </div>
+        <div class="reveal" style="--d:.2s">
+          <div class="shot-card">
+            <div class="browser"><i></i><i></i><i></i><span>password.html — unique password</span></div>
+            <img src="assets/shots/pw-safe-card.jpg" alt="Password Breach Checker result: SAFE: Found 0 times in data breaches.">
+          </div>
+          <div class="shot-cap"><span class="dot" style="background:#059669">C</span><div><b>Breach check — strong unique password</b><span>No suffix matched in the returned range list → safe.</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="subhead">5.2 &nbsp;Test cases &amp; observed results</div>
+      <table class="tbl">
+        <thead><tr><th class="c">#</th><th>Test case</th><th>Input</th><th>Expected</th><th>Observed</th><th class="c">Status</th></tr></thead>
+        <tbody>
+          <tr><td class="c">1</td><td><b>Navigation</b></td><td class="mono">click "Open IP Scan"</td><td>Loads IP Scan page</td><td>ip.html opens with the shared navbar</td><td class="c"><span class="pass">PASS</span></td></tr>
+          <tr><td class="c">2</td><td><b>IP scan — valid</b></td><td class="mono">8.8.8.8</td><td>Location, ISP, ASN</td><td>San Jose, United States · Google LLC · ASN 15169</td><td class="c"><span class="pass">PASS</span></td></tr>
+          <tr><td class="c">3</td><td><b>IP scan — blank</b></td><td class="mono">(empty)</td><td>Visitor's own IP</td><td>39.34.187.212 · Karachi, Pakistan · ASN 132165</td><td class="c"><span class="pass">PASS</span></td></tr>
+          <tr><td class="c">4</td><td><b>IP scan — invalid</b></td><td class="mono">not-an-ip</td><td>Error message</td><td>"Invalid IP Address." (API returns success:false)</td><td class="c"><span class="pass">PASS</span></td></tr>
+          <tr><td class="c">5</td><td><b>Breach — leaked</b></td><td class="mono">password</td><td>BREACHED + count</td><td>BREACHED! Found 52,373,976 times in data leaks</td><td class="c"><span class="pass">PASS</span></td></tr>
+          <tr><td class="c">6</td><td><b>Breach — unique</b></td><td class="mono">Xy9#vQ2!mN7$kL4@</td><td>SAFE, count 0</td><td>SAFE: Found 0 times in data breaches</td><td class="c"><span class="pass">PASS</span></td></tr>
+          <tr><td class="c">7</td><td><b>Breach — empty</b></td><td class="mono">(empty)</td><td>Prompt message</td><td>"Please enter a password first."</td><td class="c"><span class="pass">PASS</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <div class="subhead">5.3 &nbsp;Discussion — limitations &amp; future work</div>
+      <div class="two-list">
+      <div class="list-card limit reveal">
+        <h4><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></i>Limitations we found</h4>
+        <ul>
+          <li><b>Free-tier rate limits.</b> Repeated automated requests to ipwho.is returned <code>HTTP 429</code> ("Rate limit exceeded"); because <code>checkIP()</code> only checks <code>data.success</code>, this is displayed as "Invalid IP Address."</li>
+          <li><b>No network error handling.</b> <code>fetch()</code> is not wrapped in <code>try/catch</code>, so an offline connection leaves the status message on screen.</li>
+          <li><b>Single lookups only.</b> One IP or password per request, and nothing is saved between visits.</li>
+          <li><b>External dependencies.</b> The background image is loaded from another website and the UI is fixed at a 380px card width.</li>
+        </ul>
+      </div>
+      <div class="list-card future reveal" style="--d:.1s">
+        <h4><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></i>Future improvements</h4>
+        <ul>
+          <li><b>Robust error handling.</b> Wrap requests in <code>try/catch</code>, show the API's real message or a retry timer, and disable buttons while loading.</li>
+          <li><b>Richer IP intelligence.</b> Display the country flag and a map pin from the response, and allow one-click copy of results.</li>
+          <li><b>Batch mode.</b> Check several IPs or passwords at once, plus DNS / WHOIS lookups as extra OSINT modules.</li>
+          <li><b>Persistence &amp; polish.</b> Recent-search history in <code>localStorage</code>, light/dark themes, responsive layout and a password strength meter.</li>
+        </ul>
+      </div>
+      </div>
+    </div>
+
+    <div class="concl reveal">
+      <h4><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>5.4 &nbsp;Conclusion</h4>
+      <p>The OSINT Toolkit met its objectives: three consistent pages, two working REST API integrations and a privacy-preserving breach check that never transmits the password. Building it connected <b>HTML structure</b>, <b>CSS styling</b> and <b>asynchronous JavaScript</b> into a single cybersecurity tool, and testing revealed exactly where a real product would need to grow — starting with robust handling of free-API rate limits.</p>
+    </div>
+
+    <div>
+      <div class="subhead" style="margin-bottom:1mm">5.5 &nbsp;References</div>
+      <ul class="refs">
+        <li><i>[1]</i> ipwho.is — Free IP Geolocation API documentation. <span>https://ipwho.is/</span></li>
+        <li><i>[2]</i> Have I Been Pwned — Pwned Passwords API (k-Anonymity). <span>https://haveibeenpwned.com/API/v3#PwnedPasswords</span></li>
+        <li><i>[3]</i> MDN Web Docs — Fetch API, async/await, SubtleCrypto.digest(), TextEncoder. <span>https://developer.mozilla.org/</span></li>
+        <li><i>[4]</i> WHATWG / W3C — HTML Living Standard &amp; CSS Flexible Box Layout Module. <span>https://html.spec.whatwg.org/</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <footer class="pg-foot">
+    <span>BS Cyber Security (BSCYS-1) · ICT Lab Project · 2026</span>
+    <span>Page <b class="pnum"></b> of 6</span>
+  </footer>
+</section>
+
+</main>
+
+<script src="report.js"></script>
+</body>
+</html>

@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSINT Toolkit — Project Presentation (BSCYS-1 · ICT Lab)</title>
+<meta name="description" content="Interactive 19-slide presentation for the OSINT Toolkit: a browser-based IP reconnaissance and password breach checking web app built with HTML, CSS, JavaScript and public REST APIs.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="slides.css">
+</head>
+<body>
+
+<div class="viewport" id="viewport">
+  <div class="stage" id="stage">
+    <div class="deck" id="deck">
+<!-- ============================================================
+     SLIDE 1 · COVER
+     ============================================================ -->
+<section class="slide s-cover" id="slide-1" data-sec="PROJECT PRESENTATION" data-title="OSINT Toolkit — Cover">
+  <div class="cv-bg"></div>
+  <div class="cv-shade"></div>
+  <div class="pad cv-pad">
+    <div class="cv-top rv">
+      <div class="cv-brandline">
+        <span class="mk">OT</span>
+        <div><b>OSINT TOOLKIT</b><small>PROJECT PRESENTATION · 2026</small></div>
+      </div>
+      <span class="cv-tag">BSCYS-1 · ICT LAB PROJECT</span>
+    </div>
+
+    <div class="cv-main">
+      <div class="cv-copy">
+        <p class="cv-eyebrow rv" style="--d:.06s">PROJECT PRESENTATION</p>
+        <h1 class="cv-title rv" style="--d:.14s">OSINT<span>Toolkit</span></h1>
+        <p class="cv-sub rv" style="--d:.24s">A browser-based Open-Source Intelligence toolkit for <strong>IP reconnaissance</strong> and <strong>password breach checking</strong> — built with HTML, CSS, JavaScript and public REST APIs.</p>
+        <div class="cv-pills rv" style="--d:.34s">
+          <span><i></i>3 HTML Pages</span>
+          <span><i></i>2 Live REST APIs</span>
+          <span><i></i>0 Servers Needed</span>
+          <span><i></i>Privacy by Design</span>
+        </div>
+        <div class="cv-mods rv" style="--d:.44s">
+          <div class="cv-mod"><span class="n">01</span><div><b>IP Reconnaissance</b><small>Location · ISP · ASN via ipwho.is</small></div></div>
+          <div class="cv-mod"><span class="n">02</span><div><b>Password Breach Check</b><small>SHA-1 + k-Anonymity via HIBP</small></div></div>
+        </div>
+      </div>
+
+      <div class="cv-art rv" style="--d:.2s">
+        <svg viewBox="0 0 460 420" aria-hidden="true">
+          <defs>
+            <radialGradient id="slGGlobe" cx="38%" cy="30%" r="78%">
+              <stop offset="0%" stop-color="#7dd3fc"/><stop offset="45%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#0c2d57"/>
+            </radialGradient>
+            <linearGradient id="slGSweep" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity=".62"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="slGRing" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#818cf8"/>
+            </linearGradient>
+            <radialGradient id="slGGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity=".4"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+            </radialGradient>
+            <clipPath id="slClip"><circle cx="230" cy="205" r="112"/></clipPath>
+            <filter id="slBlur" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <circle cx="230" cy="205" r="192" fill="url(#slGGlow)"/>
+          <g class="spin-slow" fill="none" stroke="rgba(125,211,252,.4)" stroke-width="1.2">
+            <circle cx="230" cy="205" r="186" stroke-dasharray="3 11"/>
+            <circle cx="416" cy="205" r="5" fill="#38bdf8" stroke="none"/>
+            <circle cx="44" cy="205" r="3" fill="#818cf8" stroke="none"/>
+          </g>
+          <g class="spin-rev" fill="none" stroke="rgba(129,140,248,.36)" stroke-width="1">
+            <circle cx="230" cy="205" r="158" stroke-dasharray="2 12"/>
+            <circle cx="230" cy="47" r="4.5" fill="#a5b4fc" stroke="none"/>
+          </g>
+          <circle cx="230" cy="205" r="112" fill="url(#slGGlobe)"/>
+          <g clip-path="url(#slClip)" fill="none" stroke="rgba(224,242,254,.3)" stroke-width="1">
+            <ellipse cx="230" cy="205" rx="112" ry="38"/><ellipse cx="230" cy="205" rx="112" ry="76"/>
+            <ellipse cx="230" cy="205" rx="42" ry="112"/><ellipse cx="230" cy="205" rx="82" ry="112"/>
+            <line x1="118" y1="205" x2="342" y2="205"/>
+          </g>
+          <g clip-path="url(#slClip)"><path class="sweep" d="M230 205 L230 93 A112 112 0 0 1 327 148 Z" fill="url(#slGSweep)"/></g>
+          <circle cx="230" cy="205" r="112" fill="none" stroke="rgba(186,230,253,.65)" stroke-width="1.5"/>
+          <g fill="none" stroke="#7dd3fc" stroke-width="1.1" opacity=".75">
+            <path d="M156 193 Q210 135 273 175"/><path d="M192 157 Q230 195 288 227"/>
+            <path d="M178 241 Q210 275 244 267"/><path d="M226 133 Q260 155 273 175"/>
+          </g>
+          <g fill="#e0f2fe">
+            <circle cx="192" cy="157" r="3.2"/><circle cx="273" cy="175" r="2.6"/><circle cx="178" cy="241" r="2.6"/><circle cx="244" cy="267" r="2.4"/>
+            <circle cx="206" cy="212" r="3.4" fill="#fbbf24" filter="url(#slBlur)"/>
+          </g>
+          <g class="bob">
+            <g transform="translate(318 112) rotate(40)">
+              <rect x="-9" y="50" width="18" height="74" rx="9" fill="#0f253f" stroke="#38bdf8" stroke-width="3.2"/>
+              <rect x="-4.5" y="58" width="9" height="22" rx="4.5" fill="#38bdf8" opacity=".6"/>
+              <circle cx="0" cy="0" r="52" fill="rgba(8,20,38,.46)" stroke="url(#slGRing)" stroke-width="12"/>
+              <circle cx="0" cy="0" r="38" fill="none" stroke="rgba(186,230,253,.4)" stroke-width="2.6" stroke-dasharray="6 7"/>
+              <path d="M-30 -20 A38 38 0 0 1 -7 -37" fill="none" stroke="#e0f2fe" stroke-width="4.4" stroke-linecap="round" opacity=".85"/>
+              <circle cx="13" cy="11" r="4.8" fill="#fbbf24" filter="url(#slBlur)"/>
+            </g>
+          </g>
+          <g stroke="rgba(125,211,252,.5)" stroke-width="1.4" stroke-linecap="round">
+            <path d="M52 34 h14 M59 27 v14"/><path d="M396 372 h14 M403 365 v14"/><path d="M414 44 h10 M419 39 v10"/>
+          </g>
+        </svg>
+        <span class="cv-float f1"><i></i>IP → Location · ISP · ASN</span>
+        <span class="cv-float f2"><i></i>SHA-1 hash → only 5 chars sent</span>
+        <span class="cv-float f3"><i></i><code>fetch("https://ipwho.is/8.8.8.8")</code></span>
+      </div>
+    </div>
+
+    <div class="cv-foot rv" style="--d:.52s">
+      <div class="cv-team">
+        <div class="cv-lead">
+          <span class="av av-lg">SA</span>
+          <div><b>Saad Ahmad</b><small><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg>Group Leader</small></div>
+        </div>
+        <div class="cv-mem"><span class="av">SA</span><b>Soban Ali</b></div>
+        <div class="cv-mem"><span class="av">SM</span><b>Saadullah Malik</b></div>
+        <div class="cv-mem"><span class="av">MU</span><b>M. Umar</b></div>
+        <div class="cv-mem"><span class="av">MA</span><b>M. Ali</b></div>
+      </div>
+      <div class="cv-meta">
+        <span><small>Course</small>ICT Lab Project</span>
+        <span><small>Program</small>BS Cyber Security — BSCYS-1</span>
+        <span><small>Instructor</small>Course Instructor</span>
+        <span><small>Date</small>23 December 2026</span>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <span class="ntime">≈ 30 sec</span>
+    <p><b>Open:</b> “Good morning — we are Group BSCYS-1, and this is the OSINT Toolkit: a browser-based toolkit for two very common security questions.”</p>
+    <p><b>Point at the title:</b> everything was built with plain HTML, CSS and JavaScript, lives in five static files, and talks to two live public REST APIs. There is no backend of our own.</p>
+    <p><b>Team:</b> introduce Saad Ahmad (leader), Soban Ali, Saadullah Malik, M. Umar and M. Ali. Mention the full 6-page written report is linked from the <em>Report</em> button in the top bar.</p>
+  </aside>
+</section>
+
+<!-- ============================================================
+     SLIDE 2 · AGENDA
+     ============================================================ -->
+<section class="slide s-agenda" id="slide-2" data-sec="AGENDA" data-title="Today's Mission">
+  <div class="pad">
+    <div class="shead rv">
+      <div class="kicker">Agenda</div>
+      <h2 class="stitle">Today's <em>Mission</em></h2>
+      <p class="ssub">From the OSINT idea to a working tool and its live results — eight short stops.</p>
+    </div>
+    <div class="sbody ag-grid">
+      <div class="ag-left">
+        <div class="ag-radar rv" style="--d:.1s">
+          <svg viewBox="0 0 340 340" aria-hidden="true">
+            <defs>
+              <linearGradient id="agSweep" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity=".55"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+              </linearGradient>
+              <radialGradient id="agGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#0ea5e9" stop-opacity=".3"/><stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="170" cy="170" r="160" fill="url(#agGlow)"/>
+            <g fill="none" stroke="rgba(125,211,252,.28)" stroke-width="1.2">
+              <circle cx="170" cy="170" r="152"/><circle cx="170" cy="170" r="114"/><circle cx="170" cy="170" r="76"/><circle cx="170" cy="170" r="38"/>
+            </g>
+            <g stroke="rgba(125,211,252,.18)" stroke-width="1">
+              <line x1="18" y1="170" x2="322" y2="170"/><line x1="170" y1="18" x2="170" y2="322"/>
+              <line x1="63" y1="63" x2="277" y2="277"/><line x1="277" y1="63" x2="63" y2="277"/>
+            </g>
+            <g class="radar-sweep"><path d="M170 170 L170 18 A152 152 0 0 1 277 63 Z" fill="url(#agSweep)"/></g>
+            <g fill="#38bdf8">
+              <circle class="blip b1" cx="238" cy="112" r="4"/><circle class="blip b2" cx="106" cy="212" r="3.4"/>
+              <circle class="blip b3" cx="222" cy="238" r="3.6"/><circle class="blip b4" cx="128" cy="96" r="3"/>
+            </g>
+            <circle cx="170" cy="170" r="46" fill="#0b1730" stroke="rgba(56,189,248,.55)" stroke-width="1.5"/>
+            <text x="170" y="164" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="12" font-weight="800" letter-spacing="1.4" fill="#7dd3fc">8 STOPS</text>
+            <text x="170" y="182" text-anchor="middle" font-family="Consolas,monospace" font-size="10.5" fill="#9fb1c8">≈ 17 min</text>
+          </svg>
+        </div>
+        <div class="ag-note glass rv" style="--d:.2s">
+          <b>Format:</b> 19 slides, a live demo embedded in the middle, and questions at the end.
+        </div>
+      </div>
+
+      <div class="ag-list">
+        <div class="ag-item" data-frag="g:p1"><span class="n">01</span><div><b>Why OSINT?</b><small>Definition, the OSINT cycle and the problem we solve</small></div><span class="tag">Background</span></div>
+        <div class="ag-item" data-frag="g:p1"><span class="n">02</span><div><b>Project Overview</b><small>Three pages, two tools, five source files</small></div><span class="tag">Overview</span></div>
+        <div class="ag-item" data-frag="g:p2"><span class="n">03</span><div><b>Tech Stack</b><small>HTML · CSS · JavaScript · Web Crypto · REST</small></div><span class="tag">Stack</span></div>
+        <div class="ag-item" data-frag="g:p2"><span class="n">04</span><div><b>Architecture</b><small>How the browser talks to two public APIs</small></div><span class="tag">Design</span></div>
+        <div class="ag-item" data-frag="g:p3"><span class="n">05</span><div><b>Front-end</b><small>Shared navbar, card layout and one stylesheet</small></div><span class="tag">HTML + CSS</span></div>
+        <div class="ag-item" data-frag="g:p3"><span class="n">06</span><div><b>JavaScript Logic</b><small>checkIP() · k-Anonymity · checkPassword()</small></div><span class="tag">Code</span></div>
+        <div class="ag-item" data-frag="g:p4"><span class="n">07</span><div><b>Live Demo</b><small>Real lookups, real screenshots, real results</small></div><span class="tag">Demo</span></div>
+        <div class="ag-item" data-frag="g:p4"><span class="n">08</span><div><b>Testing &amp; Wrap-up</b><small>Test table, limitations, roadmap and Q&amp;A</small></div><span class="tag">Results</span></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <span class="ntime">≈ 30 sec</span>
+    <p><b>Set expectations:</b> “We will move from the idea, through the design and code, to a live demo and our test results.”</p>
+    <p>The demo sits in the middle of the deck — slide 11 shows the real IP lookup and slide 14 walks through the password hash check step by step.</p>
+    <p><b>Transition:</b> “Let's start with the question behind the project: what actually is OSINT?”</p>
+  </aside>
+</section>
+
+<!-- ============================================================
+     SLIDE 3 · WHAT IS OSINT?
+     ============================================================ -->
+<section class="slide s-osint" id="slide-3" data-sec="01 · BACKGROUND" data-title="What is OSINT?">
+  <div class="pad">
+    <div class="shead rv">
+      <div class="kicker">01 · Background</div>
+      <h2 class="stitle">What is <em>OSINT</em>?</h2>
+      <p class="ssub">Open-Source Intelligence is the practice of collecting and analysing information from publicly available sources.</p>
+    </div>
+    <div class="sbody os-grid">
+      <div class="os-left">
+        <div class="os-quote glass rv" style="--d:.08s">
+          <span class="q">“</span>
+          <p>Intelligence gathered from <b>public sources</b> — no hacking, no secrecy, no special access.</p>
+        </div>
+        <div class="os-where rv" style="--d:.16s">
+          <div class="os-lab">WHERE THE DATA COMES FROM</div>
+          <div class="os-src"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></span><div><b>Registration records</b><small>Who owns an IP address, which ISP and ASN</small></div></div>
+          <div class="os-src"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14M8 8a5.6 5.6 0 0 0 0 8M16 8a5.6 5.6 0 0 1 0 8"/></svg></span><div><b>Web &amp; DNS data</b><small>Domains, servers and internet infrastructure</small></div></div>
+          <div class="os-src"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b>Breach corpora</b><small>Passwords exposed in public data leaks</small></div></div>
+        </div>
+        <div class="os-key rv" style="--d:.24s"><b>OSINT is not hacking.</b> It only uses what is already public — the skill is asking the right question and reading the answer.</div>
+      </div>
+
+      <div class="os-right rv" style="--d:.1s">
+        <div class="os-cycle-lab">THE OSINT CYCLE <span>— how a raw fact becomes a finding</span></div>
+        <div class="os-cycle">
+          <svg viewBox="0 0 590 420" aria-hidden="true">
+            <defs>
+              <radialGradient id="osCore" cx="40%" cy="32%" r="76%">
+                <stop offset="0%" stop-color="#38bdf8"/><stop offset="55%" stop-color="#0369a1"/><stop offset="100%" stop-color="#0c2340"/>
+              </radialGradient>
+              <radialGradient id="osGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity=".28"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="295" cy="210" r="205" fill="url(#osGlow)"/>
+            <g class="spin-slow-os" fill="none">
+              <ellipse cx="295" cy="210" rx="200" ry="166" stroke="rgba(125,211,252,.34)" stroke-width="1.6" stroke-dasharray="5 11"/>
+            </g>
+            <ellipse cx="295" cy="210" rx="204" ry="170" fill="none" stroke="rgba(148,163,184,.14)" stroke-width="1"/>
+            <ellipse cx="295" cy="210" rx="150" ry="120" fill="none" stroke="rgba(148,163,184,.12)" stroke-width="1" stroke-dasharray="2 8"/>
+            <circle cx="295" cy="210" r="60" fill="url(#osCore)" stroke="rgba(186,230,253,.6)" stroke-width="1.5"/>
+            <g clip-path="circle(60px at 295px 210px)" fill="none" stroke="rgba(224,242,254,.35)" stroke-width="1">
+              <ellipse cx="295" cy="210" rx="60" ry="22"/><ellipse cx="295" cy="210" rx="60" ry="42"/><ellipse cx="295" cy="210" rx="24" ry="60"/>
+            </g>
+            <text x="295" y="207" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="17" font-weight="800" letter-spacing="1.2" fill="#f8fafc">OSINT</text>
+            <text x="295" y="225" text-anchor="middle" font-family="Consolas,monospace" font-size="9.5" letter-spacing="2.2" fill="#bae6fd">CYCLE</text>
+          </svg>
+          <div class="cy-node n1" data-frag="pop"><span class="cy-num">1</span><b>Direction</b><small>What do we need to know?</small></div>
+          <div class="cy-node n2" data-frag="pop"><span class="cy-num">2</span><b>Collection</b><small>Query public sources &amp; APIs</small></div>
+          <div class="cy-node n3" data-frag="pop"><span class="cy-num">3</span><b>Processing</b><small>Clean &amp; structure the data</small></div>
+          <div class="cy-node n4" data-frag="pop"><span class="cy-num">4</span><b>Analysis</b><small>Turn data into meaning</small></div>
+          <div class="cy-node n5" data-frag="pop"><span class="cy-num">5</span><b>Dissemination</b><small>Report the finding clearly</small></div>
+        </div>
+        <div class="os-map rv" style="--d:.3s"><b>Our toolkit automates steps 2 → 4</b> for two narrow questions: <em>“Who owns this IP?”</em> and <em>“Has this password leaked?”</em></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <span class="ntime">≈ 45 sec</span>
+    <p><b>Define OSINT:</b> Open-Source Intelligence means collecting and analysing information from publicly available sources — registration records, DNS data, websites, breach corpora. Nothing secret is accessed.</p>
+    <p>Reveal the cycle one node at a time: Direction → Collection → Processing → Analysis → Dissemination. Every intelligence task follows this loop.</p>
+    <p><b>Bridge to the project:</b> our toolkit is a small, honest implementation of that loop: the user sets direction (an IP or a password), the browser collects from public APIs, processes the response and shows the finding in the result box.</p>
+  </aside>
+</section>
+
+<!-- ============================================================
+     SLIDE 4 · PROBLEM → SOLUTION
+     ============================================================ -->
+<section class="slide s-prob" id="slide-4" data-sec="01 · MOTIVATION" data-title="Why we built the OSINT Toolkit">
+  <div class="pad">
+    <div class="shead rv">
+      <div class="kicker">01 · Motivation</div>
+      <h2 class="stitle">Why we built the <em>OSINT Toolkit</em></h2>
+      <p class="ssub">Two everyday security questions — and why the existing options fall short.</p>
+    </div>
+    <div class="sbody ps-grid">
+      <div class="ps-panel bad rv" style="--d:.08s">
+        <div class="ps-head"><span class="ps-dot"></span>THE PROBLEM <small>what frustrates users today</small></div>
+        <div class="ps-card">
+          <span class="ps-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+          <div><b>IP lookups are scattered</b><p>Finding who owns an IP means jumping between command-line tools and ad-heavy lookup websites.</p></div>
+        </div>
+        <div class="ps-card">
+          <span class="ps-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+          <div><b>Password checkers can't be trusted</b><p>Typing a real password into an unknown server hands it over. A safe checker must never receive it.</p></div>
+        </div>
+        <div class="ps-card">
+          <span class="ps-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></span>
+          <div><b>Web concepts feel abstract</b><p>HTML, CSS, async JavaScript and REST APIs only click when they are combined into something real.</p></div>
+        </div>
+      </div>
+
+      <div class="ps-mid rv" style="--d:.2s">
+        <span class="ps-vs">VS</span>
+        <span class="ps-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+
+      <div class="ps-panel good">
+        <div class="ps-head rv" style="--d:.25s"><span class="ps-dot"></span>OUR SOLUTION <small>what the toolkit does instead</small></div>
+        <div class="ps-card ok" data-frag="right">
+          <span class="ps-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></span>
+          <div><b>One clean lookup</b><p>Enter an IP — or leave it blank for your own — and get location, ISP and ASN from ipwho.is in one card.</p></div>
+        </div>
+        <div class="ps-card ok" data-frag="right">
+          <span class="ps-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <div><b>The password stays local</b><p>SHA-1 runs inside the browser and only five characters of the hash prefix go to HIBP — the k-Anonymity model.</p></div>
+        </div>
+        <div class="ps-card ok" data-frag="right">
+          <span class="ps-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="M3 13l9 5 9-5M3 18l9 5 9-5"/></svg></span>
+          <div><b>Five files, the whole stack</b><p>Three HTML pages, one stylesheet, one script and two live APIs — every course concept in one working tool.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <span class="ntime">≈ 45 sec</span>
+    <p><b>Frame the pain:</b> IP ownership data is public but scattered across clunky tools; password checkers ask you to trust them with the very secret you are trying to protect; and web concepts stay abstract until you build something real.</p>
+    <p>Reveal each solution card as you speak: (1) one clean IP lookup, (2) password hashing with k-Anonymity so the password never leaves the browser, (3) five files that tie HTML, CSS, JS and REST APIs together.</p>
+    <p><b>Transition:</b> “So what does the toolkit actually look like?”</p>
+  </aside>
+</section>
+<!-- ============================================================
+     SLIDE 5 · PROJECT OVERVIEW
+     ============================================================ -->
+<section class="slide s-pages" id="slide-5" data-sec="02 · OVERVIEW" data-title="One toolkit, three pages, two tools">
+  <div class="pad">
+    <div class="shead rv">
+      <div class="kicker">02 · Overview</div>
+      <h2 class="stitle">One toolkit, <em>three pages</em>, two tools</h2>
+      <p class="ssub">Same navbar, same card style, same stylesheet — only what sits inside the card changes.</p>
+    </div>
+    <div class="sbody pg3-wrap">
+      <div class="pg3-grid">
+        <div class="pg3-card" data-frag="pop">
+          <div class="pg3-frame">
+            <div class="pg3-bar"><i></i><i></i><i></i><span>index.html</span></div>
+            <div class="mock mock-home">
+              <div class="m-nav"><span class="m-links">Home&nbsp;&nbsp;&nbsp;IP Scan&nbsp;&nbsp;&nbsp;Password Breach</span><b>OSINT Toolkit</b></div>
+              <div class="m-card m-center">
+                <h6>Welcome to OSINT Toolkit</h6>
+                <p>A simple Web project using HTML, CSS, JavaScript and public REST APIs.</p>
+                <div class="m-btns"><span>Open IP Scan</span><span>Open Password Breach</span></div>
+              </div>
+              <div class="m-foot">© 2026 OSINT Toolkit — BS Cyber Security (ICT Lab Project)</div>
+            </div>
+          </div>
+          <div class="pg3-cap"><span class="pn">1</span><div><b>Home — the landing page</b><small>Introduces the toolkit and routes visitors to either tool with two link-buttons.</small></div></div>
+        </div>
+
+        <div class="pg3-card" data-frag="pop">
+          <div class="pg3-frame">
+            <div class="pg3-bar"><i></i><i></i><i></i><span>ip.html</span></div>
+            <div class="mock">
+              <div class="m-nav"><span class="m-links">Home&nbsp;&nbsp;&nbsp;IP Scan&nbsp;&nbsp;&nbsp;Password Breach</span><b>OSINT Toolkit</b></div>
+              <div class="m-tool">
+                <h6>IP Reconnaissance Lookup</h6>
+                <p>Enter an IP address (e.g., 8.8.8.8) or leave blank for yours:</p>
+                <div class="m-input">e.g. 8.8.8.8</div>
+                <div class="m-btn">Scan IP</div>
+                <div class="m-res">Waiting for scan...</div>
+              </div>
+            </div>
+          </div>
+          <div class="pg3-cap"><span class="pn">2</span><div><b>IP Scan — the first tool</b><small>Reads an IP address, calls ipwho.is and prints location, ISP and ASN.</small></div></div>
+        </div>
+
+        <div class="pg3-card" data-frag="pop">
+          <div class="pg3-frame">
+            <div class="pg3-bar"><i></i><i></i><i></i><span>password.html</span></div>
+            <div class="mock">
+              <div class="m-nav"><span class="m-links">Home&nbsp;&nbsp;&nbsp;IP Scan&nbsp;&nbsp;&nbsp;Password Breach</span><b>OSINT Toolkit</b></div>
+              <div class="m-tool">
+                <h6>Password Breach Checker</h6>
+                <p>Check if a password has appeared in known data leaks:</p>
+                <div class="m-input">••••••••</div>
+                <div class="m-btn">Check Breach</div>
+                <div class="m-res">Waiting for check...</div>
+              </div>
+            </div>
+          </div>
+          <div class="pg3-cap"><span class="pn">3</span><div><b>Password Breach — the second tool</b><small>Hashes the password locally and checks its SHA-1 prefix with HIBP.</small></div></div>
+        </div>
+      </div>
+
+      <div class="pg3-band rv" style="--d:.3s">
+        <div class="pg3-stat"><b>3</b><span>HTML pages</span></div>
+        <div class="pg3-stat"><b>2</b><span>live REST APIs</span></div>
+        <div class="pg3-stat"><b>5</b><span>source files</span></div>
+        <div class="pg3-stat"><b>0</b><span>servers needed</span></div>
+        <div class="pg3-shared">
+          <span class="sh"><i class="css">CSS</i><div><b>style.css</b><small>127 lines — styles all three pages</small></div></span>
+          <span class="sh"><i class="js">JS</i><div><b>script.js</b><small>64 lines — loaded by both tool pages</small></div></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <span class="ntime">≈ 45 sec</span>
+    <p><b>Big picture:</b> the project is three static pages. The home page is a simple welcome card with two buttons; each button opens a focused tool page.</p>
+    <p>All three pages reuse the same navbar, card and stylesheet. The two tool pages also load the same <code>script.js</code> — different functions are called by different buttons.</p>
+    <p><b>Numbers to say out loud:</b> 3 HTML pages, 2 live REST APIs, 5 source files, 0 servers.</p>
+  </aside>
+</section>
+
+<!-- ============================================================
+     SLIDE 6 · TECH STACK
+     ============================================================ -->
+<section class="slide s-stack" id="slide-6" data-sec="02 · TECHNOLOGY" data-title="The stack — static front-end, live data">
+  <div class="pad">
+    <div class="shead rv">
+      <div class="kicker">02 · Technology</div>
+      <h2 class="stitle">The <em>stack</em> — static front-end, live data</h2>
+      <p class="ssub">No framework, no build step, no server of our own: just the browser and two public REST APIs.</p>
+    </div>
+    <div class="sbody ts-grid">
+      <div class="ts-layers">
+        <div class="ts-layer lay-html" data-frag="left">
+          <div class="ts-badge"><b>HTML</b><small>HTML5</small></div>
+          <div class="ts-body">
+            <div class="ts-t"><b>Structure</b><span class="ts-k">3 pages · 104 lines</span></div>
+            <p>Semantic skeleton for every page: <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section class="card"&gt;</code>, inputs, buttons and result boxes.</p>
+            <div class="ts-tags"><span>semantic HTML5</span><span>shared navbar</span><span>form controls</span></div>
+          </div>
+        </div>
+        <div class="ts-layer lay-css" data-frag="left">
+          <div class="ts-badge"><b>CSS</b><small>CSS3</small></div>
+          <div class="ts-body">
+            <div class="ts-t"><b>Presentation</b><span class="ts-k">1 file · 127 lines</span></div>
+            <p>One stylesheet drives every page: Flexbox layout, layered gradient background, fixed 380px card, hover states and result boxes.</p>
+            <div class="ts-tags"><span>Flexbox</span><span>gradient background</span><span>hover feedback</span></div>
+          </div>
+        </div>
+        <div class="ts-layer lay-js" data-frag="left">
+          <div class="ts-badge"><b>JS</b><small>ES6+</small></div>
+          <div class="ts-body">
+            <div class="ts-t"><b>Behaviour</b><span class="ts-k">2 async functions · 64 lines</span></div>
+            <p>Vanilla ES6+: <code>async</code> / <code>await</code>, the Fetch API, template literals, array methods and DOM updates through <code>innerHTML</code>.</p>
+            <div class="ts-tags"><span>async / await</span><span>Fetch API</span><span>DOM updates</span></div>
+          </div>
+        </div>
+        <div class="ts-layer lay-crypto" data-frag="left">
+          <div class="ts-badge"><b>WEB</b><small>Crypto</small></div>
+          <div class="ts-body">
+            <div class="ts-t"><b>Privacy &amp; data</b><span class="ts-k">2 APIs · 0 keys</span></div>
+            <p>Passwords are hashed locally with SHA-1 and only a 5-character prefix goes to HIBP; IP data is fetched live from ipwho.is.</p>
+            <div class="ts-tags"><span>SubtleCrypto SHA-1</span><span>k-Anonymity</span><span>HTTPS REST</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ts-apis">
+        <div class="ts-api api-ip rv" style="--d:.15s">
+          <div class="ts-api-head"><span class="dot"></span><div><b>ipwho.is</b><small>IP geolocation &amp; network data</small></div><span class="api-https">HTTPS</span></div>
+          <div class="ep"><span>GET</span>https://ipwho.is/{ip}</div>
+          <div class="ts-field"><span>ip</span><span>city</span><span>country</span><span>connection.isp</span><span>connection.asn</span></div>
+          <div class="ts-api-foot">JSON response · no API key · blank input → caller's own IP</div>
+        </div>
+        <div class="ts-api api-hibp rv" style="--d:.25s">
+          <div class="ts-api-head"><span class="dot"></span><div><b>Have I Been Pwned</b><small>Pwned Passwords · Range API</small></div><span class="api-https">HTTPS</span></div>
+          <div class="ep"><span>GET</span>https://api.pwnedpasswords.com/range/{prefix}</div>
+          <div class="ts-field"><span>SHA-1 prefix (5 chars)</span><span>suffix:count lines</span><span>k-Anonymity</span></div>
+          <div class="ts-api-foot">Plain-text response · no API key · 1,978 suffixes for 5BAA6</div>
+        </div>
+        <div class="ts-zero rv" style="--d:.35s">
+          <b>0</b> backend servers <i></i> <b>0</b> databases <i></i> <b>0</b> API keys <span>— only static files + public APIs</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <span class="ntime">≈ 50 sec</span>
+    <p><b>Walk the four layers from top to bottom:</b> HTML gives structure, CSS gives presentation, JavaScript gives behaviour, and Web Crypto plus REST gives privacy and live data.</p>
+    <p>Point out that the whole project is 295 lines: 104 lines of HTML, 127 lines of CSS and 64 lines of JavaScript.</p>
+    <p>On the right are the two external services. Both are free, key-free HTTPS endpoints — one returns JSON for an IP, the other returns plain text lines of SHA-1 suffixes for a hash prefix.</p>
+  </aside>
+</section>
+
+<!-- ============================================================
+     SLIDE 7 · ARCHITECTURE
+     ============================================================ -->
+<section class="slide s-arch" id="slide-7" data-sec="03 · ARCHITECTURE" data-title="How it fits together">
+  <div class="pad">
+    <div class="shead rv">
+      <div class="kicker">03 · Architecture</div>
+      <h2 class="stitle">How it <em>fits together</em></h2>
+      <p class="ssub">The browser is the only client: shared files run locally, while HTTPS requests fetch live data from two public APIs.</p>
+    </div>
+    <div class="sbody ar-body">
+      <div class="ar-wrap glass rv" style="--d:.08s">
+        <svg viewBox="0 0 1152 458" role="img" aria-label="Architecture: three HTML pages, style.css and script.js run in the browser; script.js calls ipwho.is and the HIBP range API over HTTPS and writes results into the DOM.">
+          <defs>
+            <marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#38bdf8"/></marker>
+            <marker id="arG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#34d399"/></marker>
+            <marker id="arO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#fbbf24"/></marker>
+            <marker id="arP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a78bfa"/></marker>
+          </defs>
+
+          <!-- CLIENT PANEL -->
+          <g class="rv" style="--d:.1s" font-family="'Segoe UI',system-ui,Arial,sans-serif">
+            <rect x="4" y="4" width="390" height="450" rx="16" fill="rgba(9,18,36,.85)" stroke="rgba(56,189,248,.3)" stroke-width="1.3"/>
+            <path d="M4 20 Q4 4 20 4 H378 Q394 4 394 20 V34 H4 Z" fill="rgba(30,41,59,.9)"/>
+            <circle cx="22" cy="19" r="3.4" fill="#f87171"/><circle cx="33" cy="19" r="3.4" fill="#fbbf24"/><circle cx="44" cy="19" r="3.4" fill="#34d399"/>
+            <text x="60" y="23" font-size="10.5" font-weight="800" letter-spacing="1.2" fill="#9fb1c8">CLIENT · WEB BROWSER</text>
+            <text x="382" y="23" font-size="9.5" font-weight="800" fill="#7dd3fc" text-anchor="end">LOCAL</text>
+
+            <g>
+              <rect x="18" y="46" width="362" height="46" rx="10" fill="#0f1f3a" stroke="#2e466e"/>
+              <rect x="28" y="55" width="32" height="28" rx="7" fill="#0284c7"/><text x="44" y="73" font-size="7.6" font-weight="800" fill="#fff" text-anchor="middle">HTML</text>
+              <text x="70" y="65" font-size="13.5" font-weight="700" fill="#f1f5f9">index.html</text>
+              <text x="70" y="80" font-size="10.5" fill="#93a8c1">Home · welcome card + links to both tools</text>
+              <text x="370" y="73" font-size="9.5" fill="#7f97b3" text-anchor="end">36 lines</text>
+            </g>
+            <g>
+              <rect x="18" y="100" width="362" height="46" rx="10" fill="#0f1f3a" stroke="#2e466e"/>
+              <rect x="28" y="109" width="32" height="28" rx="7" fill="#2563eb"/><text x="44" y="127" font-size="7.6" font-weight="800" fill="#fff" text-anchor="middle">HTML</text>
+              <text x="70" y="119" font-size="13.5" font-weight="700" fill="#f1f5f9">ip.html</text>
+              <text x="70" y="134" font-size="10.5" fill="#93a8c1">IP Scan · #ipInput → #ipResult</text>
+              <text x="370" y="127" font-size="9.5" fill="#7f97b3" text-anchor="end">34 lines</text>
+            </g>
+            <g>
+              <rect x="18" y="154" width="362" height="46" rx="10" fill="#0f1f3a" stroke="#2e466e"/>
+              <rect x="28" y="163" width="32" height="28" rx="7" fill="#7c3aed"/><text x="44" y="181" font-size="7.6" font-weight="800" fill="#fff" text-anchor="middle">HTML</text>
+              <text x="70" y="173" font-size="13.5" font-weight="700" fill="#f1f5f9">password.html</text>
+              <text x="70" y="188" font-size="10.5" fill="#93a8c1">Breach check · #passInput → #passResult</text>
+              <text x="370" y="181" font-size="9.5" fill="#7f97b3" text-anchor="end">34 lines</text>
+            </g>
+
+            <text x="18" y="224" font-size="9.5" font-weight="800" letter-spacing="1.5" fill="#7f97b3">SHARED ASSETS</text>
+            <rect x="18" y="232" width="172" height="80" rx="11" fill="rgba(124,58,237,.16)" stroke="#7c3aed" stroke-width="1.2"/>
+            <text x="30" y="254" font-size="13" font-weight="700" fill="#c4b5fd" font-family="Consolas,monospace">style.css</text>
+            <text x="30" y="271" font-size="9.8" fill="#c4b5fd">Theme &amp; layout</text>
+            <text x="30" y="288" font-size="9" fill="#9d8fd6">127 lines · every page</text>
+
+            <rect x="200" y="232" width="180" height="80" rx="11" fill="#060d1a" stroke="#38bdf8" stroke-width="1.2"/>
+            <text x="212" y="254" font-size="13" font-weight="700" fill="#7dd3fc" font-family="Consolas,monospace">script.js</text>
+            <text x="212" y="271" font-size="9.4" fill="#cbd5e1" font-family="Consolas,monospace">checkIP() · checkPassword()</text>
+            <text x="212" y="288" font-size="9" fill="#8ea3bd">loaded by both tool pages</text>
+
+            <rect x="18" y="324" width="362" height="50" rx="11" fill="#0f1f3a" stroke="#2e466e"/>
+            <text x="30" y="345" font-size="11.5" font-weight="700" fill="#f1f5f9">DOM · result boxes</text>
+            <text x="30" y="361" font-size="9.8" fill="#93a8c1">Written by resultBox.innerHTML — #ipResult / #passResult</text>
+
+            <rect x="18" y="386" width="362" height="54" rx="11" fill="rgba(5,120,87,.18)" stroke="#10b981" stroke-width="1.2"/>
+            <circle cx="39" cy="413" r="9" fill="#059669"/><path d="M34.6 413 l3.2 3.2 l6 -6.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="56" y="409" font-size="10.5" font-weight="800" letter-spacing=".6" fill="#a7f3d0">NO BACKEND · NO DATABASE</text>
+            <text x="56" y="423" font-size="9.6" fill="#7fc9b3">Static files only — nothing is stored or tracked</text>
+          </g>
+
+          <!-- API HEADER -->
+          <text x="608" y="22" font-size="9.5" font-weight="800" letter-spacing="1.6" fill="#8ea3bd" text-anchor="middle" font-family="'Segoe UI',sans-serif">THIRD-PARTY APIS · PUBLIC REST · HTTPS</text>
+
+          <!-- FLOW 1 · IP -->
+          <g data-frag="g:ip" font-family="'Segoe UI',sans-serif">
+            <rect x="822" y="38" width="324" height="170" rx="14" fill="rgba(2,132,199,.13)" stroke="rgba(56,189,248,.6)" stroke-width="1.4"/>
+            <circle cx="846" cy="64" r="5.5" fill="#38bdf8"/>
+            <text x="860" y="69" font-size="15" font-weight="800" fill="#e0f2fe">ipwho.is REST API</text>
+            <text x="842" y="88" font-size="10.5" fill="#9fc7e8">IP geolocation · ISP · ASN</text>
+            <rect x="842" y="98" width="116" height="24" rx="12" fill="#0284c7"/><text x="900" y="113.8" font-size="9.6" font-weight="700" fill="#fff" text-anchor="middle" font-family="Consolas,monospace">GET /{ip}</text>
+            <rect x="966" y="98" width="56" height="24" rx="12" fill="rgba(125,211,252,.2)"/><text x="994" y="113.8" font-size="9.2" font-weight="800" fill="#bae6fd" text-anchor="middle" font-family="Consolas,monospace">JSON</text>
+            <text x="842" y="142" font-size="9.4" fill="#9fb9d6" font-family="Consolas,monospace">→ success, ip, city, country,</text>
+            <text x="842" y="157" font-size="9.4" fill="#9fb9d6" font-family="Consolas,monospace">   connection.isp, connection.asn</text>
+            <text x="842" y="176" font-size="9.4" font-weight="700" fill="#7dd3fc">Free · no API key · HTTPS</text>
+            <text x="842" y="192" font-size="9.4" fill="#8ea3bd">Blank input → resolves the caller's own IP</text>
+
+            <path d="M398 128 H812" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="7 6" marker-end="url(#arB)"/>
+            <text x="608" y="112" font-size="11" font-weight="700" fill="#7dd3fc" text-anchor="middle" font-family="Consolas,monospace">GET https://ipwho.is/{ip}</text>
+            <circle r="5" fill="#38bdf8"><animateMotion dur="2.6s" repeatCount="indefinite" path="M402 128 H806"/></circle>
+
+            <path d="M814 152 H404" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="7 6" marker-end="url(#arG)"/>
+            <text x="608" y="173" font-size="10.2" font-weight="700" fill="#6ee7b7" text-anchor="middle">JSON → location · ISP · ASN</text>
+            <circle r="5" fill="#34d399"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" path="M810 152 H410"/></circle>
+          </g>
+
+          <!-- HTTPS CHIP -->
+          <g font-family="'Segoe UI',sans-serif">
+            <rect x="524" y="190" width="168" height="34" rx="17" fill="#0b1730" stroke="#2e466e" stroke-width="1.2"/>
+            <rect x="542" y="202" width="11" height="9" rx="2" fill="none" stroke="#38bdf8" stroke-width="1.7"/><path d="M544.8 202 v-2.8 a2.8 2.8 0 0 1 5.6 0 V202" fill="none" stroke="#38bdf8" stroke-width="1.7"/>
+            <text x="562" y="211.5" font-size="9.6" font-weight="700" fill="#bae6fd" letter-spacing=".6">HTTPS · TLS ENCRYPTED</text>
+          </g>
+
+          <!-- FLOW 2 · PASSWORD -->
+          <g data-frag="g:pw" font-family="'Segoe UI',sans-serif">
+            <rect x="822" y="252" width="324" height="198" rx="14" fill="rgba(124,58,237,.15)" stroke="rgba(167,139,250,.6)" stroke-width="1.4"/>
+            <circle cx="846" cy="278" r="5.5" fill="#a78bfa"/>
+            <text x="860" y="283" font-size="15" font-weight="800" fill="#ede9fe">HIBP Pwned Passwords</text>
+            <text x="842" y="302" font-size="10.5" fill="#c4b5fd">Range API · k-Anonymity</text>
+            <rect x="842" y="312" width="176" height="24" rx="12" fill="#7c3aed"/><text x="930" y="327.8" font-size="9.6" font-weight="700" fill="#fff" text-anchor="middle" font-family="Consolas,monospace">GET /range/{prefix}</text>
+            <rect x="1026" y="312" width="58" height="24" rx="12" fill="rgba(167,139,250,.22)"/><text x="1055" y="327.8" font-size="9.2" font-weight="800" fill="#ddd6fe" text-anchor="middle" font-family="Consolas,monospace">TEXT</text>
+            <text x="842" y="356" font-size="9.4" fill="#c8bfe6" font-family="Consolas,monospace">→ 1,978 suffixes for prefix 5BAA6</text>
+            <text x="842" y="371" font-size="9.4" fill="#c8bfe6" font-family="Consolas,monospace">   lines of SUFFIX:COUNT</text>
+            <text x="842" y="390" font-size="9.4" font-weight="700" fill="#c4b5fd">Only the first 5 hash chars are sent</text>
+            <text x="842" y="406" font-size="9.4" fill="#a79bc9">Password &amp; 35-char suffix never leave the browser</text>
+            <text x="842" y="424" font-size="9.4" fill="#8ea3bd">Exact match confirmed locally in script.js</text>
+
+            <path d="M398 300 H812" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-dasharray="7 6" marker-end="url(#arO)"/>
+            <text x="608" y="284" font-size="10.6" font-weight="700" fill="#fcd34d" text-anchor="middle" font-family="Consolas,monospace">GET …/range/5BAA6 (5 chars only)</text>
+            <circle r="5" fill="#fbbf24"><animateMotion dur="2.6s" begin=".4s" repeatCount="indefinite" path="M402 300 H806"/></circle>
+
+            <path d="M814 324 H404" fill="none" stroke="#a78bfa" stroke-width="2.2" stroke-dasharray="7 6" marker-end="url(#arP)"/>
+            <text x="608" y="345" font-size="10.2" font-weight="700" fill="#c4b5fd" text-anchor="middle">1,978 candidate suffixes → compare locally</text>
+            <circle r="5" fill="#a78bfa"><animateMotion dur="2.6s" begin="1.7s" repeatCount="indefinite" path="M810 324 H410"/></circle>
+          </g>
+
+          <text x="608" y="382" font-size="9.6" fill="#7f97b3" text-anchor="middle" font-family="'Segoe UI',sans-serif">Read-only GET requests · the APIs never see a password or full hash</text>
+        </svg>
+      </div>
+      <div class="ar-legend rv" style="--d:.25s">
+        <span><i style="background:#38bdf8"></i>IP Scan request → response</span>
+        <span><i style="background:#fbbf24"></i>Hash-prefix request to HIBP</span>
+        <span><i style="background:#a78bfa"></i>Suffix list response</span>
+        <span><i style="background:#34d399"></i>Rendered into the page</span>
+        <span class="ar-note">Requests only leave the browser over HTTPS.</span>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <span class="ntime">≈ 60 sec</span>
+    <p><b>Start on the left:</b> three HTML pages plus two shared files — <code>style.css</code> and <code>script.js</code> — run entirely in the browser. Results are written into the DOM by <code>resultBox.innerHTML</code>. There is no backend and no database.</p>
+    <p><b>First reveal — IP flow (blue):</b> clicking “Scan IP” sends <code>GET https://ipwho.is/{ip}</code>. ipwho.is answers with JSON containing the IP, city, country, ISP and ASN.</p>
+    <p><b>Second reveal — password flow (amber/violet):</b> the browser hashes the password with SHA-1 and sends only the 5-character prefix: <code>GET …/range/5BAA6</code>. HIBP returns 1,978 suffix lines and the browser compares the remaining 35 characters locally.</p>
+    <p><b>Key line:</b> both APIs are read-only and neither one ever receives a password or a full hash.</p>
+  </aside>
+</section>
+
+<!-- ============================================================
+     SLIDE 8 · FIVE FILES
+     ============================================================ -->
+<section class="slide s-files" id="slide-8" data-sec="03 · PROJECT FILES" data-title="Five files, 295 lines, zero build step">
+  <div class="pad">
+    <div class="shead rv">
+      <div class="kicker">03 · Project Files</div>
+      <h2 class="stitle">Five files, <em>295 lines</em>, zero build step</h2>
+      <p class="ssub">Everything ships as plain static files — copy the folder, open <code class="hlx">index.html</code> in a browser, done.</p>
+    </div>
+    <div class="sbody fl-grid">
+      <div class="fl-left">
+        <div class="fl-list">
+          <div class="fl-row" data-frag="g:h"><span class="fx html">HTML</span><div><b>index.html</b><small>Landing page · welcome card + links to both tools</small></div><em>36</em></div>
+          <div class="fl-row" data-frag="g:h"><span class="fx html">HTML</span><div><b>ip.html</b><small>IP Scan form · <code>#ipInput</code> → <code>#ipResult</code></small></div><em>34</em></div>
+          <div class="fl-row" data-frag="g:h"><span class="fx html">HTML</span><div><b>password.html</b><small>Breach form · <code>#passInput</code> → <code>#passResult</code></small></div><em>34</em></div>
+          <div class="fl-row" data-frag="g:c"><span class="fx css">CSS</span><div><b>style.css</b><small>Shared theme · navbar, card, input, button, result box</small></div><em>127</em></div>
+          <div class="fl-row" data-frag="g:j"><span class="fx js">JS</span><div><b>script.js</b><small>Two async functions · <code>checkIP()</code> and <code>checkPassword()</code></small></div><em>64</em></div>
+        </div>
+        <div class="fl-total rv" style="--d:.3s"><span>Total</span><b>5 files · 295 lines</b><em>≈ 7.3 KB of code · 0 dependencies</em></div>
+        <div class="fl-zero rv" style="--d:.36s"><span>no npm</span><span>no bundler</span><span>no backend</span><span>no database</span></div>
+      </div>
+
+      <div class="fl-right glass rv" style="--d:.12s">
+        <div class="fl-diagram-lab">HOW THE FILES CONNECT</div>
+        <svg viewBox="0 0 560 386" role="img" aria-label="index.html links style.css; ip.html and password.html link style.css and script.js. script.js defines checkIP() for #ipInput/#ipResult and checkPassword() for #passInput/#passResult.">
+          <defs>
+            <marker id="flP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a78bfa"/></marker>
+            <marker id="flS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#38bdf8"/></marker>
+          </defs>
+
+          <g font-family="'Segoe UI',sans-serif">
+            <rect x="6" y="8" width="214" height="78" rx="12" fill="#0f1f3a" stroke="#2e466e"/>
+            <rect x="18" y="20" width="34" height="20" rx="5" fill="#0284c7"/><text x="35" y="34" font-size="7.6" font-weight="800" fill="#fff" text-anchor="middle">HTML</text>
+            <text x="60" y="35" font-size="14" font-weight="700" fill="#f1f5f9" font-family="Consolas,monospace">index.html</text>
+            <text x="206" y="34" font-size="9.5" fill="#7f97b3" text-anchor="end">36 lines</text>
+            <text x="18" y="56" font-size="10.2" fill="#93a8c1">Home · welcome card + two link-buttons</text>
+            <text x="18" y="72" font-size="9.6" fill="#7f97b3">loads <tspan fill="#c4b5fd" font-family="Consolas,monospace">style.css</tspan> only</text>
+          </g>
+
+          <g font-family="'Segoe UI',sans-serif">
+            <rect x="6" y="138" width="214" height="86" rx="12" fill="#0f1f3a" stroke="#2e466e"/>
+            <rect x="18" y="150" width="34" height="20" rx="5" fill="#2563eb"/><text x="35" y="164" font-size="7.6" font-weight="800" fill="#fff" text-anchor="middle">HTML</text>
+            <text x="60" y="165" font-size="14" font-weight="700" fill="#f1f5f9" font-family="Consolas,monospace">ip.html</text>
+            <text x="206" y="164" font-size="9.5" fill="#7f97b3" text-anchor="end">34 lines</text>
+            <text x="18" y="188" font-size="9.8" fill="#9fb9d6" font-family="Consolas,monospace">#ipInput → #ipResult</text>
+            <text x="18" y="204" font-size="9.8" fill="#7dd3fc" font-family="Consolas,monospace">onclick="checkIP()"</text>
+          </g>
+
+          <g font-family="'Segoe UI',sans-serif">
+            <rect x="6" y="268" width="214" height="92" rx="12" fill="#0f1f3a" stroke="#2e466e"/>
+            <rect x="18" y="280" width="34" height="20" rx="5" fill="#7c3aed"/><text x="35" y="294" font-size="7.6" font-weight="800" fill="#fff" text-anchor="middle">HTML</text>
+            <text x="60" y="295" font-size="14" font-weight="700" fill="#f1f5f9" font-family="Consolas,monospace">password.html</text>
+            <text x="18" y="320" font-size="9.8" fill="#9fb9d6" font-family="Consolas,monospace">#passInput → #passResult</text>
+            <text x="18" y="336" font-size="9.8" fill="#7dd3fc" font-family="Consolas,monospace">onclick="checkPassword()"</text>
+            <text x="206" y="354" font-size="9.5" fill="#7f97b3" text-anchor="end">34 lines</text>
+          </g>
+
+          <g font-family="'Segoe UI',sans-serif">
+            <rect x="330" y="20" width="224" height="122" rx="12" fill="rgba(124,58,237,.16)" stroke="#7c3aed" stroke-width="1.3"/>
+            <text x="346" y="48" font-size="14" font-weight="700" fill="#c4b5fd" font-family="Consolas,monospace">style.css</text>
+            <rect x="478" y="33" width="62" height="20" rx="10" fill="rgba(167,139,250,.2)"/><text x="509" y="46.5" font-size="9" font-weight="700" fill="#ddd6fe" text-anchor="middle">127 lines</text>
+            <text x="346" y="68" font-size="10.2" fill="#c4b5fd">One theme for every page</text>
+            <text x="346" y="88" font-size="9.6" fill="#a79bc9" font-family="Consolas,monospace">navbar · card · input</text>
+            <text x="346" y="102" font-size="9.6" fill="#a79bc9" font-family="Consolas,monospace">button · result-box · footer</text>
+            <text x="346" y="124" font-size="9.4" fill="#8f85c9">linked by all 3 HTML pages</text>
+          </g>
+
+          <g font-family="'Segoe UI',sans-serif">
+            <rect x="330" y="214" width="224" height="150" rx="12" fill="#081120" stroke="rgba(56,189,248,.65)" stroke-width="1.3"/>
+            <text x="346" y="242" font-size="14" font-weight="700" fill="#7dd3fc" font-family="Consolas,monospace">script.js</text>
+            <rect x="478" y="227" width="62" height="20" rx="10" fill="rgba(56,189,248,.16)"/><text x="509" y="240.5" font-size="9" font-weight="700" fill="#bae6fd" text-anchor="middle">64 lines</text>
+            <text x="346" y="262" font-size="9.6" fill="#93a8c1">loaded by both tool pages, at the end of &lt;body&gt;</text>
+            <rect x="344" y="274" width="196" height="38" rx="8" fill="rgba(56,189,248,.08)" stroke="rgba(56,189,248,.26)"/>
+            <text x="354" y="290" font-size="10.4" font-weight="700" fill="#7dd3fc" font-family="Consolas,monospace">checkIP()</text>
+            <text x="354" y="303" font-size="8.8" fill="#93a8c1" font-family="Consolas,monospace">reads #ipInput · writes #ipResult</text>
+            <rect x="344" y="318" width="196" height="38" rx="8" fill="rgba(167,139,250,.09)" stroke="rgba(167,139,250,.3)"/>
+            <text x="354" y="334" font-size="10.4" font-weight="700" fill="#c4b5fd" font-family="Consolas,monospace">checkPassword()</text>
+            <text x="354" y="347" font-size="8.8" fill="#93a8c1" font-family="Consolas,monospace">reads #passInput · writes #passResult</text>
+          </g>
+
+          <!-- arrows -->
+          <path d="M222 44 C 275 44, 272 70, 326 70" fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#flP)"/>
+          <path d="M222 166 C 278 166, 270 96, 326 96" fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#flP)"/>
+          <path d="M222 290 C 280 290, 268 118, 326 118" fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#flP)"/>
+          <path d="M222 192 C 280 192, 272 284, 326 284" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#flS)"/>
+          <path d="M222 318 C 278 318, 270 326, 326 326" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#flS)"/>
+        </svg>
+        <div class="fl-chips">
+          <code>&lt;link rel="stylesheet" href="style.css"&gt;</code>
+          <code>&lt;script src="script.js"&gt;&lt;/script&gt;</code>
+        </div>
+        <p class="fl-note">The browser loads <b>style.css</b> for every page; only <b>ip.html</b> and <b>password.html</b> load <b>script.js</b> at the end of <code class="hlx">&lt;body&gt;</code>, so the elements exist before the script runs.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <span class="ntime">≈ 45 sec</span>
+    <p><b>Count the files:</b> three HTML pages (36 + 34 + 34 = 104 lines), one stylesheet (127 lines) and one script (64 lines) — 295 lines in total, about 7.3 KB, with zero dependencies.</p>
+    <p><b>Follow the arrows:</b> every page links <code>style.css</code>. Only the two tool pages load <code>script.js</code>. The home page just links to the tools with normal anchors.</p>
+    <p>Inside <code>script.js</code>, <code>checkIP()</code> reads <code>#ipInput</code> and writes <code>#ipResult</code>; <code>checkPassword()</code> reads <code>#passInput</code> and writes <code>#passResult</code>. The buttons call them through <code>onclick</code>.</p>
+  </aside>
+</section>
+<!-- ===================== 09 · HOME & NAVBAR ===================== -->
+<section class="slide s-home" id="slide-9" data-sec="04 · FRONT-END" data-title="Home — shared navbar + welcome card">
+  <div class="pad">
+    <div class="shead rv">
+      <div class="kicker">04 · Front-end · Home page</div>
+      <h2 class="stitle">Home: one <em>shared navbar</em>, one welcome card</h2>
+      <p class="ssub">Every page opens with the same eight-line navigation banner — links on the left, logo on the right — then the home page centres a single card.</p>
+    </div>
+    <div class="sbody">
+      <div class="hm-left">
+        <div class="shot rv" style="--d:.08s">
+          <div class="shot-bar"><span class="shot-dots"><i></i><i></i><i></i></span><span class="shot-url"><b>localhost:8123</b>/index.html</span></div>
+          <div class="shot-img">
+            <img src="assets/shots/home.jpg" alt="Real screenshot of index.html: navbar with Home, IP Scan and Password Breach links on the left and the OSINT Toolkit logo on the right; a centred card with two blue buttons; a footer at the bottom.">
+            <span class="hm-pin p1" style="left:25.9%; top:5.4%">1</span>
+            <span class="hm-pin p2" style="left:84.6%; top:5.4%">2</span>
+            <span class="hm-pin p3" style="left:64.6%; top:18.6%">3</span>
+            <span class="hm-pin p4" style="left:65.8%; top:43.6%">4</span>
+            <span class="hm-pin p5" style="left:78%; top:96.4%">5</span>
+          </div>
+        </div>
+        <div class="hm-cap rv" style="--d:.16s"><span><b>index.html</b> — real capture, 1920 × 1200</span><code>36 lines · 1.2 KB</code></div>
+        <div class="hm-legend">
+          <div class="hm-leg l1 rv" style="--d:.2s"><i>1</i><p><b>Shared navbar</b> — <code>&lt;nav class="navbar"&gt;</code> on every page</p></div>
+          <div class="hm-leg l2 rv" style="--d:.23s"><i>2</i><p><b>Brand logo</b> — <code>&lt;span class="logo"&gt;</code> pushed right by flexbox</p></div>
+          <div class="hm-leg l3 rv" style="--d:.26s"><i>3</i><p><b>Card heading</b> — <code>&lt;section class="card home-card"&gt;</code></p></div>
+          <div class="hm-leg l4 rv" style="--d:.29s"><i>4</i><p><b>Two exits</b> — <code>a.btn-link</code> → <code>ip.html</code> &amp; <code>password.html</code></p></div>
+          <div class="hm-leg l5 rv" style="--d:.32s"><i>5</i><p><b>Footer</b> — copyright line, held at the bottom by flexbox</p></div>
+        </div>
+      </div>
+
+      <div class="hm-right">
+        <div class="code-wrap hm-code rv" style="--d:.12s">
+          <div class="code-cap"><span><span class="dots"><i></i><i></i><i></i></span><span class="file">index.html · lines 11–19</span></span><span class="meta">shared navigation banner</span></div>
+          <div class="code"><div class="cl" data-line="11"><span class="ln">11</span><span class="ct"> <span class="tok-com">&lt;!-- Navigation Banner (Links Left, Logo Right) --&gt;</span></span></div>
+<div class="cl hl" data-line="12"><span class="ln">12</span><span class="ct"><span class="tok-punc">&lt;</span><span class="tok-tag">nav</span> <span class="tok-attr">class</span><span class="tok-punc">=</span><span class="tok-str">"navbar"</span><span class="tok-punc">&gt;</span></span></div>
+<div class="cl" data-line="13"><span class="ln">13</span><span class="ct">  <span class="tok-punc">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-punc">=</span><span class="tok-str">"nav-links"</span><span class="tok-punc">&gt;</span></span></div>
+<div class="cl" data-line="14"><span class="ln">14</span><span class="ct">    <span class="tok-punc">&lt;</span><span class="tok-tag">a</span> <span class="tok-attr">href</span><span class="tok-punc">=</span><span class="tok-str">"index.html"</span><span class="tok-punc">&gt;</span>Home<span class="tok-punc">&lt;/</span><span class="tok-tag">a</span><span class="tok-punc">&gt;</span></span></div>
+<div class="cl" data-line="15"><span class="ln">15</span><span class="ct">    <span class="tok-punc">&lt;</span><span class="tok-tag">a</span> <span class="tok-attr">href</span><span class="tok-punc">=</span><span class="tok-str">"ip.html"</span><span class="tok-punc">&gt;</span>IP Scan<span class="tok-punc">&lt;/</span><span class="tok-tag">a</span><span class="tok-punc">&gt;</span></span></div>
+<div class="cl" data-line="16"><span class="ln">16</span><span class="ct">    <span class="tok-punc">&lt;</span><span class="tok-tag">a</span> <span class="tok-attr">href</span><span class="tok-punc">=</span><span class="tok-str">"password.html"</span><span class="tok-punc">&gt;</span>Password Breach<span class="tok-punc">&lt;/</span><span class="tok-tag">a</span><span class="tok-punc">&gt;</span></span></div>
+<div class="cl" data-line="17"><span class="ln">17</span><span class="ct">  <span class="tok-punc">&lt;/</span><span class="tok-tag">div</span><span class="tok-punc">&gt;</span></span></div>
+<div class="cl hl" data-line="18"><span class="ln">18</span><span class="ct">  <span class="tok-punc">&lt;</span><span class="tok-tag">span</span> <span class="tok-attr">class</span><span class="tok-punc">=</span><span class="tok-str">"logo"</span><span class="tok-punc">&gt;</span>OSINT Toolkit<span class="tok-punc">&lt;/</span><span class="tok-tag">span</span><span class="tok-punc">&gt;</span></span></div>
+<div class="cl" data-line="19"><span class="ln">19</span><span class="ct"><span class="tok-punc">&lt;/</span><span class="tok-tag">nav</span><span class="tok-punc">&gt;</span></span></div></div>
+        </div>
+        <div class="hm-strip rv" style="--d:.18s"><em>LOOK FOR</em><span><b>nav.navbar</b> wraps everything</span><span><b>div.nav-links</b> → 3 anchors</span><span><b>span.logo</b> sits second → pushed right</span></div>
+
+        <div class="code-wrap hm-code rv" style="--d:.24s">
+          <div class="code-cap"><span><span class="dots"><i></i><i></i><i></i></span><span class="file">index.html · lines 21–31</span></span><span class="meta">welcome card + buttons</span></div>
+          <div class="code"><div class="cl" data-line="21"><span class="ln">21</span><span class="ct">  <span class="tok-punc">&lt;</span><span class="tok-tag">main</span> <span class="tok-attr">class</span><span class="tok-punc">=</span><span class="tok-str">"container"</span><span class="tok-punc">&gt;</span></span></div>
+<div class="cl hl" data-line="22"><span class="ln">22</span><span class="ct">    <span class="tok-punc">&lt;</span><span class="tok-tag">section</span> <span class="tok-attr">class</span><span class="tok-punc">=</span><span class="tok-str">"card home-card"</span><span class="tok-punc">&gt;</span></span></div>
+<div class="cl" data-line="23"><span class="ln">23</span><span class="ct">      <span class="tok-punc">&lt;</span><span class="tok-tag">h1</span><span class="tok-punc">&gt;</span>Welcome to OSINT Toolkit<span class="tok-punc">&lt;/</span><span class="tok-tag">h1</span><span class="tok-punc">&gt;</span></span></div>
+<div class="cl" data-line="24"><span class="ln">24</span><span class="ct">      <span class="tok-punc">&lt;</span><span class="tok-tag">p</span><span class="tok-punc">&gt;</span>A simple Web project using HTML, CSS, JavaScript and public REST APIs.<span class="tok-punc">&lt;/</span><span class="tok-tag">p</span><span class="tok-punc">&gt;</span></span></div>
+<div class="cl" data-line="25"><span class="ln">25</span><span class="ct"></span></div>
+<div class="cl" data-line="26"><span class="ln">26</span><span class="ct">      <span class="tok-punc">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-punc">=</span><span class="tok-str">"btn-group"</span><span class="tok-punc">&gt;</span></span></div>
+<div class="cl hl" data-line="27"><span class="ln">27</span><span class="ct">        <span class="tok-punc">&lt;</span><span class="tok-tag">a</span> <span class="tok-attr">href</span><span class="tok-punc">=</span><span class="tok-str">"ip.html"</span> <span class="tok-attr">class</span><span class="tok-punc">=</span><span class="tok-str">"btn-link"</span><span class="tok-punc">&gt;</span>Open IP Scan<span class="tok-punc">&lt;/</span><span class="tok-tag">a</span><span class="tok-punc">&gt;</span></span></div>
+<div class="cl hl" data-line="28"><span class="ln">28</span><span class="ct">        <span class="tok-punc">&lt;</span><span class="tok-tag">a</span> <span class="tok-attr">href</span><span class="tok-punc">=</span><span class="tok-str">"password.html"</span> <span class="tok-attr">class</span><span class="tok-punc">=</span><span class="tok-str">"btn-link"</span><span class="tok-punc">&gt;</span>Open Password Breach<span class="tok-punc">&lt;/</span><span class="tok-tag">a</span><span class="tok-punc">&gt;</span></span></div>
+<div class="cl" data-line="29"><span class="ln">29</span><span class="ct">      <span class="tok-punc">&lt;/</span><span class="tok-tag">div</span><span class="tok-punc">&gt;</span></span></div>
+<div class="cl" data-line="30"><span class="ln">30</span><span class="ct">    <span class="tok-punc">&lt;/</span><span class="tok-tag">section</span><span class="tok-punc">&gt;</span></span></div>
+<div class="cl" data-line="31"><span class="ln">31</span><span class="ct">  <span class="tok-punc">&lt;/</span><span class="tok-tag">main</span><span class="tok-punc">&gt;</span></span></div></div>
+        </div>
+        <div class="hm-strip rv" style="--d:.3s"><em>LOOK FOR</em><span><b>section.card.home-card</b> the panel</span><span><b>a.btn-link</b> ×2</span><span><b>ip.html</b> + <b>password.html</b></span></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <span class="ntime">≈ 50 sec</span>
+    <p><b>The navbar is copy-pasted verbatim into all three HTML files</b> — the same eight lines: three links on the left and <code>&lt;span class="logo"&gt;</code> on the right. Flexbox <code>justify-content:space-between</code> in <code>style.css</code> is what pushes them apart.</p>
+    <p><b>Pins 3–4:</b> the home page is the only one using <code>home-card</code> — centred text, an <code>&lt;h1&gt;</code>, and a <code>.btn-group</code> with two <code>a.btn-link</code> anchors. They are ordinary links styled as buttons, so clicking simply navigates to <code>ip.html</code> or <code>password.html</code>. No JavaScript runs on this page.</p>
+    <p><b>Pin 5:</b> the footer stays down because <code>body</code> is a full-height flex column and <code>.container{flex:1}</code> absorbs the spare space.</p>
+  </aside>
+</section>
+
+<!-- ===================== 10 · STYLESHEET ===================== -->
+<section class="slide s-css" id="slide-10" data-sec="04 · FRONT-END" data-title="One stylesheet, 127 lines, every page">
+  <div class="pad">
+    <div class="shead rv">
+      <div class="kicker">04 · Front-end · Stylesheet</div>
+      <h2 class="stitle">One stylesheet, <em>127 lines</em>, every page</h2>
+      <p class="ssub">style.css gives all three pages the same identity: slate surfaces, sky-blue accents and a flexbox shell.</p>
+    </div>
+    <div class="sbody">
+      <div class="cs-left">
+        <div class="code-wrap cs-code rv" style="--d:.08s">
+          <div class="code-cap"><span><span class="dots"><i></i><i></i><i></i></span><span class="file">style.css · lines 1–15</span></span><span class="meta">page shell + layered background</span></div>
+          <div class="code"><div class="cl" data-line="1"><span class="ln">1</span><span class="ct"><span class="tok-sel">body </span><span class="tok-punc">{</span></span></div>
+<div class="cl" data-line="2"><span class="ln">2</span><span class="ct">  <span class="tok-attr">font-family</span><span class="tok-punc">: </span>Arial, sans-serif;</span></div>
+<div class="cl" data-line="3"><span class="ln">3</span><span class="ct">  <span class="tok-attr">background-color</span><span class="tok-punc">: </span><span class="tok-hex">#0f172a</span>;</span></div>
+<div class="cl" data-line="4"><span class="ln">4</span><span class="ct">  <span class="tok-attr">color</span><span class="tok-punc">: </span><span class="tok-hex">#f8fafc</span>;</span></div>
+<div class="cl" data-line="5"><span class="ln">5</span><span class="ct">  <span class="tok-attr">margin</span><span class="tok-punc">: </span><span class="tok-num">0</span>;</span></div>
+<div class="cl" data-line="6"><span class="ln">6</span><span class="ct">  <span class="tok-attr">padding</span><span class="tok-punc">: </span><span class="tok-num">0</span>;</span></div>
+<div class="cl hl" data-line="7"><span class="ln">7</span><span class="ct">  <span class="tok-attr">min-height</span><span class="tok-punc">: </span><span class="tok-num">100vh</span>;</span></div>
+<div class="cl hl" data-line="8"><span class="ln">8</span><span class="ct">  <span class="tok-attr">display</span><span class="tok-punc">: </span>flex;</span></div>
+<div class="cl" data-line="9"><span class="ln">9</span><span class="ct">  <span class="tok-attr">flex-direction</span><span class="tok-punc">: </span>column;</span></div>
+<div class="cl" data-line="10"><span class="ln">10</span><span class="ct"></span></div>
+<div class="cl" data-line="11"><span class="ln">11</span><span class="ct"></span></div>
+<div class="cl hl" data-line="12"><span class="ln">12</span><span class="ct"><span class="tok-attr">background</span><span class="tok-punc">: </span><span class="tok-fn">linear-gradient</span>(<span class="tok-fn">rgba</span>(<span class="tok-num">15</span>, <span class="tok-num">23</span>, <span class="tok-num">42</span>, <span class="tok-num">0.85</span>), <span class="tok-fn">rgba</span>(<span class="tok-num">15</span>, <span class="tok-num">23</span>, <span class="tok-num">42</span>, <span class="tok-num">0.85</span>)),</span></div>
+<div class="cl hl" data-line="13"><span class="ln">13</span><span class="ct">              <span class="tok-fn">url</span>(<span class="tok-str">"https://www.penlink.com/wp-content/uploads/2025/07/OSINT-Best-Practices-.png"</span>) no-repeat center center fixed;</span></div>
+<div class="cl hl" data-line="14"><span class="ln">14</span><span class="ct">  <span class="tok-attr">background-size</span><span class="tok-punc">: </span>cover;</span></div>
+<div class="cl" data-line="15"><span class="ln">15</span><span class="ct">}</span></div></div>
+        </div>
+        <div class="cs-pal rv" style="--d:.2s">
+          <div class="cs-sw"><i style="background:#0f172a"></i><b>#0f172a</b><span>page bg</span></div>
+          <div class="cs-sw"><i style="background:#1e293b"></i><b>#1e293b</b><span>surfaces</span></div>
+          <div class="cs-sw"><i style="background:#334155"></i><b>#334155</b><span>borders</span></div>
+          <div class="cs-sw"><i style="background:#38bdf8"></i><b>#38bdf8</b><span>headings</span></div>
+          <div class="cs-sw"><i style="background:#0284c7"></i><b>#0284c7</b><span>buttons</span></div>
+          <div class="cs-sw"><i style="background:#f8fafc"></i><b>#f8fafc</b><span>body text</span></div>
+        </div>
+        <div class="cs-note rv" style="--d:.3s"><b>!</b><span><b>Line 13 loads a remote image</b> from penlink.com. If that host is slow or blocked, the dark gradient on line 12 still draws — and this presentation ships a local copy at <code>assets/osint-bg.jpg</code>.</span></div>
+      </div>
+
+      <div class="cs-right">
+        <div class="cs-top">
+          <div class="shot cs-shot rv" style="--d:.14s">
+            <div class="shot-bar"><span class="shot-dots"><i></i><i></i><i></i></span><span class="shot-url"><b>localhost:8123</b>/index.html</span></div>
+            <div class="shot-img"><img src="assets/shots/home-card.jpg" alt="Close-up of the home card: a dark slate rounded panel with a sky-blue heading, white paragraph and two blue buttons."></div>
+            <span class="cs-tag">.card.home-card</span>
+          </div>
+          <div class="cs-prins">
+            <div class="cs-prin rv" style="--d:.2s"><b><i>1</i>Layered background</b><span>Slate colour + an 85 % dark gradient over a fixed image keeps text readable on any photo.</span></div>
+            <div class="cs-prin rv" style="--d:.25s"><b><i>2</i>Sticky footer flex</b><span><code>body</code> is <code>min-height:100vh</code>, flex column; <code>.container{flex:1}</code> pushes the footer down.</span></div>
+            <div class="cs-prin rv" style="--d:.3s"><b><i>3</i>One component kit</b><span><code>.card</code>, <code>input</code>, <code>button</code> and <code>.result-box</code> are shared by all three pages.</span></div>
+            <div class="cs-prin rv" style="--d:.35s"><b><i>4</i>Hover feedback</b><span>Links turn <code>#38bdf8</code>; buttons darken from <code>#0284c7</code> to <code>#0369a1</code>.</span></div>
+          </div>
+        </div>
+        <div class="cs-map rv" style="--d:.4s">
+          <div class="cs-m"><small>PAGE SHELL</small><b>body</b><span>slate bg · flex column · 100vh</span></div>
+          <div class="cs-arr">→</div>
+          <div class="cs-m"><small>CHROME</small><b>.navbar .footer</b><span>#1e293b on #334155 borders</span></div>
+          <div class="cs-arr">→</div>
+          <div class="cs-m"><small>CARD KIT</small><b>.card input button</b><span>380px · radius 10px · #0284c7</span></div>
+          <div class="cs-arr">→</div>
+          <div class="cs-m"><small>OUTPUT</small><b>.result-box</b><span>dashed border · 14px / 1.6</span></div>
+        </div>
+        <div class="cs-foot rv" style="--d:.46s"><b>Cascade in one line:</b> <code>button, .btn-link</code> share one rule; <code>.btn-link</code> only adds <code>display:inline-block</code> and no underline.</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <span class="ntime">≈ 55 sec</span>
+    <p><b>One file styles everything.</b> Lines 1–15 set the page shell: Arial, slate background, full viewport height, flex column.</p>
+    <p><b>The background is two layers:</b> an 85 % opaque dark gradient on top of a fixed photo, so white text stays readable whatever image loads. The photo comes from a remote URL — this presentation keeps a local copy for offline use.</p>
+    <p><b>Components:</b> <code>.card</code> is 380 px wide with a 10 px radius and a 1 px <code>#334155</code> border. <code>input</code>, <code>button</code>, <code>.btn-link</code>, <code>.btn-group</code> and <code>.result-box</code> are reused by both tool pages.</p>
+    <p><b>Feedback:</b> links hover to sky blue, buttons darken to <code>#0369a1</code> — clear affordances with zero JavaScript.</p>
+  </aside>
+</section>
+
+<!-- ===================== 11 · IP SCAN DEMO ===================== -->
+<section class="slide s-ip" id="slide-11" data-sec="05 · TOOL 1 · IP SCAN" data-title="IP Scan — one input, four facts">
+  <div class="pad">
+    <div class="shead rv">
+      <div class="kicker">05 · Tool 1 · Live demo</div>
+      <h2 class="stitle">IP Scan: <em>one input</em>, four facts</h2>
+      <p class="ssub">Type any IP address — or leave the box empty to look up your own connection.</p>
+    </div>
+    <div class="sbody">
+      <div class="ip-left">
+        <div class="shot rv" style="--d:.08s">
+          <div class="shot-bar"><span class="shot-dots"><i></i><i></i><i></i></span><span class="shot-url"><b>localhost:8123</b>/ip.html</span></div>
+          <div class="shot-img"><img src="assets/shots/ip-scan.jpg" alt="Real screenshot of ip.html after scanning 8.8.8.8: the result box lists IP 8.8.8.8, Location San Jose, United States, ISP Google LLC and ASN 15169."></div>
+        </div>
+        <div class="ip-cap rv" style="--d:.16s"><span><b>ip.html</b> — real capture, input <code>8.8.8.8</code></span><code>34 lines · loads script.js</code></div>
+        <div class="ip-edge">
+          <div class="ip-e rv" style="--d:.24s">
+            <small>Blank input → your own IP</small>
+            <p><code>ipwho.is/</code> resolves the caller: <b>39.34.187.212 · Karachi, Pakistan · Connect Communication · ASN 132165</b>.</p>
+          </div>
+          <div class="ip-e amber rv" style="--d:.3s">
+            <small><code>not-an-ip</code> → error branch</small>
+            <p>The API answers <code>{"success":false,"message":"404 not found"}</code>, so the box prints <b>"Invalid IP Address."</b></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ip-right">
+        <div class="ip-lab">WHAT THE RESULT BOX SHOWS — FIELD BY FIELD</div>
+        <div class="ip-out">
+          <div class="ip-row" data-frag="g:r1"><i class="b-ip">IP</i><small>IP address</small><b>8.8.8.8</b><code>data.ip</code></div>
+          <div class="ip-row" data-frag="g:r2"><i class="b-loc">LOC</i><small>Location</small><b>San Jose, <em>United States</em></b><code>data.city · data.country</code></div>
+          <div class="ip-row" data-frag="g:r3"><i class="b-isp">ISP</i><small>Provider</small><b>Google LLC</b><code>data.connection.isp</code></div>
+          <div class="ip-row" data-frag="g:r4"><i class="b-asn">ASN</i><small>Network</small><b>15169</b><code>data.connection.asn</code></div>
+        </div>
+        <div class="code-wrap ip-json" data-frag="g:j">
+          <div class="code-cap"><span><span class="dots"><i></i><i></i><i></i></span><span class="file">GET https://ipwho.is/8.8.8.8</span></span><span class="meta">trimmed JSON excerpt</span></div>
+<pre class="ip-pre"><span class="p">{</span>
+  <span class="k">"ip"</span><span class="p">:</span> <span class="s">"8.8.8.8"</span><span class="p">,</span>
+  <span class="k">"success"</span><span class="p">:</span> <span class="t">true</span><span class="p">,</span>
+  <span class="k">"city"</span><span class="p">:</span> <span class="s">"San Jose"</span><span class="p">,</span>
+  <span class="k">"country"</span><span class="p">:</span> <span class="s">"United States"</span><span class="p">,</span>
+  <span class="k">"connection"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="k">"isp"</span><span class="p">:</span> <span class="s">"Google LLC"</span><span class="p">,</span>
+    <span class="k">"asn"</span><span class="p">:</span> <span class="n">15169</span>
+  <span class="p">}</span>
+<span class="p">}</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <span class="ntime">≈ 55 sec</span>
+    <p><b>Live demo:</b> open <code>ip.html</code>, type <code>8.8.8.8</code> and press <em>Scan IP</em>. The box first says "Scanning target...", then four facts appear: the IP, city and country, the ISP and the autonomous system number.</p>
+    <p><b>Each line maps to one API field:</b> <code>data.ip</code>, <code>data.city</code> + <code>data.country</code>, <code>data.connection.isp</code> and <code>data.connection.asn</code>.</p>
+    <p><b>Edge cases:</b> leave the box blank and the URL becomes <code>https://ipwho.is/</code> — the API resolves the caller's own address. Type <code>not-an-ip</code> and it answers <code>{"success":false,"message":"404 not found"}</code>.</p>
+  </aside>
+</section>
+
+<!-- ===================== 12 · checkIP() WALKTHROUGH ===================== -->
+<section class="slide s-codeip" id="slide-12" data-sec="05 · TOOL 1 · IP SCAN" data-title="Inside checkIP() — 20 lines, 5 steps">
+  <div class="pad">
+    <div class="shead rv">
+      <div class="kicker">05 · Tool 1 · Code walkthrough</div>
+      <h2 class="stitle">Inside <code>checkIP()</code> — 20 lines, 5 steps</h2>
+      <p class="ssub">Read the input, ask ipwho.is over HTTPS, guard the failure case, then write four fields into the page.</p>
+    </div>
+    <div class="sbody">
+      <div class="ci-left">
+        <div class="code-wrap ci-code rv" style="--d:.08s">
+          <div class="code-cap"><span><span class="dots"><i></i><i></i><i></i></span><span class="file">script.js · lines 4–23</span></span><span class="meta">async function checkIP()</span></div>
+          <div class="code"><div class="cl" data-line="4"><span class="ln">4</span><span class="ct"><span class="tok-kw">async</span> <span class="tok-kw">function</span> <span class="tok-fn">checkIP</span>() {</span></div>
+<div class="cl hl" data-line="5"><span class="ln">5</span><span class="ct">  <span class="tok-kw">const</span> ip = <span class="tok-bi">document</span>.<span class="tok-fn">getElementById</span>(<span class="tok-str">"ipInput"</span>).value.<span class="tok-fn">trim</span>();</span></div>
+<div class="cl" data-line="6"><span class="ln">6</span><span class="ct">  <span class="tok-kw">const</span> resultBox = <span class="tok-bi">document</span>.<span class="tok-fn">getElementById</span>(<span class="tok-str">"ipResult"</span>);</span></div>
+<div class="cl hl" data-line="7"><span class="ln">7</span><span class="ct">  resultBox.innerHTML = <span class="tok-str">"Scanning target..."</span>;</span></div>
+<div class="cl" data-line="8"><span class="ln">8</span><span class="ct"></span></div>
+<div class="cl hl" data-line="9"><span class="ln">9</span><span class="ct">  <span class="tok-kw">const</span> response = <span class="tok-kw">await</span> <span class="tok-bi">fetch</span>(<span class="tok-str">`</span><span class="tok-str">https://ipwho.is/</span><span class="tok-punc">${</span><span class="tok-var">ip</span><span class="tok-punc">}</span><span class="tok-str">`</span>);</span></div>
+<div class="cl" data-line="10"><span class="ln">10</span><span class="ct">  <span class="tok-kw">const</span> data = <span class="tok-kw">await</span> response.<span class="tok-fn">json</span>();</span></div>
+<div class="cl" data-line="11"><span class="ln">11</span><span class="ct"></span></div>
+<div class="cl hl" data-line="12"><span class="ln">12</span><span class="ct">  <span class="tok-kw">if</span> (!data.success) {</span></div>
+<div class="cl" data-line="13"><span class="ln">13</span><span class="ct">    resultBox.innerHTML = <span class="tok-str">"Invalid IP Address."</span>;</span></div>
+<div class="cl" data-line="14"><span class="ln">14</span><span class="ct">    <span class="tok-kw">return</span>;</span></div>
+<div class="cl" data-line="15"><span class="ln">15</span><span class="ct">  }</span></div>
+<div class="cl" data-line="16"><span class="ln">16</span><span class="ct"></span></div>
+<div class="cl hl" data-line="17"><span class="ln">17</span><span class="ct">  resultBox.innerHTML = <span class="tok-str">`</span></span></div>
+<div class="cl" data-line="18"><span class="ln">18</span><span class="ct"><span class="tok-str">    &lt;strong&gt;IP:&lt;/strong&gt; </span><span class="tok-punc">${</span><span class="tok-var">data.ip</span><span class="tok-punc">}</span> &lt;br&gt;</span></div>
+<div class="cl" data-line="19"><span class="ln">19</span><span class="ct"><span class="tok-str">    &lt;strong&gt;Location:&lt;/strong&gt; </span><span class="tok-punc">${</span><span class="tok-var">data.city</span><span class="tok-punc">}</span><span class="tok-str">, </span><span class="tok-punc">${</span><span class="tok-var">data.country</span><span class="tok-punc">}</span> &lt;br&gt;</span></div>
+<div class="cl" data-line="20"><span class="ln">20</span><span class="ct"><span class="tok-str">    &lt;strong&gt;ISP:&lt;/strong&gt; </span><span class="tok-punc">${</span><span class="tok-var">data.connection.isp</span><span class="tok-punc">}</span> &lt;br&gt;</span></div>
+<div class="cl" data-line="21"><span class="ln">21</span><span class="ct"><span class="tok-str">    &lt;strong&gt;ASN:&lt;/strong&gt; </span><span class="tok-punc">${</span><span class="tok-var">data.connection.asn</span><span class="tok-punc">}</span></span></div>
+<div class="cl" data-line="22"><span class="ln">22</span><span class="ct"><span class="tok-str">  </span><span class="tok-str">`</span>;</span></div>
+<div class="cl" data-line="23"><span class="ln">23</span><span class="ct">}</span></div></div>
+        </div>
+        <div class="ci-preview rv" style="--d:.34s">
+          <small>PAGE OUTPUT</small>
+          <span><b>IP:</b> 8.8.8.8 &nbsp;·&nbsp; <b>Location:</b> San Jose, United States</span>
+          <span><b>ISP:</b> Google LLC &nbsp;·&nbsp; <b>ASN:</b> 15169</span>
+        </div>
+      </div>
+
+      <div class="ci-steps">
+        <div class="ci-step" data-frag="g:1"><span class="ci-num">1</span><div><h4>Read once, trim the edges <code>L5–6</code></h4><p><code>.value.trim()</code> removes stray spaces so <code>" 8.8.8.8 "</code> still works; the output element is cached in <code>resultBox</code>.</p></div></div>
+        <div class="ci-step" data-frag="g:2"><span class="ci-num">2</span><div><h4>Instant feedback <code>L7</code></h4><p>Writes <b>"Scanning target..."</b> before any network call, so a slow API never looks like a frozen page.</p></div></div>
+        <div class="ci-step" data-frag="g:3"><span class="ci-num">3</span><div><h4>Ask ipwho.is <code>L9–10</code></h4><p>A template literal builds <code>https://ipwho.is/${ip}</code>. <code>await fetch(...)</code> resolves to a Response; <code>.json()</code> decodes its body.</p></div></div>
+        <div class="ci-step" data-frag="g:4"><span class="ci-num">4</span><div><h4>Guard the error branch <code>L12–15</code></h4><p>ipwho.is replies <code>success:false</code> for bad input. The early <code>return</code> stops here after printing <b>"Invalid IP Address."</b></p></div></div>
+        <div class="ci-step" data-frag="g:5"><span class="ci-num">5</span><div><h4>Render four facts <code>L17–22</code></h4><p>One template literal with <code>&lt;br&gt;</code> breaks and <code>data.*</code> fields — then <code>innerHTML</code> swaps the box content in a single DOM write.</p></div></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <span class="ntime">≈ 70 sec</span>
+    <p><b>Walk the five highlights top to bottom.</b> Every line of <code>checkIP()</code> earns its place — there are only 20.</p>
+    <p><b>1–2.</b> Read the input with <code>.trim()</code> so stray spaces don't break the URL; cache <code>#ipResult</code>; show "Scanning target..." immediately.</p>
+    <p><b>3.</b> <code>fetch</code> with a template literal, then two <code>await</code>s — one for the HTTP response, one for the JSON body.</p>
+    <p><b>4.</b> If <code>data.success</code> is false, print the message and <code>return</code> early.</p>
+    <p><b>5.</b> Otherwise build the four-line HTML and assign it to <code>innerHTML</code>.</p>
+    <p><b>If asked about errors:</b> there is no <code>try/catch</code> yet — a network failure would reject the promise silently. That sits in the roadmap.</p>
+  </aside>
+</section>
+
+<!-- ===================== 13 · PASSWORD BREACH TOOL ===================== -->
+<section class="slide s-pw" id="slide-13" data-sec="06 · TOOL 2 · BREACH CHECK" data-title="Password Breach — check without exposure">
+  <div class="pad">
+    <div class="shead rv">
+      <div class="kicker">06 · Tool 2 · Live demo</div>
+      <h2 class="stitle">Password Breach: <em>check it without exposing it</em></h2>
+      <p class="ssub">The page never sends the password — only the first five characters of its SHA-1 hash leave the browser.</p>
+    </div>
+    <div class="sbody">
+      <div class="pw-left">
+        <div class="pw-shots">
+          <div class="pw-card rv" style="--d:.08s">
+            <div class="pw-case"><span class="dot"></span><code>input: "password"</code><b>BREACHED</b></div>
+            <img src="assets/shots/pw-breached-card.jpg" alt="Screenshot of password.html: masked input, Check Breach button and a result reading BREACHED! Found 52,373,976 times in data leaks.">
+            <div class="pw-res"><b class="bad">BREACHED!</b> Found <b>52,373,976</b> times in data leaks.</div>
+          </div>
+          <div class="pw-card safe rv" style="--d:.16s">
+            <div class="pw-case"><span class="dot"></span><code>input: "Xy9#vQ2!mN7$kL4@"</code><b>SAFE</b></div>
+            <img src="assets/shots/pw-safe-card.jpg" alt="Screenshot of password.html after checking a random-looking password: the result reads SAFE: Found 0 times in data breaches.">
+            <div class="pw-res"><b class="ok">SAFE:</b> Found <b>0</b> times in data breaches.</div>
+          </div>
+        </div>
+        <div class="pw-call rv" style="--d:.26s"><b>!</b><span><b>Why it matters:</b> "password" is one of the most leaked strings on Earth — over 52 million appearances. Reusing it anywhere is a guaranteed credential-stuffing hit.</span></div>
+        <div class="pw-wire rv" style="--d:.32s"><code>#passInput</code><span>── onclick ──▶</span><code>checkPassword()</code><span>── writes ──▶</span><code class="a">#passResult</code></div>
+      </div>
+
+      <div class="pw-right">
+        <p class="pw-q rv" style="--d:.12s">How do you ask a leak database about your password — <b>without handing the password over?</b></p>
+        <div class="pw-vs">
+          <div class="pw-v bad" data-frag="g:naive"><span class="tag">✗ NAIVE</span><p>Send the password (or its full hash) to the API → <b>the service learns your secret</b>.</p></div>
+          <div class="pw-v good" data-frag="g:k"><span class="tag">✓ k-ANON</span><p>Send only the <b>first 5 characters</b> of the SHA-1 hash (<code>5BAA6</code>) → <b>the API never knows which hash you mean</b>.</p></div>
+        </div>
+        <div class="pw-flow">
+          <div class="pw-st" data-frag="g:s1"><i>1</i><div><b>Hash locally</b><span>The browser computes SHA-1 with <code>crypto.subtle.digest</code> — the password never leaves the tab.</span></div></div>
+          <div class="pw-st" data-frag="g:s2"><i>2</i><div><b>Ask by prefix only</b><span>One <code>GET /range/5BAA6</code> returns every suffix that starts with those five characters.</span></div></div>
+          <div class="pw-st" data-frag="g:s3"><i>3</i><div><b>Match the suffix locally</b><span>Compare the remaining 35 characters in JavaScript; only the final count is displayed.</span></div></div>
+        </div>
+        <div class="pw-note" data-frag="g:note"><b>i</b><span>For prefix <code>5BAA6</code>, HIBP returned <b>1,978 suffixes</b>. Our hash <code>5BAA61E4…8FD8</code> is one line: <b>52,373,976</b>.</span></div>
+      </div>
+
+      <div class="pw-split rv" style="--d:.4s">
+        <div class="pw-split-head"><small>SHA-1("password") — 40 HEX CHARACTERS, SPLIT AT POSITION 5</small><span>what leaves vs. what stays</span></div>
+        <div class="pw-split-hash">
+          <span class="send"><b>5BAA6</b><small>5 chars → sent to HIBP</small></span>
+          <span class="keep"><b>1E4C9B93F3F0682250B6CF8331B7EE68FD8</b><small>35 chars → never leave the browser</small></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <span class="ntime">≈ 60 sec</span>
+    <p><b>Two live results:</b> the word "password" comes back BREACHED — 52,373,976 appearances in known leaks. A random-looking string comes back SAFE — zero.</p>
+    <p><b>The interesting part is what we send.</b> A naive checker would upload the password or its full hash. Instead the browser hashes locally and sends only the first five hex characters of the SHA-1 hash.</p>
+    <p><b>k-Anonymity:</b> the prefix matches about 1,978 different hashes, so the API cannot tell which one we are really asking about, and the comparison happens locally. The next slides unpack the pipeline and the code.</p>
+  </aside>
+</section>
+<!-- ===================== 14 · k-ANONYMITY ===================== -->
+<section class="slide s-kanon" id="slide-14" data-sec="06 · TOOL 2 · BREACH CHECK" data-title="k-Anonymity — send a prefix, never the password">
+  <div class="pad">
+    <div class="shead rv">
+      <div class="kicker">06 · Tool 2 · How it works</div>
+      <h2 class="stitle">k-Anonymity: send a <em>prefix</em>, never the password</h2>
+      <p class="ssub">Five hex characters match 1,978 different hashes — so the API cannot tell which one you actually hold.</p>
+    </div>
+    <div class="sbody">
+      <div class="ka-left">
+        <div class="ka-panel rv" style="--d:.08s">
+          <div class="ka-ph"><b><i>1</i>What the API sees</b><code>GET /range/<b>5BAA6</b></code></div>
+          <div class="ka-grid" aria-hidden="true">
+            <span class="ka-cell lit">5</span><span class="ka-cell lit">B</span><span class="ka-cell lit">A</span><span class="ka-cell lit">A</span><span class="ka-cell lit">6</span><span class="ka-cell">1</span><span class="ka-cell">E</span><span class="ka-cell">4</span><span class="ka-cell">C</span><span class="ka-cell">9</span><span class="ka-cell">B</span><span class="ka-cell">9</span><span class="ka-cell">3</span><span class="ka-cell">F</span><span class="ka-cell">3</span><span class="ka-cell">F</span><span class="ka-cell">0</span><span class="ka-cell">6</span><span class="ka-cell">8</span><span class="ka-cell">2</span>
+            <span class="ka-cell">2</span><span class="ka-cell">5</span><span class="ka-cell">0</span><span class="ka-cell">B</span><span class="ka-cell">6</span><span class="ka-cell">C</span><span class="ka-cell">F</span><span class="ka-cell">8</span><span class="ka-cell">3</span><span class="ka-cell">3</span><span class="ka-cell">1</span><span class="ka-cell">B</span><span class="ka-cell">7</span><span class="ka-cell">E</span><span class="ka-cell">E</span><span class="ka-cell">6</span><span class="ka-cell">8</span><span class="ka-cell">F</span><span class="ka-cell">D</span><span class="ka-cell">8</span>
+          </div>
+          <div class="ka-meter"><b>5 of 40</b> characters sent <span class="bar"><i></i></span><code>12.5 %</code></div>
+        </div>
+
+        <div class="ka-panel b rv" style="--d:.18s">
+          <div class="ka-ph"><b><i>2</i>What the API returns</b><code>200 OK · text/plain · <b>1,978</b> lines</code></div>
+          <div class="ka-lines" aria-hidden="true">
+            <div class="ka-line"><span>5C1D8A0B3E4F7A9D2C6E8F1B0A3D5C7E9F2B4D6:12</span><em>sample</em></div>
+            <div class="ka-line"><span>8A2E4C6F1B3D5A7C9E0F2B4D6A8C1E3F5B7D9A1:3</span><em>sample</em></div>
+            <div class="ka-line more">⋮</div>
+            <div class="ka-line hit"><span>1E4C9B93F3F0682250B6CF8331B7EE68FD8:52373976</span><em>← our suffix</em></div>
+            <div class="ka-line more">⋮</div>
+            <div class="ka-line"><span>F0A2C4E6B8D0F2A4C6E8B0D2F4A6C8E0B2D4F6A8:47</span><em>sample</em></div>
+          </div>
+          <p class="ka-cap"><b>Format:</b> <code>SUFFIX(35 hex):COUNT</code>. The browser scans all 1,978 lines locally for a suffix equal to <code>1E4C…8FD8</code>.</p>
+        </div>
+
+        <div class="ka-panel c rv" style="--d:.28s">
+          <div class="ka-ph"><b><i>3</i>Why it works — k-anonymity</b></div>
+          <p class="ka-quote">Your hash hides in a crowd of <b>k = 1,978</b> hashes that share the prefix <code>5BAA6</code>. HIBP learns five characters — <b>never the password, never the full hash</b>.</p>
+        </div>
+      </div>
+
+      <div class="ka-right">
+        <div class="ka-step" data-frag="g:k1"><span class="ka-n">1</span><div><h4>Your input <code class="p">password</code></h4><p>8 characters typed into the masked field <code>#passInput</code>. Nothing has left the page yet.</p></div></div>
+        <div class="ka-step" data-frag="g:k2"><span class="ka-n">2</span><div><h4>Encode to bytes <code>new TextEncoder()</code></h4><p>The string becomes 8 UTF-8 bytes: <code>70 61 73 73 77 6f 72 64</code>.</p></div></div>
+        <div class="ka-step" data-frag="g:k3"><span class="ka-n">3</span><div><h4>Hash locally <code>SHA-1</code></h4><p><code>crypto.subtle.digest("SHA-1", data)</code> → 20 bytes → 40 hex characters: <code class="g">5BAA6</code><code>1E4C9B93F3F0682250B6CF8331B7EE68FD8</code>.</p></div></div>
+        <div class="ka-step" data-frag="g:k4"><span class="ka-n">4</span><div><h4>Split at character 5 <code>slice()</code></h4><p><code>fullHash.slice(0, 5)</code> → <code class="g">5BAA6</code>; <code>fullHash.slice(5)</code> → the remaining 35 characters stay in memory.</p></div></div>
+        <div class="ka-step" data-frag="g:k5"><span class="ka-n">5</span><div><h4>Ask HIBP by prefix <code>GET /range/5BAA6</code></h4><p>Response is plain text: <b>1,978 lines</b> of <code>SUFFIX:COUNT</code>. On the wire, our hash shares its prefix with 1,977 others.</p></div></div>
+        <div class="ka-step hit" data-frag="g:k6"><span class="ka-n">6</span><div><h4>Match the suffix locally <code class="r">BREACHED!</code></h4><p>A line equals our suffix → <b>52,373,976</b> appearances. No match → <b>SAFE: 0</b>. Either way, the API never learned which suffix was ours.</p></div></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <span class="ntime">≈ 75 sec</span>
+    <p><b>Walk the six steps on the right.</b> Input "password" → <code>TextEncoder</code> gives the bytes <code>70 61 73 73 77 6f 72 64</code> → <code>crypto.subtle.digest("SHA-1", …)</code> gives 20 bytes → 40 hex characters <code>5BAA61E4…8FD8</code>.</p>
+    <p><b>Then the split:</b> prefix <code>5BAA6</code> is sent; suffix <code>1E4C9B93F3F0682250B6CF8331B7EE68FD8</code> never leaves the browser.</p>
+    <p><b>On the left:</b> the lit cells show what the API receives — 5 of 40 characters, 12.5 %. It answers with 1,978 lines; our suffix is on one of them with count 52,373,976.</p>
+    <p><b>If asked why k = 1,978:</b> that is simply how many leaked hashes in the HIBP corpus start with <code>5BAA6</code>; the bigger the crowd, the less the prefix reveals.</p>
+  </aside>
+</section>
+
+<!-- ===================== 15 · checkPassword() WALKTHROUGH ===================== -->
+<section class="slide s-codepw" id="slide-15" data-sec="06 · TOOL 2 · BREACH CHECK" data-title="Inside checkPassword() — 35 lines, 3 phases">
+  <div class="pad">
+    <div class="shead rv">
+      <div class="kicker">06 · Tool 2 · Code walkthrough</div>
+      <h2 class="stitle">Inside <code>checkPassword()</code> — 35 lines, 3 phases</h2>
+      <p class="ssub">Guard the input, hash in the browser, ask HIBP by prefix, then match the suffix locally.</p>
+    </div>
+    <div class="sbody">
+      <div class="cp-cols">
+        <div class="code-wrap cp-code rv" style="--d:.08s">
+          <div class="code-cap"><span><span class="dots"><i></i><i></i><i></i></span><span class="file">script.js · lines 28–45</span></span><span class="meta">phase 1 · guard + phase 2 · hash locally</span></div>
+          <div class="code"><div class="cl" data-line="28"><span class="ln">28</span><span class="ct"><span class="tok-kw">async</span> <span class="tok-kw">function</span> <span class="tok-fn">checkPassword</span>() {</span></div>
+<div class="cl" data-line="29"><span class="ln">29</span><span class="ct">  <span class="tok-kw">const</span> password = <span class="tok-bi">document</span>.<span class="tok-fn">getElementById</span>(<span class="tok-str">"passInput"</span>).value;</span></div>
+<div class="cl" data-line="30"><span class="ln">30</span><span class="ct">  <span class="tok-kw">const</span> resultBox = <span class="tok-bi">document</span>.<span class="tok-fn">getElementById</span>(<span class="tok-str">"passResult"</span>);</span></div>
+<div class="cl" data-line="31"><span class="ln">31</span><span class="ct"></span></div>
+<div class="cl hl" data-line="32"><span class="ln">32</span><span class="ct">  <span class="tok-kw">if</span> (!password) {</span></div>
+<div class="cl" data-line="33"><span class="ln">33</span><span class="ct">    resultBox.innerHTML = <span class="tok-str">"Please enter a password first."</span>;</span></div>
+<div class="cl" data-line="34"><span class="ln">34</span><span class="ct">    <span class="tok-kw">return</span>;</span></div>
+<div class="cl" data-line="35"><span class="ln">35</span><span class="ct">  }</span></div>
+<div class="cl" data-line="36"><span class="ln">36</span><span class="ct"></span></div>
+<div class="cl hl" data-line="37"><span class="ln">37</span><span class="ct">  resultBox.innerHTML = <span class="tok-str">"Hashing &amp; checking database..."</span>;</span></div>
+<div class="cl" data-line="38"><span class="ln">38</span><span class="ct"></span></div>
+<div class="cl" data-line="39"><span class="ln">39</span><span class="ct">  <span class="tok-com">// 1. Convert full password to SHA-1 hash locally</span></span></div>
+<div class="cl hl" data-line="40"><span class="ln">40</span><span class="ct">  <span class="tok-kw">const</span> encoder = <span class="tok-kw">new</span> <span class="tok-bi">TextEncoder</span>();</span></div>
+<div class="cl" data-line="41"><span class="ln">41</span><span class="ct">  <span class="tok-kw">const</span> data = encoder.<span class="tok-fn">encode</span>(password);</span></div>
+<div class="cl hl" data-line="42"><span class="ln">42</span><span class="ct">  <span class="tok-kw">const</span> hashBuffer = <span class="tok-kw">await</span> <span class="tok-bi">crypto</span>.subtle.<span class="tok-fn">digest</span>(<span class="tok-str">"SHA-1"</span>, data);</span></div>
+<div class="cl" data-line="43"><span class="ln">43</span><span class="ct">  <span class="tok-kw">const</span> hashArray = <span class="tok-bi">Array</span>.<span class="tok-fn">from</span>(<span class="tok-kw">new</span> <span class="tok-bi">Uint8Array</span>(hashBuffer));</span></div>
+<div class="cl hl" data-line="44"><span class="ln">44</span><span class="ct">  <span class="tok-kw">const</span> fullHash = hashArray.<span class="tok-fn">map</span>(b =&gt; b.<span class="tok-fn">toString</span>(<span class="tok-num">16</span>).<span class="tok-fn">padStart</span>(<span class="tok-num">2</span>, <span class="tok-str">"0"</span>)).<span class="tok-fn">join</span>(<span class="tok-str">""</span>).<span class="tok-fn">toUpperCase</span>();</span></div>
+<div class="cl" data-line="45"><span class="ln">45</span><span class="ct"></span></div></div>
+        </div>
+        <div class="code-wrap cp-code rv" style="--d:.16s">
+          <div class="code-cap"><span><span class="dots"><i></i><i></i><i></i></span><span class="file">script.js · lines 46–63</span></span><span class="meta">phase 3 · ask by prefix + match locally</span></div>
+          <div class="code"><div class="cl" data-line="46"><span class="ln">46</span><span class="ct">  <span class="tok-com">// 2. k-Anonymity: send ONLY the first 5 characters to the API</span></span></div>
+<div class="cl hl" data-line="47"><span class="ln">47</span><span class="ct">  <span class="tok-kw">const</span> prefix = fullHash.<span class="tok-fn">slice</span>(<span class="tok-num">0</span>, <span class="tok-num">5</span>);</span></div>
+<div class="cl hl" data-line="48"><span class="ln">48</span><span class="ct">  <span class="tok-kw">const</span> suffix = fullHash.<span class="tok-fn">slice</span>(<span class="tok-num">5</span>);</span></div>
+<div class="cl" data-line="49"><span class="ln">49</span><span class="ct"></span></div>
+<div class="cl hl" data-line="50"><span class="ln">50</span><span class="ct">  <span class="tok-kw">const</span> response = <span class="tok-kw">await</span> <span class="tok-bi">fetch</span>(<span class="tok-str">`</span><span class="tok-str">https://api.pwnedpasswords.com/range/</span><span class="tok-punc">${</span><span class="tok-var">prefix</span><span class="tok-punc">}</span><span class="tok-str">`</span>);</span></div>
+<div class="cl" data-line="51"><span class="ln">51</span><span class="ct">  <span class="tok-kw">const</span> text = <span class="tok-kw">await</span> response.<span class="tok-fn">text</span>();</span></div>
+<div class="cl" data-line="52"><span class="ln">52</span><span class="ct"></span></div>
+<div class="cl" data-line="53"><span class="ln">53</span><span class="ct">  <span class="tok-com">// 3. Find exact suffix match and display total breach count</span></span></div>
+<div class="cl hl" data-line="54"><span class="ln">54</span><span class="ct">  <span class="tok-kw">const</span> lines = text.<span class="tok-fn">split</span>(<span class="tok-str">"\n"</span>);</span></div>
+<div class="cl" data-line="55"><span class="ln">55</span><span class="ct">  <span class="tok-kw">for</span> (<span class="tok-kw">let</span> line <span class="tok-kw">of</span> lines) {</span></div>
+<div class="cl hl" data-line="56"><span class="ln">56</span><span class="ct">    <span class="tok-kw">const</span> [hashSuffix, count] = line.<span class="tok-fn">trim</span>().<span class="tok-fn">split</span>(<span class="tok-str">":"</span>);</span></div>
+<div class="cl hl" data-line="57"><span class="ln">57</span><span class="ct">    <span class="tok-kw">if</span> (hashSuffix === suffix) {</span></div>
+<div class="cl hl" data-line="58"><span class="ln">58</span><span class="ct">      resultBox.innerHTML = <span class="tok-str">`</span><span class="tok-str">&lt;strong&gt;BREACHED!&lt;/strong&gt; Found &lt;strong&gt;</span><span class="tok-punc">${</span><span class="tok-var">Number(count).toLocaleString()</span><span class="tok-punc">}</span><span class="tok-str">&lt;/strong&gt; times in data leaks.</span><span class="tok-str">`</span>;</span></div>
+<div class="cl" data-line="59"><span class="ln">59</span><span class="ct">      <span class="tok-kw">return</span>;</span></div>
+<div class="cl" data-line="60"><span class="ln">60</span><span class="ct">    }</span></div>
+<div class="cl" data-line="61"><span class="ln">61</span><span class="ct">  }</span></div>
+<div class="cl" data-line="62"><span class="ln">62</span><span class="ct"></span></div>
+<div class="cl" data-line="63"><span class="ln">63</span><span class="ct">  resultBox.innerHTML = <span class="tok-str">"&lt;strong&gt;SAFE:&lt;/strong&gt; Found &lt;strong&gt;0&lt;/strong&gt; times in data breaches."</span>;</span></div></div>
+        </div>
+      </div>
+      <div class="cp-phases">
+        <div class="cp-phase b1" data-frag="g:p1">
+          <div class="cp-ph"><i>1</i><b>Guard the input</b><code>L29–37</code></div>
+          <p>Reads <code>#passInput</code>; if it is empty, prints <b>"Please enter a password first."</b> and returns. Otherwise shows <b>"Hashing &amp; checking database..."</b>.</p>
+        </div>
+        <div class="cp-phase b2" data-frag="g:p2">
+          <div class="cp-ph"><i>2</i><b>Hash locally</b><code>L40–44</code></div>
+          <p><code>TextEncoder</code> → bytes; <code>crypto.subtle.digest("SHA-1", data)</code> → <code>ArrayBuffer</code>; each byte becomes 2 hex digits, joined and uppercased into a 40-char <code>fullHash</code>.</p>
+        </div>
+        <div class="cp-phase b3" data-frag="g:p3">
+          <div class="cp-ph"><i>3</i><b>Ask &amp; match</b><code>L47–63</code></div>
+          <p><code>slice(0, 5)</code> / <code>slice(5)</code> split the hash. <code>fetch(.../range/${prefix})</code> is read as <b>text</b>; each line splits on <code>:</code>; a matching suffix prints <b>BREACHED!</b> with a localized count, otherwise <b>SAFE</b>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <span class="ntime">≈ 85 sec</span>
+    <p><b>Phase 1 — guard (L29–37).</b> Read the field without trimming: for passwords even a space counts. If it is empty, print "Please enter a password first." and return. Otherwise show "Hashing &amp; checking database...".</p>
+    <p><b>Phase 2 — hash locally (L40–44).</b> <code>TextEncoder</code> turns the string into a <code>Uint8Array</code>; <code>crypto.subtle.digest("SHA-1", data)</code> returns an <code>ArrayBuffer</code>; <code>Array.from(new Uint8Array(...))</code> gives byte values; <code>map(b =&gt; b.toString(16).padStart(2, "0"))</code> turns each byte into two hex digits; <code>join("").toUpperCase()</code> produces the 40-character hash.</p>
+    <p><b>Phase 3 — ask &amp; match (L47–63).</b> <code>slice(0, 5)</code> is the prefix; <code>slice(5)</code> is the suffix. <code>fetch</code> the range URL, then <code>response.text()</code> — HIBP replies plain text, not JSON. Split on newlines, destructure each line on ":" into <code>[hashSuffix, count]</code>, compare; on a hit print <code>Number(count).toLocaleString()</code> so 52373976 reads 52,373,976, then <code>return</code>. If the loop ends with no hit, print SAFE.</p>
+    <p><b>If asked about SHA-1:</b> it is broken for storing passwords, but here it is only a lookup key — HIBP already stores hashes, and we never store anything.</p>
+  </aside>
+</section>
+
+<!-- ===================== 16 · TESTING ===================== -->
+<section class="slide s-tests" id="slide-16" data-sec="07 · TESTING" data-title="Seven checks, seven passes">
+  <div class="pad">
+    <div class="shead rv">
+      <div class="kicker">07 · Testing &amp; results</div>
+      <h2 class="stitle">Seven checks, <em>seven passes</em></h2>
+      <p class="ssub">Run in Chrome against the live APIs on 23 December 2026 — valid, blank and invalid IPs, plus breached, safe and empty passwords.</p>
+    </div>
+    <div class="sbody">
+      <div class="ts-left">
+        <div class="ts-tab rv" style="--d:.08s">
+          <div class="ts-head"><span>#</span><span>TEST CASE &amp; INPUT</span><span>EXPECTED → OBSERVED</span><span>RESULT</span></div>
+          <div class="ts-row" data-frag="g:t1">
+            <span class="ts-num">1</span>
+            <div class="case"><b>Navigation</b><span>Click "IP Scan" in the shared navbar</span></div>
+            <div class="exp"><b>ip.html opens, navbar identical</b><span>→ loaded in place: links left, logo right</span></div>
+            <span class="ts-pass">✓ PASS</span>
+          </div>
+          <div class="ts-row" data-frag="g:t2">
+            <span class="ts-num">2</span>
+            <div class="case"><b>Valid IP <code>8.8.8.8</code></b><span>IP Scan with a public DNS address</span></div>
+            <div class="exp"><b>San Jose · Google LLC · 15169</b><span>→ Location: San Jose, United States; ISP: Google LLC; ASN: 15169</span></div>
+            <span class="ts-pass">✓ PASS</span>
+          </div>
+          <div class="ts-row" data-frag="g:t2">
+            <span class="ts-num">3</span>
+            <div class="case"><b>Blank IP</b><span>Empty input — look up my own connection</span></div>
+            <div class="exp"><b>Own IP · Karachi · ASN 132165</b><span>→ 39.34.187.212 · Karachi, Pakistan · Connect Communication</span></div>
+            <span class="ts-pass">✓ PASS</span>
+          </div>
+          <div class="ts-row" data-frag="g:t2">
+            <span class="ts-num">4</span>
+            <div class="case"><b>Invalid IP <code>not-an-ip</code></b><span>Garbage text instead of an address</span></div>
+            <div class="exp"><b>"Invalid IP Address."</b><span>→ API replied <code>success:false</code>; error branch printed</span></div>
+            <span class="ts-pass">✓ PASS</span>
+          </div>
+          <div class="ts-row" data-frag="g:t3">
+            <span class="ts-num">5</span>
+            <div class="case"><b>Breached <code>password</code></b><span>Classic dictionary password</span></div>
+            <div class="exp"><b>BREACHED! 52,373,976 times</b><span>→ prefix 5BAA6 · suffix matched among 1,978 lines</span></div>
+            <span class="ts-pass">✓ PASS</span>
+          </div>
+          <div class="ts-row" data-frag="g:t3">
+            <span class="ts-num">6</span>
+            <div class="case"><b>Safe <code>Xy9#vQ2!mN7$kL4@</code></b><span>Random 16-character string</span></div>
+            <div class="exp"><b>SAFE · Found 0 times</b><span>→ prefix returned a list; suffix was not in it</span></div>
+            <span class="ts-pass">✓ PASS</span>
+          </div>
+          <div class="ts-row" data-frag="g:t3">
+            <span class="ts-num">7</span>
+            <div class="case"><b>Empty password</b><span>Click Check Breach with nothing typed</span></div>
+            <div class="exp"><b>"Please enter a password first."</b><span>→ guard returned before hashing or fetching</span></div>
+            <span class="ts-pass">✓ PASS</span>
+          </div>
+        </div>
+        <div class="ts-method rv" style="--d:.24s"><b>Method:</b> black-box — type the input, click the button, read the result box. Each case repeated twice on <code>http://localhost:8123</code>.</div>
+      </div>
+
+      <div class="ts-right">
+        <div class="ts-ring rv" style="--d:.14s">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+              <linearGradient id="tsRg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient>
+            </defs>
+            <circle cx="60" cy="60" r="48" fill="none" stroke="rgba(148,163,184,.16)" stroke-width="10"/>
+            <circle cx="60" cy="60" r="48" fill="none" stroke="url(#tsRg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="301.6 301.6" transform="rotate(-90 60 60)"/>
+            <text x="60" y="58" text-anchor="middle" font-size="25" font-weight="800" fill="#f8fafc" font-family="'Segoe UI',sans-serif">7/7</text>
+            <text x="60" y="75" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing="2.2" fill="#34d399" font-family="'Segoe UI',sans-serif">PASS</text>
+          </svg>
+          <div class="rg-txt">
+            <b><em>100 %</em> pass rate</b>
+            <span>7 of 7 checks matched the expected output.</span>
+            <code>23 Dec 2026 · Chrome</code>
+          </div>
+        </div>
+        <div class="ts-note" data-frag="g:t4"><b><i>✓</i>Blank IP = your own IP</b><p><code>https://ipwho.is/</code> resolves the caller. Our test came back as Karachi, Pakistan — Connect Communication, ASN 132165.</p></div>
+        <div class="ts-note" data-frag="g:t4"><b><i>✓</i>The error branch works</b><p><code>not-an-ip</code> returned <code>{"success":false}</code>; the page printed "Invalid IP Address." and stopped.</p></div>
+        <div class="ts-note amber" data-frag="g:t4"><b><i>!</i>Rate limit spotted</b><p>When requests were fired quickly during testing, ipwho.is replied <b>HTTP 429</b>. A real-world limit — now on the roadmap.</p></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <span class="ntime">≈ 65 sec</span>
+    <p><b>Seven cases, three groups.</b> First navigation: every page carries the same navbar, so ip.html opens with the tool form in place.</p>
+    <p><b>IP tool (rows 2–4).</b> A valid address returns four fields; a blank input resolves our own connection (Karachi, Pakistan, ASN 132165); garbage text triggers the <code>success:false</code> branch and the message "Invalid IP Address."</p>
+    <p><b>Password tool (rows 5–7).</b> "password" is breached 52,373,976 times; a random 16-character string is SAFE with zero hits; an empty box never reaches SHA-1 because of the guard.</p>
+    <p><b>Honest note:</b> while testing, ipwho.is sometimes answered HTTP 429 when we clicked quickly. The code has no retry or error handling for that yet — we list it next.</p>
+  </aside>
+</section>
+
+<!-- ===================== 17 · PRIVACY & RESPONSIBLE USE ===================== -->
+<section class="slide s-priv" id="slide-17" data-sec="08 · RESPONSIBLE USE" data-title="Privacy by design & responsible use">
+  <div class="pad">
+    <div class="shead rv">
+      <div class="kicker">08 · Privacy &amp; responsible use</div>
+      <h2 class="stitle">Privacy by design — <em>and responsible use</em></h2>
+      <p class="ssub">The toolkit talks to live third-party APIs and handles real addresses and secrets, so the rules matter as much as the code.</p>
+    </div>
+    <div class="sbody">
+      <div class="pr-card c1" data-frag="g:pr1">
+        <div class="pr-head">
+          <span class="pr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.6-3 7.6-7 9-4-1.4-7-4.4-7-9V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg></span>
+          <div><b>Privacy by design</b><small>What leaves the browser</small></div>
+        </div>
+        <ul class="pr-list">
+          <li>Passwords are hashed with <b>SHA-1 inside the browser</b>; only the first <b>5 hex characters</b> are ever sent.</li>
+          <li>The full hash and the password itself <b>never touch the network</b> — the suffix match is local.</li>
+          <li>No cookies, no analytics, no accounts and no backend that could log a query.</li>
+        </ul>
+        <div class="pr-rule"><b>on the wire:</b> GET /range/{5-char prefix} → 1,978 candidate hashes, 0 passwords</div>
+      </div>
+
+      <div class="pr-card c2" data-frag="g:pr2">
+        <div class="pr-head">
+          <span class="pr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.4" r="1.2" fill="currentColor"/></svg></span>
+          <div><b>Transport &amp; API hygiene</b><small>How the requests are made</small></div>
+        </div>
+        <ul class="pr-list">
+          <li>Every lookup is a plain <b>HTTPS GET</b> — TLS protects the IP address and hash prefix in transit.</li>
+          <li>Only two hosts are contacted: <code>ipwho.is</code> and <code>api.pwnedpasswords.com</code>.</li>
+          <li>No API keys to leak — both services are free and keyless. Nothing is saved; refreshing clears the box.</li>
+        </ul>
+        <div class="pr-rule"><b>requests:</b> 2 endpoints · HTTPS only · 0 API keys · 0 cookies · 0 storage</div>
+      </div>
+
+      <div class="pr-card c3" data-frag="g:pr3">
+        <div class="pr-head">
+          <span class="pr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.6"/></svg></span>
+          <div><b>Know what a result means</b><small>Reading the output honestly</small></div>
+        </div>
+        <ul class="pr-list">
+          <li>SHA-1 is used only as a <b>lookup index</b> here — HIBP stores hashes, not your password.</li>
+          <li><b>SAFE</b> means "not in this breach corpus", not "uncrackable" — a strong password still matters.</li>
+          <li>IP location is <b>approximate</b>: city-level, based on the ISP's registered range — not a GPS fix.</li>
+        </ul>
+        <div class="pr-rule"><b>remember:</b> SHA-1 = index · SAFE ≠ safe forever · location ≈ city</div>
+      </div>
+
+      <div class="pr-card c4" data-frag="g:pr4">
+        <div class="pr-head">
+          <span class="pr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4.4"/><circle cx="12" cy="17.2" r=".9" fill="currentColor" stroke="none"/></svg></span>
+          <div><b>Use it responsibly</b><small>The rules we hold ourselves to</small></div>
+        </div>
+        <ul class="pr-list">
+          <li>Scan only IP addresses you <b>own or are authorised to test</b> — no third-party reconnaissance.</li>
+          <li>Never type a <b>real password</b> into a web tool you did not write or trust — use a test string instead.</li>
+          <li>Respect the free APIs: bursts trigger <b>HTTP 429</b>; pause and retry instead of spamming.</li>
+        </ul>
+        <div class="pr-rule"><b>policy:</b> authorised targets only · test strings only · pause on HTTP 429</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <span class="ntime">≈ 55 sec</span>
+    <p><b>Four rules, one idea:</b> a security tool must not become a privacy risk itself.</p>
+    <p><b>Privacy by design:</b> the password is hashed before anything leaves the tab and only 5 of 40 hex characters are sent; there is no backend to log anything.</p>
+    <p><b>Meaning:</b> be honest about limits — SAFE means not found in this corpus, SHA-1 is only an index, and IP geolocation is city-level, not a GPS position.</p>
+    <p><b>Responsible use:</b> only authorised IPs, never real passwords on tools you don't trust, and respect rate limits — ipwho.is already answers HTTP 429 when pushed.</p>
+  </aside>
+</section>
+
+<!-- ===================== 18 · LIMITATIONS ↔ ROADMAP ===================== -->
+<section class="slide s-road" id="slide-18" data-sec="08 · LOOKING AHEAD" data-title="Limitations ↔ what we would build next">
+  <div class="pad">
+    <div class="shead rv">
+      <div class="kicker">08 · Looking ahead</div>
+      <h2 class="stitle">Honest limits — and the <em>fix for each</em></h2>
+      <p class="ssub">What a 295-line lab project does not handle yet… and the exact change that would close each gap.</p>
+    </div>
+    <div class="sbody">
+      <div class="rd-head rv" style="--d:.06s">
+        <span><i>!</i>LIMITATION TODAY</span>
+        <em class="rd-mid">NEXT</em>
+        <span class="r"><i>+</i>NEXT ITERATION</span>
+      </div>
+      <div class="rd-rows">
+        <div class="rd-row" data-frag="g:rm1">
+          <div class="rd-l"><span class="ic">01</span><div><b>Network failures are silent</b><p>Two bare <code>await fetch()</code> calls with no <code>try/catch</code>; ipwho.is also throttles bursts with HTTP 429.</p></div></div>
+          <div class="rd-arrow"><span>→</span></div>
+          <div class="rd-r"><span class="ic">01</span><div><b>Robust error handling</b><p>Wrap both lookups in <code>try/catch</code>, detect 429 and show "Rate-limited — retry in a minute" instead of failing silently.</p></div></div>
+        </div>
+        <div class="rd-row" data-frag="g:rm2">
+          <div class="rd-l"><span class="ic">02</span><div><b>One lookup at a time</b><p>A single input and a single result box — checking ten IPs means ten clicks and ten copy-pastes.</p></div></div>
+          <div class="rd-arrow"><span>→</span></div>
+          <div class="rd-r"><span class="ic">02</span><div><b>Batch mode + more OSINT</b><p>Accept a list of IPs, export the results, and add DNS and WHOIS lookups alongside geolocation.</p></div></div>
+        </div>
+        <div class="rd-row" data-frag="g:rm3">
+          <div class="rd-l"><span class="ic">03</span><div><b>Narrow IP output</b><p>Four lines of text: no country flag, no map pin, no copy-to-clipboard, no lookup history.</p></div></div>
+          <div class="rd-arrow"><span>→</span></div>
+          <div class="rd-r"><span class="ic">03</span><div><b>Richer IP intelligence</b><p>Country flag, map pin and a copy button; keep the last lookups in <code>localStorage</code> so they survive a refresh.</p></div></div>
+        </div>
+        <div class="rd-row" data-frag="g:rm4">
+          <div class="rd-l"><span class="ic">04</span><div><b>Fixed 380 px card + remote background</b><p>No mobile tuning, and the photo on line 13 depends on penlink.com staying online.</p></div></div>
+          <div class="rd-arrow"><span>→</span></div>
+          <div class="rd-r"><span class="ic">04</span><div><b>Polish &amp; persistence</b><p>Responsive layout, a local background asset, light/dark themes and a password strength meter beside the breach count.</p></div></div>
+        </div>
+      </div>
+      <div class="rd-foot rv" style="--d:.4s"><b>First fix we would ship:</b><span><code>try/catch</code> + a 60-second cooldown after HTTP 429 — the smallest change that removes the two worst failure modes.</span></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <span class="ntime">≈ 50 sec</span>
+    <p><b>Be honest about scope.</b> The toolkit is a lab project, not a product — four limits matter most.</p>
+    <p><b>Reliability:</b> no <code>try/catch</code>, and ipwho.is rate-limits bursts with HTTP 429. A wrapper with friendly messages and a cooldown is the first thing we would add.</p>
+    <p><b>Depth and polish:</b> one lookup at a time, four lines of output, a fixed-width card and a remote background image. Batch lookups, DNS/WHOIS, flags and map pins, responsive layout, local assets, history and a strength meter are the natural next steps.</p>
+  </aside>
+</section>
+
+<!-- ===================== 19 · THANK YOU ===================== -->
+<section class="slide s-thanks" id="slide-19" data-sec="THANK YOU · Q&amp;A" data-title="Thank you — questions?">
+  <div class="cv-bg"></div>
+  <div class="cv-shade"></div>
+  <div class="pad th-pad">
+    <div class="th-top">
+      <div class="rv">
+        <p class="th-eyebrow">THANK YOU · QUESTIONS &amp; LIVE DEMO</p>
+        <h2 class="th-title">From public data to a <em>working tool.</em></h2>
+        <p class="th-sub">Two free APIs, five static files and 295 lines — all the OSINT Toolkit needed to turn an IP address or a password prefix into an answer.</p>
+      </div>
+      <div class="th-art rv" style="--d:.15s">
+        <svg viewBox="0 0 220 200" aria-hidden="true">
+          <defs>
+            <radialGradient id="thGlobe" cx="38%" cy="30%" r="78%">
+              <stop offset="0%" stop-color="#7dd3fc"/><stop offset="45%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#0c2d57"/>
+            </radialGradient>
+            <linearGradient id="thSweep" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity=".62"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+            </linearGradient>
+            <clipPath id="thClip"><circle cx="110" cy="100" r="64"/></clipPath>
+          </defs>
+          <g class="spin-slow" fill="none" stroke="rgba(125,211,252,.45)" stroke-width="1.1">
+            <circle cx="110" cy="100" r="88" stroke-dasharray="3 9"/>
+            <circle cx="198" cy="100" r="4" fill="#38bdf8" stroke="none"/>
+            <circle cx="22" cy="100" r="2.6" fill="#818cf8" stroke="none"/>
+          </g>
+          <circle cx="110" cy="100" r="64" fill="url(#thGlobe)"/>
+          <g clip-path="url(#thClip)" fill="none" stroke="rgba(224,242,254,.3)" stroke-width=".9">
+            <ellipse cx="110" cy="100" rx="64" ry="22"/><ellipse cx="110" cy="100" rx="64" ry="44"/>
+            <ellipse cx="110" cy="100" rx="24" ry="64"/><ellipse cx="110" cy="100" rx="46" ry="64"/>
+            <line x1="46" y1="100" x2="174" y2="100"/>
+          </g>
+          <g clip-path="url(#thClip)"><path class="sweep" d="M110 100 L110 36 A64 64 0 0 1 165 68 Z" fill="url(#thSweep)"/></g>
+          <circle cx="110" cy="100" r="64" fill="none" stroke="rgba(186,230,253,.65)" stroke-width="1.2"/>
+          <g fill="none" stroke="#7dd3fc" stroke-width=".9" opacity=".7">
+            <path d="M78 72 Q110 50 140 84"/><path d="M92 126 Q110 150 136 134"/><path d="M78 72 Q92 100 112 104"/><path d="M140 84 Q130 112 136 134"/>
+          </g>
+          <g fill="#e0f2fe"><circle cx="78" cy="72" r="2.6"/><circle cx="140" cy="84" r="2.2"/><circle cx="92" cy="126" r="2.2"/><circle cx="136" cy="134" r="2"/><circle cx="112" cy="104" r="2.8" fill="#fbbf24"/></g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="th-body">
+      <div class="th-cards">
+        <div class="th-card" data-frag="g:t1"><small><i>01</i>PUBLIC DATA</small><b>Open sources are enough</b><p>ipwho.is and HIBP expose real intelligence behind keyless HTTPS APIs — <em>no scraping, no backend, no cost.</em></p><div class="th-stat"><b>2</b> APIs · <b>0</b> keys · HTTPS only</div></div>
+        <div class="th-card" data-frag="g:t2"><small><i>02</i>SMALL &amp; COMPLETE</small><b>295 lines, fully working</b><p>A shared stylesheet, a 36-line home page and two async functions deliver both tools — <em>and 7 of 7 tests pass.</em></p><div class="th-stat"><b>5</b> files · <b>295</b> lines · <b>7/7</b> tests</div></div>
+        <div class="th-card" data-frag="g:t3"><small><i>03</i>PRIVACY BY DESIGN</small><b>Ask without exposing</b><p>k-anonymity turns "is my password leaked?" into "what about prefix 5BAA6?" — <em>the secret never leaves the tab.</em></p><div class="th-stat"><b>5</b> of 40 chars sent · k = <b>1,978</b></div></div>
+      </div>
+
+      <div class="th-foot">
+        <div class="th-thanks">
+          <b>Thank you — <em>questions?</em></b>
+          <span>Live demo ready: index.html, ip.html and password.html run straight from the project folder.</span>
+          <div class="cv-team th-team">
+            <div class="cv-lead">
+              <span class="av av-lg">SA</span>
+              <div><b>Saad Ahmad</b><small><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg>Group Leader</small></div>
+            </div>
+            <div class="cv-mem"><span class="av">SA</span><b>Soban Ali</b></div>
+            <div class="cv-mem"><span class="av">SM</span><b>Saadullah Malik</b></div>
+            <div class="cv-mem"><span class="av">MU</span><b>M. Umar</b></div>
+            <div class="cv-mem"><span class="av">MA</span><b>M. Ali</b></div>
+          </div>
+        </div>
+        <div class="th-refs">
+          <small>REFERENCES</small>
+          <span><b>ipwho.is</b> — free IP geolocation REST API · <code>ipwho.is</code></span>
+          <span><b>Have I Been Pwned</b> — Pwned Passwords API v3, range search · <code>api.pwnedpasswords.com</code></span>
+          <span><b>MDN Web Docs</b> — Fetch API, Web Crypto (<code>subtle.digest</code>), TextEncoder</span>
+          <span><b>WHATWG / W3C</b> — HTML Living Standard, CSS Flexible Box Layout</span>
+          <div class="rep"><b>Full report:</b> report.html — 6 printed pages with code, diagrams and test data</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <span class="ntime">≈ 30 sec</span>
+    <p><b>Close with the three takeaways:</b> public data is enough to build something real; 295 lines of plain HTML, CSS and JavaScript already deliver two working tools; and privacy can be designed in from the start with k-anonymity.</p>
+    <p><b>Then invite questions and offer the live demo:</b> open <code>index.html</code>, scan <code>8.8.8.8</code>, then check "password" — the whole demo takes under a minute.</p>
+    <p><b>Point to the report:</b> the 6-page project report in <code>report.html</code> holds the full code walkthrough, diagrams, screenshots and test table.</p>
+  </aside>
+</section>
+<!-- SLIDES -->
+    </div>
+  </div>
+</div>
+
+<!-- ============ HUD (screen chrome) ============ -->
+<header class="hud" id="hud">
+  <div class="hud-brand">
+    <span class="hud-mark">OT</span>
+    <span class="hud-name">OSINT Toolkit</span>
+    <span class="hud-chip">BSCYS-1 · ICT Lab</span>
+  </div>
+  <div class="hud-mid" aria-live="polite">
+    <span class="hud-count"><b id="hudNum">01</b> / <span id="hudTotal">19</span></span>
+    <span class="hud-sec" id="hudSec"></span>
+    <b id="hudTitle"></b>
+  </div>
+  <div class="hud-actions">
+    <button type="button" data-act="overview" title="Slide overview (O)" aria-label="Slide overview">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>
+      <span class="txt">Overview</span>
+    </button>
+    <button type="button" data-act="notes" title="Speaker notes (N)" aria-label="Speaker notes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-8l-4 4v-4H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M8 9h8M8 12.5h5"/></svg>
+      <span class="txt">Notes</span>
+    </button>
+    <a href="report.html" title="Open the 6-page project report" aria-label="Project report">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+      <span class="txt">Report</span>
+    </a>
+    <button type="button" data-act="fs" title="Fullscreen (F)" aria-label="Toggle fullscreen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+    </button>
+    <button type="button" data-act="help" title="Keyboard shortcuts (?)" aria-label="Help">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.4-2.8 4"/><circle cx="12" cy="17.4" r=".8" fill="currentColor"/></svg>
+      <span class="txt">?</span>
+    </button>
+  </div>
+</header>
+
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+<div class="hint" aria-hidden="true">
+  <span><kbd>←</kbd><kbd>→</kbd> navigate</span>
+  <span><kbd>O</kbd> overview</span>
+  <span><kbd>N</kbd> notes</span>
+  <span><kbd>F</kbd> fullscreen</span>
+  <span><kbd>?</kbd> help</span>
+</div>
+
+<!-- ============ Speaker notes drawer ============ -->
+<section class="notes" id="notes" hidden aria-label="Speaker notes">
+  <div class="notes-head">
+    <span class="notes-badge">SPEAKER NOTES</span>
+    <b id="notesTitle"></b>
+    <span class="ncount" id="notesCount"></span>
+    <span class="sp"></span>
+    <button type="button" class="notes-close" id="notesClose">Close (N)</button>
+  </div>
+  <div class="notes-body" id="notesBody"></div>
+</section>
+
+<!-- ============ Overview grid ============ -->
+<section class="overlay" id="overview" hidden aria-label="Slide overview">
+  <div class="ov-head">
+    <h3>Slide overview <small>— click a slide to jump · arrows move highlight · Enter opens</small></h3>
+    <button type="button" class="ov-close" data-close="ov">Close (Esc)</button>
+  </div>
+  <div class="ov-grid" id="ovGrid"></div>
+</section>
+
+<!-- ============ Help modal ============ -->
+<section class="overlay help-modal" id="helpModal" hidden role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+  <div class="help-card">
+    <h3><span class="badge">?</span>Presenting the OSINT Toolkit</h3>
+    <p>Fragments advance first, then the deck moves to the next slide. Everything works from the keyboard or a presenter remote.</p>
+    <div class="help-grid">
+      <div class="help-row"><b>Next step / slide</b><span><kbd>→</kbd><kbd>↓</kbd><kbd>Space</kbd><kbd>PgDn</kbd></span></div>
+      <div class="help-row"><b>Previous step / slide</b><span><kbd>←</kbd><kbd>↑</kbd><kbd>PgUp</kbd></span></div>
+      <div class="help-row"><b>First / last slide</b><span><kbd>Home</kbd><kbd>End</kbd></span></div>
+      <div class="help-row"><b>Slide overview grid</b><span><kbd>O</kbd></span></div>
+      <div class="help-row"><b>Speaker notes drawer</b><span><kbd>N</kbd></span></div>
+      <div class="help-row"><b>Fullscreen</b><span><kbd>F</kbd></span></div>
+      <div class="help-row"><b>Close overlay / drawer</b><span><kbd>Esc</kbd></span></div>
+      <div class="help-row"><b>Print 19-page handout</b><span><kbd>Ctrl</kbd>+<kbd>P</kbd></span></div>
+    </div>
+    <div class="help-foot">
+      <div style="display:flex;gap:9px;flex-wrap:wrap">
+        <a class="btn" href="report.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+          Open Project Report (6 pages)
+        </a>
+        <button type="button" class="btn ghost" data-close="help">Back to the slides</button>
+      </div>
+      <span style="font-size:11.5px;color:#64748b">Tip: <kbd style="font-family:var(--mono);color:#cbd5e1">P</kbd> also starts printing the handout.</span>
+    </div>
+  </div>
+</section>
+
+<script src="slides.js"></script>
+</body>
+</html>
